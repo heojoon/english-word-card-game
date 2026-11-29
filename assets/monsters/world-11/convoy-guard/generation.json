@@ -1,0 +1,30 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: stylized-concept. Production Crystal Quest browser-game sprite SOURCE SHEET, transparent RGBA background. Reference 1 is a fortress commander's identity for faction materials ONLY; reference 2 is the game's chibi rendering/proportions ONLY. Design ONE new ordinary Fallen Star Fortress CONVOY GUARD, distinct from both references: youthful friendly chibi human infantry guard with oversized head and hands, silver helmet with cheek guards and visible determined face, pale lavender silver armor, navy tunic, short teal scarf, small round silver shield with a cyan diamond crystal, SHORT spear. No cloak, no hook, no giant commander shield. Clean polished 2D hand painted anime fantasy, readable at 100 pixels, soft silver highlights, pale lavender shadows, violet-blue/cyan crystals. Faces LEFT in every pose. Exactly EIGHT complete separated poses, in a regular grid of 4 columns and 2 rows, equal 512-square logical cells on a 2048x1024 canvas. At least 50 pixels FULLY TRANSPARENT gutter between neighboring silhouettes. All poses same head/body/prop scale. All upright boots on common baseline within their cells. Top row left to right: 1 idle ready guard; 2 idle subtle breathing with slight shield adjustment; 3 attack anticipation pulls short spear backward; 4 active spear thrust LEFT with the complete spear tip inside cell. Bottom row left to right: 5 attack follow-through still facing left; 6 hit notice shield close; 7 strong recoil knocked backward; 8 COMPLETE KNOCKDOWN lying horizontally on the ground, NOT crouched, NOT recovering, spear and shield next to body and wholly inside cell. One single guard per cell. All heads, feet, spear tips, shields inside their own cells with padding. Large clear silhouette, no extra characters, NO text, labels, numbers, grid lines, scenery, ground plane, shadows outside body, blood, gore, pixel art, 3D rendering, white background or painted checkerboard. True transparent alpha.",
+  "references": [
+    "assets/monsters/world-11/garel/source/identity-original.png",
+    "assets/monsters/world-10/starlight-scout/starlight-scout-sd-idle-strip.png"
+  ],
+  "original": "source/poses-generated.png",
+  "status": "Frame-by-frame light/violet and mobile-scale technical review passed; user visual approval not claimed; browser review not requested",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "runtimeCell": [
+    320,
+    320
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "sourceFrameGapPx": 50,
+  "review": "review/validation.json",
+  "runtime": [
+    "convoy-guard-sd-idle-strip.png",
+    "convoy-guard-sd-attack-strip.png",
+    "convoy-guard-sd-hit-strip.png"
+  ],
+  "notes": "Generated gutters approximate; exact 50px transparent gutters in review sheets. Shared scale across all poses; no color-key background removal."
+}

@@ -1255,6 +1255,14 @@ body[data-screen="battle"] .arena.world-seven-c-battle{background-image:url('ass
 .arcane-sentry-mob .spider-idle-strip{background-image:url('assets/monsters/world-7c/arcane-sentry-sd-idle-strip.png')}
 .arcane-sentry-mob .spider-attack-strip{background-image:url('assets/monsters/world-7c/arcane-sentry-sd-attack-strip.png')}
 .arcane-sentry-mob .spider-hit-strip{background-image:url('assets/monsters/world-7c/arcane-sentry-sd-hit-strip.png')}
+.convoy-guard-mob .spider-idle-strip{background-image:url('assets/monsters/world-11/convoy-guard/convoy-guard-sd-idle-strip.png')}
+.convoy-guard-mob .spider-attack-strip{background-image:url('assets/monsters/world-11/convoy-guard/convoy-guard-sd-attack-strip.png')}
+.convoy-guard-mob .spider-hit-strip{background-image:url('assets/monsters/world-11/convoy-guard/convoy-guard-sd-hit-strip.png')}
+@media(prefers-reduced-motion:reduce){
+  .convoy-guard-mob.spider-is-attacking .spider-attack-strip{animation:crystal-spider-strip 90ms steps(2,end) calc(0ms - var(--spider-phase-elapsed,0ms)) forwards!important}
+  .convoy-guard-mob.spider-is-hit .spider-hit-strip{animation:crystal-spider-strip var(--spider-hit-duration,100ms) steps(2,end) calc(var(--spider-hit-delay,100ms) - var(--spider-phase-elapsed,0ms)) forwards!important}
+  .arena.paused .convoy-guard-mob .crystal-spider-sprite{animation-play-state:paused!important}
+}
 /* World 8 common troop: wide cells preserve spear thrust and full knockdown. */
 .world-eight-arena:has(.ashen-wedge-soldier-mob) .enemy-label{top:12px;right:12px}
 .arena.world-eight-arena .enemy.story-mob.ashen-wedge-soldier-mob{width:196px;height:140px;right:0;bottom:20px;clip-path:none;background:none;box-shadow:none;animation:none;transform:none}
