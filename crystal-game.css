@@ -1440,6 +1440,25 @@ body[data-screen="battle"] .arena.world-seven-c-battle{background-image:url('ass
 .world-eleven-battle{background-image:linear-gradient(180deg,#413f7180,#958cc73b),url('assets/story/chapter-11-fallen-star-fortress-map.webp');background-size:cover;background-position:center 65%}
 .world-eleven-boss-arena .world-eleven-enemy{width:196px;height:168px;right:4px;bottom:24px;transform:none}
 .world-eleven-sprite{display:block;width:100%;height:100%;background-repeat:no-repeat;image-rendering:auto}
+.world-eleven-skill-feedback{display:grid;gap:5px;margin:0 0 8px;padding:9px 12px;border:1px solid #c9c4f2;border-radius:14px;background:#f7f7ff;color:#24214c;font-size:12px;line-height:1.45}
+.world-eleven-skill-feedback[hidden],.world-eleven-skill-progress[hidden]{display:none}
+.world-eleven-skill-defense{font-size:11px;color:#5751d8}
+.world-eleven-skill-defense:empty{display:none}
+.world-eleven-skill-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.world-eleven-skill-progress{display:block;height:5px;overflow:hidden;border-radius:6px;background:#dedbf4}
+.world-eleven-skill-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7868ef,#ef5b67)}
+.world-eleven-skill-effects{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.world-eleven-skill-effects>i{display:none;position:absolute;box-sizing:border-box}
+.world-eleven-skill-effects[data-shield=true] .fortress-shield{display:block;right:25px;bottom:35px;width:118px;height:135px;border:3px solid #60d9cfe6;border-radius:42% 42% 50% 50%;background:linear-gradient(120deg,#f7f7ff33,#60d9cf22);box-shadow:inset 0 0 16px #60d9cf66,0 0 12px #7868ef55;transform:skewY(-8deg)}
+.world-eleven-skill-effects[data-effect^=hook] .fortress-hook-trail{display:block;right:100px;bottom:83px;width:150px;height:26px;border-top:3px dashed #b6b1d4;border-radius:50%;opacity:calc(.2 + var(--fortress-progress)*.35);transform-origin:right center;transform:scaleX(calc(.35 + var(--fortress-progress)*.65)) rotate(-9deg)}
+.fortress-hook-trail::after{content:'';position:absolute;left:-5px;top:-5px;width:20px;height:20px;border:4px solid #d4d0eb;border-right-color:transparent;border-top-color:transparent;border-radius:50%;box-shadow:-2px 2px 4px #5751d855}
+.world-eleven-skill-effects[data-effect=hook-strike] .fortress-hook-trail{opacity:1;transform:scaleX(1) rotate(-9deg);filter:drop-shadow(0 0 4px #60d9cf)}
+.world-eleven-skill-effects[data-effect^=overload] .fortress-command{display:block;right:30px;bottom:30px;width:130px;height:145px;border:2px solid #7868ef88;border-radius:50%;box-shadow:inset 0 0 calc(4px + var(--fortress-progress)*14px) #7868ef88;opacity:calc(.2 + var(--fortress-progress)*.6);transform:scale(calc(.8 + var(--fortress-progress)*.2))}
+.world-eleven-skill-effects[data-effect=overload-strike] .fortress-shockwave{display:block;left:20px;right:20px;bottom:22px;height:55px;border:5px solid #b4a6ff;border-radius:50%;box-shadow:0 0 12px #7868ef,inset 0 0 10px #60d9cf;opacity:var(--fortress-impact);transform:scale(calc(.8 + (1 - var(--fortress-impact))*.2))}
+.world-eleven-skill-effects[data-reordering=true] .fortress-reorder{display:block;right:28px;bottom:45px;width:126px;height:115px;border:3px solid #60d9cf;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(calc(var(--fortress-cast)*160deg));opacity:calc(1 - var(--fortress-cast)*.6);filter:drop-shadow(0 0 5px #7868ef)}
+.world-eleven-skill-effects[data-vulnerable=true] .fortress-vulnerable{display:block;right:24px;bottom:26px;width:132px;height:18px;border:3px dashed #ffcf67;border-radius:50%;box-shadow:0 0 8px #ffcf6766}
+.world-eleven-player-hit .battle-sprite{filter:drop-shadow(0 0 9px #ef5b67) brightness(1.25)}
+@media(prefers-reduced-motion:reduce){.world-eleven-skill-effects .fortress-hook-trail,.world-eleven-skill-effects .fortress-command,.world-eleven-skill-effects .fortress-reorder,.world-eleven-skill-effects .fortress-shockwave{transform:none!important}.world-eleven-player-hit .battle-sprite{filter:drop-shadow(0 0 5px #ef5b67)}}
 .world-eleven-match-board .story-match-item{min-height:48px;overflow-wrap:anywhere;line-height:1.35;padding:9px 8px}
 .story-world-map-14{aspect-ratio:1/6;width:calc(100% + 32px);margin-inline:-16px}
 .story-world-map-14 .story-map-node{width:44px;height:44px;min-width:44px;min-height:44px;pointer-events:none}

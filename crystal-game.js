@@ -1570,7 +1570,8 @@
   function bossIntroductionMarkup(stage){
     if(stage.chapter===14&&stage.worldElevenBoss){
       const boss=window.WORDORIA_WORLD_ELEVEN_BOSS,info=boss.KINDS[stage.worldElevenBoss];
-      return `<div class="boss-introduction"><img class="boss-introduction-art" src="${esc(deployedAssetUrl('assets/novel/characters/char_'+stage.worldElevenBoss+'_world11_standing.webp'))}" alt="${esc(info.name)}"><h3>${esc(info.name)}</h3><p>${stage.number===22?'하역장의 쇄문을 지키는 후위 지휘관이에요.':'마지막 수송과 동문 철거를 지휘하는 병참관이에요.'}</p><div class="boss-introduction-stats"><span>HP ${info.hp} · 연결하기 · DMG 피해</span><span>제한시간 ${boss.timeLimit(info.hp,bossAttackSteps())/1000}초</span></div><p>30문항 덱을 순환하며 정답 공격이 닿을 때 캐릭터 DMG만큼 피해를 줘요. 보스 HP 0에서 승리해요. 오답 반격이 닿으면 HP 1 피해를 받아요.</p></div>`;
+      const skills=stage.worldElevenBoss==='garel'?'<p><b>쇄문 방패</b> · 15초마다 6초간 받는 피해 70% 감소.</p><p><b>갈고리 포획</b> · HP 80·60·40·20%에서 발동. 3초 안에 3쌍을 맞히면 저지! 실패하면 갈고리가 닿을 때 HP 1 피해.</p>':'<p><b>수송진 재편</b> · 12초마다 남은 영어·한글 카드 재배열, 선택 해제.</p><p><b>결정 과부하</b> · HP 80·60·40·20%에서 2.5초 예고 후 2연타, 각각 HP 1 피해. 이후 3초간 보스가 받는 피해 50% 증가.</p>';
+      return `<div class="boss-introduction"><img class="boss-introduction-art" src="${esc(deployedAssetUrl('assets/novel/characters/char_'+stage.worldElevenBoss+'_world11_standing.webp'))}" alt="${esc(info.name)}"><h3>${esc(info.name)}</h3><p>${stage.number===22?'하역장의 쇄문을 지키는 후위 지휘관이에요.':'마지막 수송과 동문 철거를 지휘하는 병참관이에요.'}</p><div class="boss-introduction-stats"><span>HP ${info.hp} · 연결하기 · DMG 피해</span><span>제한시간 ${boss.timeLimit(info.hp,bossAttackSteps())/1000}초</span></div><p>30문항 덱을 순환하며 정답 공격이 닿을 때 캐릭터 DMG를 바탕으로 피해를 줘요. 보스 HP 0에서 승리해요. 오답 반격이 닿으면 HP 1 피해를 받아요.</p>${skills}<p>아이스 타임은 기술 예고와 공격도 멈춰요.</p></div>`;
     }
     if(stage.chapter===13&&stage.observatoryBoss){
       const hp=stages[stage.key].trainingBossHp,kind=stage.observatoryBoss,hasArt=['lumen','seiran','crystal-king'].includes(kind);
@@ -2379,12 +2380,21 @@
 
   function worldElevenSpriteStyle(){
     const v=window.WORDORIA_WORLD_ELEVEN_BOSS.visual(run);
-    return `background-image:url('${deployedAssetUrl(`assets/monsters/world-11/${run.worldElevenBoss}/${run.worldElevenBoss}-sd-${v.action}-strip.png`)}');background-size:300% 100%;background-position:${v.frame*50}% 0`;
+    return `background-image:url('${deployedAssetUrl(`assets/monsters/world-11/${run.worldElevenBoss}/${run.worldElevenBoss}-sd-${v.action}-strip.png`)}');background-size:300% 100%;background-position:${v.frame*50}% 0;transform:${v.motion};transform-origin:50% 97.5%`;
+  }
+  function worldElevenSkillMarkup(){
+    const v=window.WORDORIA_WORLD_ELEVEN_BOSS.skillVisual(run);
+    const secondary=v.shield&&v.effect!=='shield'?'쇄문 방패 · 피해 70% 감소':v.reordering&&v.effect!=='reorder'?'수송진 재편 · 남은 카드 재배열!':'';
+    return `<div class="world-eleven-skill-feedback" ${v.notice?'':'hidden'}><span class="world-eleven-skill-announcement" role="status" aria-live="polite">${esc(v.title)}${secondary?' · '+esc(secondary):''}</span><strong class="world-eleven-skill-notice" aria-live="off">${esc(v.notice)}</strong><span class="world-eleven-skill-defense">${esc(secondary)}</span><span class="world-eleven-skill-progress" ${v.effect==='hook'||v.effect==='overload'?'':'hidden'} role="progressbar" aria-label="보스 기술 발동 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v.progress*100)}"><i style="width:${v.progress*100}%"></i></span></div>`;
+  }
+  function worldElevenSkillEffects(){
+    const v=window.WORDORIA_WORLD_ELEVEN_BOSS.skillVisual(run);
+    return `<div class="world-eleven-skill-effects" data-effect="${v.effect}" data-shield="${v.shield}" data-reordering="${v.reordering}" data-vulnerable="${v.vulnerable}" style="--fortress-progress:${v.progress};--fortress-impact:${v.impact};--fortress-cast:${v.castProgress}" aria-hidden="true"><i class="fortress-shield"></i><i class="fortress-hook-trail"></i><i class="fortress-shockwave"></i><i class="fortress-command"></i><i class="fortress-reorder"></i><i class="fortress-vulnerable"></i></div>`;
   }
   function renderWorldElevenBattle(){
     const info=window.WORDORIA_WORLD_ELEVEN_BOSS.KINDS[run.worldElevenBoss];
     const column=(side,items)=>`<div class="story-match-column">${items.map(item=>{const matched=run.matched.has(item.id),selected=run[side==='ko'?'selectedKo':'selectedEn']===item.id;return `<button class="story-match-item ${matched?'matched':''} ${selected?'selected':''}" data-action="story-pick" data-side="${side}" data-id="${item.id}" ${matched||run.locked||run.paused||run.stunned?'disabled':''} aria-pressed="${selected}"${run.sniperInsight?sniperPairHintAttributes(item.id):''}>${esc(item.entry[side==='en'?0:2])}${run.eagleEyeActive?eaglePairHintMarkup(item.id,side):''}${run.sniperInsight?sniperPairHintMarkup(item.id):''}${run.petHint?petPairHintMarkup(item.id):''}</button>`;}).join('')}</div>`;
-    return `<div class="royal-boss-heading"><div><div class="eyebrow">WORLD 11 · ${run.worldElevenBoss==='garel'?'MID BOSS':'FINAL BOSS'}</div><h1>${esc(info.name)}</h1></div><div class="royal-boss-clock" id="boss-clock"><small>TIME LEFT</small><strong id="boss-timer">${royalSlimeTime(Math.max(0,run.storyTimeLimit-run.elapsed))}</strong></div></div><div id="arena" class="arena guardian-boss-arena world-eleven-battle world-eleven-boss-arena ${run.paused?'paused':''} ${run.iceTimeActive?'ice-time-active':''} ${run.attack?'hit':''} ${run.stunned?'wrong story-stunned':''}"><div class="arena-floor"></div>${battleHeroMarkup()}${run.sniperInsight?passiveBannerMarkup():''}<div class="guardian-enemy world-eleven-enemy"><span class="world-eleven-sprite" style="${worldElevenSpriteStyle()}" role="img" aria-label="${esc(info.name)}"></span>${run.sniperInsight?sniperTargetMarkup():''}</div><div class="guardian-health" role="meter" aria-label="${esc(info.name)} HP" aria-valuemin="0" aria-valuemax="${run.bossMaxHp}" aria-valuenow="${run.bossHp}"><i id="guardian-energy-fill" style="width:${run.bossHp/run.bossMaxHp*100}%"></i></div><span class="abyss-hp-label">HP ${run.bossHp} / ${run.bossMaxHp} · DMG ${run.bossAttackSteps}</span>${storyVitalsMarkup()}${iceTimeEffectMarkup()}${eagleEyeEffectMarkup()}<div class="crystal-strike" aria-hidden="true"></div><div class="crystal-shards" aria-hidden="true">${'<i></i>'.repeat(7)}</div></div>${storyBattleActions()}<p class="lich-match-instruction">영어와 뜻을 연결하세요 · ${run.correct}쌍 정답</p><div class="story-match-board world-eleven-match-board">${column('ko',run.matchKo)}${column('en',run.matchEn)}</div>`;
+    return `<div class="royal-boss-heading"><div><div class="eyebrow">WORLD 11 · ${run.worldElevenBoss==='garel'?'MID BOSS':'FINAL BOSS'}</div><h1>${esc(info.name)}</h1></div><div class="royal-boss-clock" id="boss-clock"><small>TIME LEFT</small><strong id="boss-timer">${royalSlimeTime(Math.max(0,run.storyTimeLimit-run.elapsed))}</strong></div></div>${worldElevenSkillMarkup()}<div id="arena" class="arena guardian-boss-arena world-eleven-battle world-eleven-boss-arena ${run.paused?'paused':''} ${run.iceTimeActive?'ice-time-active':''} ${run.attack?'hit':''} ${run.stunned?'wrong story-stunned':''} ${run.fortressPlayerHitMs>0?'world-eleven-player-hit':''}"><div class="arena-floor"></div>${battleHeroMarkup()}${run.sniperInsight?passiveBannerMarkup():''}<div class="guardian-enemy world-eleven-enemy"><span class="world-eleven-sprite" style="${worldElevenSpriteStyle()}" role="img" aria-label="${esc(info.name)}"></span>${run.sniperInsight?sniperTargetMarkup():''}</div>${worldElevenSkillEffects()}<div class="guardian-health" role="meter" aria-label="${esc(info.name)} HP" aria-valuemin="0" aria-valuemax="${run.bossMaxHp}" aria-valuenow="${run.bossHp}"><i id="guardian-energy-fill" style="width:${run.bossHp/run.bossMaxHp*100}%"></i></div><span class="abyss-hp-label">HP ${run.bossHp} / ${run.bossMaxHp} · DMG ${run.bossAttackSteps}</span>${storyVitalsMarkup()}${iceTimeEffectMarkup()}${eagleEyeEffectMarkup()}<div class="crystal-strike" aria-hidden="true"></div><div class="crystal-shards" aria-hidden="true">${'<i></i>'.repeat(7)}</div></div>${storyBattleActions()}<p class="lich-match-instruction">영어와 뜻을 연결하세요 · ${run.correct}쌍 정답</p><div class="story-match-board world-eleven-match-board">${column('ko',run.matchKo)}${column('en',run.matchEn)}</div>`;
   }
   function worldElevenPick(button){
     if(!run?.worldElevenBoss||run.done||run.paused||run.locked||run.stunned||run.weavingStepDodging)return;
@@ -2401,7 +2411,7 @@
     if(!run?.worldElevenBoss||run.done||run.paused)return;
     const events=window.WORDORIA_WORLD_ELEVEN_BOSS.advance(run,delta,shuffle);updateWarriorSlash();
     for(const event of events){
-      if(event==='hit'||event==='wrong-contact')document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:event==='hit'?'success':'error'}}));
+      if(event==='hit'||event==='wrong-contact'||event==='boss-skill-contact')document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:event==='hit'?'success':'error'}}));
       if(event==='board-ready')prepareQuestion();
       if(event==='victory'){finishBattle(true,'boss-defeated');return;}
       if(event==='defeat-player'){finishBattle(false,'hp-zero');return;}
@@ -2409,10 +2419,22 @@
     }
     if(events.length||run.skillBurnDirty){run.skillBurnDirty=false;render();}
     const sprite=document.querySelector('.world-eleven-sprite');if(sprite)sprite.style.cssText=worldElevenSpriteStyle();
+    syncWorldElevenSkills();
     document.querySelector('.pet-time-status')?.toggleAttribute('hidden',!(run.petTimeMs>0));
     document.querySelector('.pet-skill-notice')?.toggleAttribute('hidden',!(run.petNoticeMs>0));
     if($('boss-timer'))$('boss-timer').textContent=royalSlimeTime(Math.max(0,run.storyTimeLimit-run.elapsed));
     $('boss-clock')?.classList.toggle('danger',run.storyTimeLimit-run.elapsed<=30000);
+  }
+  function syncWorldElevenSkills(){
+    const v=window.WORDORIA_WORLD_ELEVEN_BOSS.skillVisual(run),effects=document.querySelector('.world-eleven-skill-effects'),feedback=document.querySelector('.world-eleven-skill-feedback');
+    if(effects){effects.dataset.effect=v.effect;effects.dataset.shield=String(v.shield);effects.dataset.reordering=String(v.reordering);effects.dataset.vulnerable=String(v.vulnerable);effects.style.setProperty('--fortress-progress',v.progress);effects.style.setProperty('--fortress-impact',v.impact);effects.style.setProperty('--fortress-cast',v.castProgress);}
+    if(feedback){
+      feedback.hidden=!v.notice;
+      const notice=feedback.querySelector('.world-eleven-skill-notice');if(notice&&notice.textContent!==v.notice)notice.textContent=v.notice;
+      const progress=feedback.querySelector('.world-eleven-skill-progress');
+      if(progress){progress.hidden=!['hook','overload'].includes(v.effect);progress.setAttribute('aria-valuenow',String(Math.round(v.progress*100)));progress.firstElementChild.style.width=`${v.progress*100}%`;}
+    }
+    $('arena')?.classList.toggle('world-eleven-player-hit',v.playerHit);
   }
 
   function sealKnightSpriteStyle(){

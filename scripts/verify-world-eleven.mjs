@@ -49,8 +49,9 @@ test('Practice exposes the same 44 pools in Survival without Story flags or leve
     c.configureWorldElevenPractice();assert.equal(c.worlds.length,1);assert.equal(c.stageKeys.length,44);
   }
 });
-test('Boss damage happens once at contact, continues after 30 answers, and wins only at HP zero',()=>{
+test('Without boss skills, damage happens once at contact, continues after 30 answers, and wins only at HP zero',()=>{
   const {boss,s,shuffle}=bossContext();
+  s.fortressNextPeriodic=Infinity;s.fortressTriggered=[80,60,40,20];
   for(let i=0;i<50;i++){
     const id=s.matchEn.find(x=>!s.matched.has(x.id)).id,previous=s.bossHp;
     assert.equal(boss.pick(s,'en',id,200),'selected');assert.equal(boss.pick(s,'ko',id,200),'correct');assert.equal(s.bossHp,previous);

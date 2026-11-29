@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "approval": "Skill gameplay approved 2026-11-29; existing SD art preserved; browser review not requested",
+  "implementation": "Existing RGBA SD poses with model-timed frame selection/transforms and CSS effect layers; no generated or modified bitmap",
+  "frameWidth": 448,
+  "frameHeight": 384,
+  "frameCount": 3,
+  "anchor": {"x": 0.5, "y": 0.975},
+  "facing": "left",
+  "sourcePattern": "<kind>/<kind>-sd-<idle|attack|hit>-strip.png",
+  "priority": ["defeat", "ordinary hit", "wrong-answer attack", "skill", "idle"],
+  "skills": {
+    "garel-shield": {"periodMs": 15000, "durationMs": 6000, "damageMultiplier": 0.3, "action": "attack", "poseFrame": 1, "poseHoldMs": 1200, "effect": "mint-violet shield"},
+    "garel-hook": {"hpThresholdsPercent": [80,60,40,20], "interruptAnswers": 3, "warningMs": 3000, "attackMs": 850, "frames": [0,1,2], "frameBoundariesMs": [0,300,650], "contactAtMs": [3550], "damagePerContact": 1, "effect": "hook trail", "motion": "anticipation then forward hook thrust"},
+    "orden-reorder": {"periodMs": 12000, "action": "attack", "frames": [0,1,2], "durationsMs": [300,250,300], "effectDurationMs": 1200, "effect": "rotating mint command arc", "deferUntil": "player contact/recoil and dodge finish"},
+    "orden-overload": {"hpThresholdsPercent": [80,60,40,20], "warningMs": 2500, "attackMs": 850, "repeat": 2, "framesPerStrike": [0,1,2], "frameBoundariesMs": [0,300,650], "contactAtMs": [3050,3900], "damagePerContact": 1, "vulnerabilityAtMs": 4200, "vulnerabilityMs": 3000, "incomingDamageMultiplier": 1.5, "effect": "violet charge and contact-synchronized ground shockwaves"}
+  },
+  "timeStop": "Ice Time, pet time stop and pause freeze all skill clocks, shield and vulnerability",
+  "reducedMotion": "Same warning/contact deadlines and readable sprite frames; omit translations and effect rotation/scaling",
+  "ordinaryHit": "Existing strongest recoil; takes precedence over skill pose",
+  "defeat": "Existing three-frame hit strip with complete-knockdown final frame held; cancel all queued skill contacts",
+  "review": {"offline": "Existing transparent attack strips visually inspected; state, rendering and timing regression tests", "browser": "not run; user did not request browser checks"}
+}
