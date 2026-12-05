@@ -1,0 +1,10 @@
+{
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a24649-a18a-7182-85c7-2362486c9bb1\\exec-7772d4dc-60f2-4830-936a-fc295977b82d.png",
+  "destination": "assets/monsters/world-12/selka/selka-sd-identity.png",
+  "prompt": "Use case: stylized-concept. Asset type: Worldoria Crystal Quest World12 final boss SELKA SD/chibi identity master. Image1 is AUTHORITATIVE CHARACTER IDENTITY; preserve indigo low ponytail, mint crystal hair clasp, pale lavender eyes, composed face, modest white-silver high-collared layered engineering coat with lavender lining and gold tuning-fork ornaments, navy tunic and trousers, silver bracers, tall dark boots, mint belt pouch with folded plans. Preserve ONE silver conductor staff with its BROKEN OPEN VIOLET DOUBLE-RING top and cyan bead. Image2 is chibi PROPORTION/rendering reference only; no copying guard helmet, spear or shield. Create exactly ONE full-body 2.8-head chibi adult woman, large expressive head and gloves, compact body, fully clothed. Idle ready pose facing LEFT three-quarter, staff held on LEFT upright with complete ring and staff tip visible, other hand with small mint resonance filament near fingers. Keep ponytail and coat flowing slightly to RIGHT. All props and body inside canvas with 8% transparent margins. Match Image1 costume, face, hair and weapon colors faithfully. Clean polished 2D anime SD linework and soft dimensional cel shading. Actual transparent RGBA, no ground, platform, backdrop, vignette, magic circle, extra characters, second pose, grid, text, logo, watermark, pixel art or horror. A single static SD identity image, NOT an animation strip.",
+  "tool": "image_gen",
+  "model": "not disclosed",
+  "type": "static-sd-identity",
+  "sharedAcrossLearningLevels": true,
+  "userApproved": false
+}

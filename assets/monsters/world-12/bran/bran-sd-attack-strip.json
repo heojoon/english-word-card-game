@@ -1,0 +1,47 @@
+{
+  "image": "bran-sd-attack-strip.png",
+  "frameWidth": 448,
+  "frameHeight": 384,
+  "frameCount": 3,
+  "layout": "horizontal",
+  "facing": "left",
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "sourceFrameGapPx": 50,
+  "frameDurationsMs": [
+    300,
+    250,
+    300
+  ],
+  "durationMs": 850,
+  "loop": false,
+  "finalHold": false,
+  "frames": [
+    {
+      "name": "anticipation",
+      "durationMs": 300
+    },
+    {
+      "name": "contact",
+      "durationMs": 250,
+      "hit": true,
+      "contact": true
+    },
+    {
+      "name": "follow-through",
+      "durationMs": 300
+    }
+  ],
+  "source": "source/animation-generated-original.png",
+  "reviewMaster": "review/attack-source-50px.png",
+  "normalization": {
+    "sharedScale": 0.8585365853658536,
+    "alphaFloorRemoved": 16,
+    "originalGeneratedGutters": "approximate; exact 50px normalized review master retained"
+  },
+  "contactFrame": 1,
+  "contactFrameNumber": 2,
+  "contactTimeMs": 300
+}

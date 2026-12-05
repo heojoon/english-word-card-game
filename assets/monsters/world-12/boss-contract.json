@@ -1,0 +1,117 @@
+{
+  "world": 12,
+  "name": "흰재 분지의 여섯 받침",
+  "decision": {
+    "status": "delegated-after-five-minute-nonresponse",
+    "questionAt": "2026-12-05T13:43:43Z",
+    "deadline": "2026-12-05T13:48:43Z",
+    "decidedAt": "2026-12-05T13:48:52Z",
+    "explicitApproval": {
+      "approved": true,
+      "receivedOn": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "answer": "제안대로 진행",
+      "scope": "브란·셀카의 초등/중등 HP·스킬·시간·최초 보상"
+    }
+  },
+  "implementationStatus": "runtime and production reward RPC integrated; frontend deployment pending",
+  "shared": {
+    "victory": "HP 0",
+    "damage": "bossAttackSteps() at actual attack contact; once",
+    "timeSeconds": "max(180, ceil(HP/currentDMG) * (elementary ? 8 : 6))",
+    "standardReward": "existing real-answer-count rewards and chest rules",
+    "extraRewardScope": "account first clear shared across learning levels; receipt by story stage key",
+    "extraRewardOnReplay": 0,
+    "fever": false,
+    "freeze": "pause/Ice Time/pet time stop freeze countdown and boss skill clocks",
+    "cleanup": "cancel pending contacts/skill queues after battle exit or HP 0"
+  },
+  "bosses": {
+    "bran": {
+      "stage": 12,
+      "name": "권양감독 브란",
+      "illustration": "assets/novel/characters/char_bran_world12_standing.png",
+      "sd": "assets/monsters/world-12/bran/bran-sd-identity.png",
+      "elementary": {
+        "hp": 180,
+        "deckSize": 20,
+        "questionType": "B",
+        "firstClearExtraCrystals": 100,
+        "shieldPeriodMs": 20000,
+        "shieldDurationMs": 4000,
+        "shieldDamageReduction": 0.4,
+        "smashHpThreshold": 0.5,
+        "smashWarningMs": 2500,
+        "smashPlayerDamage": 1
+      },
+      "middle": {
+        "hp": 220,
+        "deckSize": 30,
+        "questionType": "C",
+        "firstClearExtraCrystals": 150,
+        "shieldPeriodMs": 15000,
+        "shieldDurationMs": 5000,
+        "shieldDamageReduction": 0.5,
+        "smashHpThreshold": 0.5,
+        "smashWarningMs": 1500,
+        "smashPlayerDamage": 1
+      }
+    },
+    "selka": {
+      "stage": 24,
+      "name": "조율관 셀카",
+      "illustration": "assets/novel/characters/char_selka_world12_standing.png",
+      "sd": "assets/monsters/world-12/selka/selka-sd-identity.png",
+      "elementary": {
+        "hp": 220,
+        "deckSize": 20,
+        "questionType": "B",
+        "firstClearExtraCrystals": 150,
+        "reorderPeriodMs": 22000,
+        "reorderScope": "uncompleted matching cards; preserve completed cards and pair IDs",
+        "resonanceHpThreshold": 0.5,
+        "resonanceWarningMs": 3000,
+        "resonancePlayerDamage": 1
+      },
+      "middle": {
+        "hp": 280,
+        "deckSize": 30,
+        "questionType": "C",
+        "firstClearExtraCrystals": 200,
+        "reorderPeriodMs": 16000,
+        "reorderScope": "current four choices only; preserve answer relation",
+        "resonanceHpThreshold": 0.5,
+        "resonanceWarningMs": 2000,
+        "resonancePlayerDamage": 1
+      }
+    }
+  },
+  "animation": {
+    "status": "idle2/attack3/hit3 runtime strips generated and visually inspected",
+    "facing": "left",
+    "cell": [
+      320,
+      320
+    ],
+    "bossCell": [
+      448,
+      384
+    ],
+    "anchor": [
+      0.5,
+      0.975
+    ],
+    "sourceFrameGapPx": 50,
+    "states": {
+      "idle": "breathing/ready loop",
+      "attack": "anticipation -> strike/contact -> follow-through",
+      "hit": [
+        "notice",
+        "strongest recoil",
+        "complete knockdown; hold"
+      ]
+    },
+    "qualityNotes": "Inspect loose low-alpha edge glow and normalize canvas/ground line before runtime production.",
+    "enemyAttackContactMs": 300
+  }
+}

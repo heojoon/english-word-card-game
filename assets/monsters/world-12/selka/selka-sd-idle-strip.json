@@ -1,0 +1,37 @@
+{
+  "image": "selka-sd-idle-strip.png",
+  "frameWidth": 448,
+  "frameHeight": 384,
+  "frameCount": 2,
+  "layout": "horizontal",
+  "facing": "left",
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "sourceFrameGapPx": 50,
+  "frameDurationsMs": [
+    600,
+    600
+  ],
+  "durationMs": 1200,
+  "loop": true,
+  "finalHold": false,
+  "frames": [
+    {
+      "name": "ready",
+      "durationMs": 600
+    },
+    {
+      "name": "breathe",
+      "durationMs": 600
+    }
+  ],
+  "source": "source/animation-generated-original.png",
+  "reviewMaster": "review/idle-source-50px.png",
+  "normalization": {
+    "sharedScale": 0.7779816513761468,
+    "alphaFloorRemoved": 16,
+    "originalGeneratedGutters": "approximate; exact 50px normalized review master retained"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a24649-a18a-7182-85c7-2362486c9bb1\\exec-d0b6a54d-125a-4a82-b0ef-005f8bef36a3.png",
+  "destination": "assets/monsters/world-12/resonance-wisp/resonance-wisp-sd-identity.png",
+  "prompt": "Use case: stylized-concept. Asset type: ONE Worldoria Crystal Quest World12 ordinary monster SD identity master. Image1 supplies polished SD linework and lavender/mint palette only. Subject is a NONHUMAN resonance crystal wisp, a small floating violet-blue faceted crystal body with a cute determined face (two small dark blue eyes), two short floating cream-silver gauntlet hands, tiny silver ear-like fins, and one BROKEN OPEN GOLD RING around the upper crystal like a tuning fork. A little mint cloth pennant trails behind toward the RIGHT to establish the creature facing LEFT. Compact adorable chibi proportions, distinct silhouette from a guard and automaton; no legs, no human torso, no staff, no spear. Soft polished 2D anime fantasy illustration with delicate colored lines and translucent crystal highlights; glow restrained and does not erase edges. Neutral full-character idle pose, face directed LEFT, isolated actual transparent RGBA background and broad safety margin. Keep every ring and trailing ribbon inside canvas. No environment, ground, smoke, text, numbers, labels, logo, watermark, UI, multiple characters, pixel art, black horror aura, wings of an angel. Friendly enemy for upper elementary and middle school game.",
+  "tool": "image_gen",
+  "model": "not disclosed",
+  "type": "static-sd-identity",
+  "sharedAcrossLearningLevels": true,
+  "userApproved": false
+}

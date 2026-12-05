@@ -15,7 +15,7 @@
     "android:open": "npm run android:sync && cap open android",
     "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
     "android:bundle": "npm run android:sync && cd android && ./gradlew bundleRelease",
-    "build:novel": "node scripts/generate-story-novel.mjs",
+    "build:novel": "node scripts/generate-story-novel.mjs && node scripts/generate-world-twelve-content.mjs",
     "test:world11": "node --test scripts/verify-world-eleven.mjs scripts/verify-world-eleven-boss-skills.mjs scripts/verify-world-eleven-content.mjs scripts/verify-world-eleven-rewards.mjs scripts/verify-world-eleven-monster.mjs"
   },
   "dependencies": {

@@ -1,0 +1,1038 @@
+{
+  "world": 12,
+  "internalChapter": 15,
+  "name": "흰재 분지의 여섯 받침",
+  "previousFinalStage": "story-ch11-44",
+  "recordTitle": "스토리 12장",
+  "configurationDecision": {
+    "kind": "delegated-after-five-minute-nonresponse",
+    "questionAt": "2026-12-05T13:37:02Z",
+    "deadline": "2026-12-05T13:42:02Z",
+    "decidedAt": "2026-12-05T13:42:12Z",
+    "explicitApproval": {
+      "approved": true,
+      "receivedOn": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "answer": "추천안으로 진행",
+      "scope": "맵·24단계·초등/중등 문항 수와 유형·보너스·어휘 구성"
+    }
+  },
+  "bossDecision": {
+    "status": "delegated-after-five-minute-nonresponse",
+    "questionAt": "2026-12-05T13:43:43Z",
+    "deadline": "2026-12-05T13:48:43Z",
+    "decidedAt": "2026-12-05T13:48:52Z",
+    "explicitApproval": {
+      "approved": true,
+      "receivedOn": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "answer": "제안대로 진행",
+      "scope": "브란·셀카의 초등/중등 HP·스킬·시간·최초 보상"
+    }
+  },
+  "map": "assets/story/chapter-12-white-dust-basin-map.webp",
+  "stories": {
+    "elementary": "assets/novel/world-12-elementary.md",
+    "middle": "assets/novel/world-12-middle.md"
+  },
+  "stages": [
+    {
+      "number": 1,
+      "key": "story-ch12-1",
+      "name": "흰돌 길 입구",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch11-44",
+      "positionPercent": [
+        29,
+        7
+      ],
+      "region": "분지 입구와 적재장",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 1
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 1
+          }
+        }
+      }
+    },
+    {
+      "number": 2,
+      "key": "story-ch12-2",
+      "name": "끊어진 짐끈",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-1",
+      "positionPercent": [
+        50,
+        9.6
+      ],
+      "region": "분지 입구와 적재장",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 2
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 2
+          }
+        }
+      }
+    },
+    {
+      "number": 3,
+      "key": "story-ch12-3",
+      "name": "수레바퀴 자국",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-2",
+      "positionPercent": [
+        70.5,
+        11.5
+      ],
+      "region": "분지 입구와 적재장",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 3
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 3
+          }
+        }
+      }
+    },
+    {
+      "number": 4,
+      "key": "story-ch12-4",
+      "name": "낮은 석분 언덕",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-3",
+      "positionPercent": [
+        29,
+        14.4
+      ],
+      "region": "분지 입구와 적재장",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 4
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 4
+          }
+        }
+      }
+    },
+    {
+      "number": 5,
+      "key": "story-ch12-5",
+      "name": "옛 짐길",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-4",
+      "positionPercent": [
+        50,
+        16.9
+      ],
+      "region": "분지 입구와 적재장",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 5
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 5
+          }
+        }
+      }
+    },
+    {
+      "number": 6,
+      "key": "story-ch12-6",
+      "name": "빈 적재장",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-5",
+      "positionPercent": [
+        70.5,
+        19.1
+      ],
+      "region": "분지 입구와 적재장",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 6
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 6
+          }
+        }
+      }
+    },
+    {
+      "number": 7,
+      "key": "story-ch12-7",
+      "name": "물가 쉼터",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-6",
+      "positionPercent": [
+        29,
+        22
+      ],
+      "region": "분지 입구와 적재장",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 7
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 7
+          }
+        }
+      }
+    },
+    {
+      "number": 8,
+      "key": "story-ch12-8",
+      "name": "반짝이는 화물칸",
+      "kind": "bonus",
+      "boss": null,
+      "prerequisite": "story-ch12-7",
+      "positionPercent": [
+        50,
+        25
+      ],
+      "region": "분지 입구와 적재장",
+      "enemy": null,
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "crystal-collection",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 8
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "roulette",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 8
+          }
+        }
+      }
+    },
+    {
+      "number": 9,
+      "key": "story-ch12-9",
+      "name": "수로 점검길",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-8",
+      "positionPercent": [
+        70.5,
+        27.6
+      ],
+      "region": "수로와 운반교",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 9
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 9
+          }
+        }
+      }
+    },
+    {
+      "number": 10,
+      "key": "story-ch12-10",
+      "name": "수정 물레방아",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-9",
+      "positionPercent": [
+        29,
+        30.6
+      ],
+      "region": "수로와 운반교",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 10
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 10
+          }
+        }
+      }
+    },
+    {
+      "number": 11,
+      "key": "story-ch12-11",
+      "name": "운반교 앞마당",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-10",
+      "positionPercent": [
+        50,
+        33.2
+      ],
+      "region": "수로와 운반교",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 11
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 11
+          }
+        }
+      }
+    },
+    {
+      "number": 12,
+      "key": "story-ch12-12",
+      "name": "권양감독 브란",
+      "kind": "boss",
+      "boss": "bran",
+      "prerequisite": "story-ch12-11",
+      "positionPercent": [
+        70.5,
+        35.5
+      ],
+      "region": "수로와 운반교",
+      "enemy": "bran",
+      "levels": {
+        "elementary": {
+          "questionCount": null,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 12
+          }
+        },
+        "middle": {
+          "questionCount": null,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 12
+          }
+        }
+      }
+    },
+    {
+      "number": 13,
+      "key": "story-ch12-13",
+      "name": "멈춘 운반교",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-12",
+      "positionPercent": [
+        50,
+        38.2
+      ],
+      "region": "점검로와 배차 기록",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 13
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 13
+          }
+        }
+      }
+    },
+    {
+      "number": 14,
+      "key": "story-ch12-14",
+      "name": "다리 아래 점검로",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-13",
+      "positionPercent": [
+        20,
+        43.4
+      ],
+      "region": "점검로와 배차 기록",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 14
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 14
+          }
+        }
+      }
+    },
+    {
+      "number": 15,
+      "key": "story-ch12-15",
+      "name": "갈라진 배차표",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-14",
+      "positionPercent": [
+        43.5,
+        46.7
+      ],
+      "region": "점검로와 배차 기록",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 15
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 15
+          }
+        }
+      }
+    },
+    {
+      "number": 16,
+      "key": "story-ch12-16",
+      "name": "남쪽 적재 계단",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-15",
+      "positionPercent": [
+        67,
+        49.5
+      ],
+      "region": "점검로와 배차 기록",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 16
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 16
+          }
+        }
+      }
+    },
+    {
+      "number": 17,
+      "key": "story-ch12-17",
+      "name": "버려진 짐수레",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-16",
+      "positionPercent": [
+        32.5,
+        52.8
+      ],
+      "region": "점검로와 배차 기록",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 17
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 17
+          }
+        }
+      }
+    },
+    {
+      "number": 18,
+      "key": "story-ch12-18",
+      "name": "조립 마당 입구",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-17",
+      "positionPercent": [
+        22.5,
+        59.6
+      ],
+      "region": "점검로와 배차 기록",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 18
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 18
+          }
+        }
+      }
+    },
+    {
+      "number": 19,
+      "key": "story-ch12-19",
+      "name": "도르래 정비소",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-18",
+      "positionPercent": [
+        50,
+        62.5
+      ],
+      "region": "점검로와 배차 기록",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 19
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 19
+          }
+        }
+      }
+    },
+    {
+      "number": 20,
+      "key": "story-ch12-20",
+      "name": "나린의 기록 정리",
+      "kind": "bonus",
+      "boss": null,
+      "prerequisite": "story-ch12-19",
+      "positionPercent": [
+        73.5,
+        65.4
+      ],
+      "region": "점검로와 배차 기록",
+      "enemy": null,
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "crystal-collection",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 20
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "roulette",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 20
+          }
+        }
+      }
+    },
+    {
+      "number": 21,
+      "key": "story-ch12-21",
+      "name": "두 기의 받침",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-20",
+      "positionPercent": [
+        28.5,
+        71.7
+      ],
+      "region": "조립 마당",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 21
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 21
+          }
+        }
+      }
+    },
+    {
+      "number": 22,
+      "key": "story-ch12-22",
+      "name": "빛의 연결선",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-21",
+      "positionPercent": [
+        70.5,
+        76.8
+      ],
+      "region": "조립 마당",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 22
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 22
+          }
+        }
+      }
+    },
+    {
+      "number": 23,
+      "key": "story-ch12-23",
+      "name": "수정 고리 회랑",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-22",
+      "positionPercent": [
+        30.2,
+        79
+      ],
+      "region": "조립 마당",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 23
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 23
+          }
+        }
+      }
+    },
+    {
+      "number": 24,
+      "key": "story-ch12-24",
+      "name": "조율관 셀카",
+      "kind": "boss",
+      "boss": "selka",
+      "prerequisite": "story-ch12-23",
+      "positionPercent": [
+        50,
+        93.3
+      ],
+      "region": "조립 마당",
+      "enemy": "selka",
+      "levels": {
+        "elementary": {
+          "questionCount": null,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 24
+          }
+        },
+        "middle": {
+          "questionCount": null,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 24
+          }
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/monsters/world-12/depot-sentry/depot-sentry-sd-identity.png",
+      "type": "static-sd-identity",
+      "sharedAcrossLearningLevels": true
+    },
+    {
+      "path": "assets/monsters/world-12/pulley-automaton/pulley-automaton-sd-identity.png",
+      "type": "static-sd-identity",
+      "sharedAcrossLearningLevels": true
+    },
+    {
+      "path": "assets/monsters/world-12/resonance-wisp/resonance-wisp-sd-identity.png",
+      "type": "static-sd-identity",
+      "sharedAcrossLearningLevels": true
+    },
+    {
+      "path": "assets/novel/characters/char_bran_world12_standing.png",
+      "type": "standing-illustration",
+      "sharedAcrossLearningLevels": true
+    },
+    {
+      "path": "assets/novel/characters/char_selka_world12_standing.png",
+      "type": "standing-illustration",
+      "sharedAcrossLearningLevels": true
+    },
+    {
+      "path": "assets/monsters/world-12/bran/bran-sd-identity.png",
+      "type": "static-sd-identity",
+      "sharedAcrossLearningLevels": true
+    },
+    {
+      "path": "assets/monsters/world-12/selka/selka-sd-identity.png",
+      "type": "static-sd-identity",
+      "sharedAcrossLearningLevels": true
+    }
+  ],
+  "runtimeIntegration": "implemented; deployment pending"
+}

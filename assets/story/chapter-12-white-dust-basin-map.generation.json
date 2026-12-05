@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-05",
+  "tool": "image_gen",
+  "model": "not disclosed",
+  "styleReference": "assets/story/chapter-1-library-map.webp",
+  "prompts": [
+    "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\nUse case: stylized-concept.\nAsset type: Wordoria Crystal Quest World 12 new story world map.\nScene: White-dust Basin and the Six Pedestals. Bright ancient cream-limestone quarry and abandoned transport depot repurposed for crystal machinery. NOT a volcanic disaster or ash wasteland. Top entrance grassy white limestone path, upper middle storage sheds and turquoise water channel, midpoint timber transport bridge and crystal pulley crane, lower middle maintenance paths, bottom assembly courtyard with TWO tall empty cream stone machinery supports linked by a faint cyan line. Only two supports remain; six relates to story cargo, NOT six stage nodes. Green shrubs, cream stone, lavender crystal mechanisms, soft gold fittings, sunny hopeful adventure. No library castle copied from reference.\nComposition: very tall portrait 1:3, target 1024x3072; a SINGLE connected gold path begins AT TOP and advances downward at every waypoint to assembly yard AT BOTTOM. Exactly 24 distinct small violet crystal waypoints on gold-rimmed round pedestals, no decorative extra waypoint pedestals. All 24 must be clearly separated and visible. Their centers (stage index is prompt instruction only, DO NOT print numerals) in percentages are [[1,26,4],[2,50,8],[3,74,12],[4,50,16],[5,26,20],[6,50,24],[7,74,28],[8,50,32],[9,26,36],[10,50,40],[11,74,44],[12,50,48],[13,26,52],[14,50,56],[15,74,60],[16,50,64],[17,26,68],[18,50,72],[19,74,76],[20,50,80],[21,26,84],[22,50,88],[23,74,92],[24,50,96]]. Midpoint bridge around node12, assembly plaza around node24. Nodes8 and20 are optional rest landings but remain on the descending route. The machinery supports at bottom are large vertical architectural pillars, visually different from small waypoint discs. Keep path and node silhouettes clear for UI overlays.\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+    "Edit target: Image 1 is the new World12 tall map. Image2 is authoritative STYLE reference only. Preserve Image1 landscape, buildings, painterly style, vertical route, top entrance, bottom assembly courtyard, two tall machinery pillars. Correct WAYPOINT COUNT ONLY. Image1 currently has TWENTY SEVEN violet crystal round gold platform waypoints along its main path. We need EXACTLY TWENTY FOUR. Remove precisely these THREE small round platform crystals and their gold discs, repainting golden path underneath: (a) center x=50%, y=68.5% (the center crystal immediately below the right-side crystal at about y65.5%); (b) x=50%,y=74.6% (center crystal between left node at71.5% and right node at77%); (c) x=30%,y=79.2% (left node just above the two tall machinery pillars). Keep all other waypoints, especially the FINAL large round crystal platform at x50%,y94%. Do not add any waypoints or new scenery. No text. Preserve ALL major landscape artwork and warm natural lighting. Final exact count 24 stage discs, no more. Scene crystals in carts are cargo, do not alter them.",
+    "Edit only ONE tiny area of Image1 (World12 map). Add ONE small violet-blue crystal on a gold-rimmed circular pedestal on the existing EMPTY GOLDEN PATH at x=29%, y=71.7% of full image. This is the bare left bend between the right-side waypoint at x74%,y65.5% and the right-side waypoint at x71%,y76.7%. Do NOT move, delete, resize, or add any other waypoint. Preserve EVERY OTHER PIXEL compositionally: entire landscape, all existing path, buildings, trees, cranes, top entrance and bottom assembly courtyard and machinery pillars. Current map has 23 waypoint discs; this ONE addition makes 24. Image2 is authoritative painterly STYLE reference only; match the other crystal waypoint pedestals in Image1. No text, no labels, no UI. One addition only."
+  ],
+  "source": "assets/story/source/world-12/map-final-original.png",
+  "runtime": "assets/story/chapter-12-white-dust-basin-map.webp",
+  "positions": [
+    {
+      "stage": 1,
+      "xPercent": 29,
+      "yPercent": 7
+    },
+    {
+      "stage": 2,
+      "xPercent": 50,
+      "yPercent": 9.6
+    },
+    {
+      "stage": 3,
+      "xPercent": 70.5,
+      "yPercent": 11.5
+    },
+    {
+      "stage": 4,
+      "xPercent": 29,
+      "yPercent": 14.4
+    },
+    {
+      "stage": 5,
+      "xPercent": 50,
+      "yPercent": 16.9
+    },
+    {
+      "stage": 6,
+      "xPercent": 70.5,
+      "yPercent": 19.1
+    },
+    {
+      "stage": 7,
+      "xPercent": 29,
+      "yPercent": 22
+    },
+    {
+      "stage": 8,
+      "xPercent": 50,
+      "yPercent": 25
+    },
+    {
+      "stage": 9,
+      "xPercent": 70.5,
+      "yPercent": 27.6
+    },
+    {
+      "stage": 10,
+      "xPercent": 29,
+      "yPercent": 30.6
+    },
+    {
+      "stage": 11,
+      "xPercent": 50,
+      "yPercent": 33.2
+    },
+    {
+      "stage": 12,
+      "xPercent": 70.5,
+      "yPercent": 35.5
+    },
+    {
+      "stage": 13,
+      "xPercent": 50,
+      "yPercent": 38.2
+    },
+    {
+      "stage": 14,
+      "xPercent": 20,
+      "yPercent": 43.4
+    },
+    {
+      "stage": 15,
+      "xPercent": 43.5,
+      "yPercent": 46.7
+    },
+    {
+      "stage": 16,
+      "xPercent": 67,
+      "yPercent": 49.5
+    },
+    {
+      "stage": 17,
+      "xPercent": 32.5,
+      "yPercent": 52.8
+    },
+    {
+      "stage": 18,
+      "xPercent": 22.5,
+      "yPercent": 59.6
+    },
+    {
+      "stage": 19,
+      "xPercent": 50,
+      "yPercent": 62.5
+    },
+    {
+      "stage": 20,
+      "xPercent": 73.5,
+      "yPercent": 65.4
+    },
+    {
+      "stage": 21,
+      "xPercent": 28.5,
+      "yPercent": 71.7
+    },
+    {
+      "stage": 22,
+      "xPercent": 70.5,
+      "yPercent": 76.8
+    },
+    {
+      "stage": 23,
+      "xPercent": 30.2,
+      "yPercent": 79
+    },
+    {
+      "stage": 24,
+      "xPercent": 50,
+      "yPercent": 93.3
+    }
+  ],
+  "review": {
+    "waypointCount": 24,
+    "positionMethod": "manual visual centers; approximate percentages",
+    "direction": "top-to-bottom",
+    "style": "visually reviewed",
+    "browserAlignment": "not run per user test restriction; approximate visual center coordinates retained",
+    "userApproval": false,
+    "configurationDecision": "delegated after five-minute nonresponse at 2026-12-05 13:42:12 UTC"
+  },
+  "actualDimensions": [
+    724,
+    2172
+  ],
+  "targetDimensions": [
+    1024,
+    3072
+  ]
+}

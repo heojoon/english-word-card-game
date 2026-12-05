@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "referenced_image_paths": [
+    "assets/monsters/world-12/resonance-wisp/resonance-wisp-sd-identity.png"
+  ],
+  "prompt": "Create production Crystal Quest polished 2D SD sprite sheet based on EXACT canonical floating lavender crystal wisp identity: angular purple diamond crystal body with blue expressive eyes, floating silver gloves, GOLD tuning fork ring crown, mint ribbon. LEFT facing. Eight genuinely DISTINCT full-body poses in STRICT 4 columns x 2 rows, equal slots, same crystal body size, 50px fully transparent gutters between all slots plus safety padding; complete crown ribbon gloves and any effect inside each slot. Row1: 1 relaxed floating idle hands low; 2 alert floating idle hands raised and ribbon drifting, eyes blinking; 3 anticipation leaned back RIGHT fists drawn back; 4 attack contact LEFT punch glove fully extended forward body lunges LEFT with short mint resonance ring attached to fist. Row2: 5 attack followthrough crystal pitched LEFT arms extended; 6 notice wide alarmed eyes hands up; 7 strongest recoil tilted sharply BACK RIGHT, eyes squeezed shut, crown tilted; 8 COMPLETE KNOCKDOWN crystal lying horizontally on its side on ground, closed eyes, slack gloves and crown and ribbon lying beside body, no recovery, no upright floating pose. Child-friendly, no breakage no cracks no injury. Real alpha transparent background, NO red fringe, NO background glow wash, NO floor, NO text or labels or grid. Each pose complete and separated with at least 50px empty alpha.",
+  "review": {
+    "status": "asset frame inspection complete",
+    "sourceSpacingDeviation": "model source spacing approximate; exact 50px RGBA review masters produced during normalization",
+    "inEngineReview": "not performed; user prohibited browser tests"
+  }
+}

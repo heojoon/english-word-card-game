@@ -1,0 +1,10 @@
+{
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a24649-a18a-7182-85c7-2362486c9bb1\\exec-093ee6fa-13c7-40de-b8dd-d4ccd42c17ec.png",
+  "destination": "assets/monsters/world-12/depot-sentry/depot-sentry-sd-identity.png",
+  "prompt": "Use case: stylized-concept. Asset type: Wordoria Crystal Quest World12 ordinary monster SD identity master, character alone with real transparent background. Image1 is STYLE reference (two idle frames of an existing World11 guard); create EXACTLY ONE new character, not a strip, and do not copy the old identity. A youthful nonsexualized chibi fantasy depot sentry, 2.7-head proportions, large expressive dark eyes, silver-lavender helmet with a small rectangular cargo-tag ornament, navy padded work uniform, mint short scarf, light cream-silver shoulder and knee armor. Broad small round shield shaped like a brass-rimmed cargo seal with violet crystal at center; SHORT blunt training spear. Upright ready idle pose facing LEFT, three-quarter side angle, full body complete boots and weapon, generous transparent margin all around. Clean polished 2D anime fantasy linework, soft dimensional cel shading, subtle silver highlights, lavender shadows, cyan/violet crystal palette matching reference. Friendly determined adversary, no blood, wounds, horror, text, logo, watermark, ground, scenery, pedestal or extra characters. Neutral soft lighting. Keep silhouette readable at 96px. Ground baseline bottom with empty margin. Transparent RGBA output.",
+  "tool": "image_gen",
+  "model": "not disclosed",
+  "type": "static-sd-identity",
+  "sharedAcrossLearningLevels": true,
+  "userApproved": false
+}

@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "referenced_image_paths": [
+    "assets/monsters/world-12/selka/selka-sd-identity.png"
+  ],
+  "prompt": "Production Crystal Quest polished anime SD/chibi eight-pose sprite sheet. Canonical exact identity reference Selka: violet hair tied low ponytail, lavender silver long coat armor, purple trousers, mint belt pouch, gold tuning ornaments, crescent purple crystal staff with mint orb. Preserve same face hair clothes prop proportions and palette in each pose. ALL upright poses LEFT FACING. Strict layout FOUR columns by TWO rows, 8 equal spacious slots, exactly50px genuine transparent gutters, fully transparent background with NO haze NO background glow NO colored matte. Full body + complete staff in every slot, no crops, same body scale, stable groundline. Row1: [1 relaxed idle staff upright right, 2 alert idle slight knee bend casting hand lifted, 3 attack anticipation staff drawn back RIGHT mint energy coiling by hand, 4 attack CONTACT casting arm thrust LEFT staff angled LEFT with small attached mint crescent pulse, clear active pose]. Row2: [5 active follow-through casting hand extended LEFT coat flowing, 6 hit notice startled face staff shielding chest, 7 strongest recoil leaning sharply BACK RIGHT eyes closed staff held, 8 COMPLETE KNOCKDOWN lying fully horizontal on back with staff parallel on ground and coat folded beneath, eyes closed unable to stand, NOT sitting NOT crouching]. Child-friendly no blood or injury or attacker. Separate all silhouettes at least50px of empty transparent alpha, all eight poses distinct. No text labels borders floor scenery shadows.",
+  "review": {
+    "status": "asset frame inspection complete",
+    "sourceSpacingDeviation": "model source spacing approximate; exact 50px RGBA review masters produced during normalization",
+    "inEngineReview": "not performed; user prohibited browser tests"
+  }
+}

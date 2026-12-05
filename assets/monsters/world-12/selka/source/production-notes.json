@@ -1,0 +1,9 @@
+{
+  "identity": "../selka-sd-identity.png",
+  "tool": "built-in image_gen",
+  "generatedLayout": "4x2, idle2 attack3 hit3 row-major",
+  "sourceFrameGapPx": 50,
+  "exactGapMaster": "../review/<state>-source-50px.png",
+  "alphaCleanup": "alpha <=16 set transparent; no color key, no redrawing",
+  "runtimeReview": "frame by frame light/violet/mobile composites; browser review omitted per user instruction"
+}

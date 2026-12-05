@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "referenced_image_paths": [
+    "assets/monsters/world-12/depot-sentry/depot-sentry-sd-identity.png"
+  ],
+  "prompt": "Create production Crystal Quest polished anime SD sprite source sheet from this EXACT canonical young depot sentry identity. Preserve silver crystal helmet, dark navy outfit, green scarf, spear and round gold-rim crystal shield; LEFT facing. 8 genuinely distinct full-body action poses, arranged STRICT 4 columns x 2 rows, equal cells, generous real transparent margins; exactly 50px fully transparent gutters between adjacent cells. No labels or floor or backgrounds. Same character scale, complete weapons inside each cell. Row 1: [1 relaxed ready idle with spear upright, 2 alert breathing idle bent knees shield higher, 3 attack anticipation spear pulled behind shoulder shield forward, 4 active spear thrust to LEFT with torso forward]. Row 2: [5 attack follow-through spear held fully extended LEFT, 6 hit notice shield raised in alarm, 7 strongest impact recoil leaning sharply BACK RIGHT shield thrown back, 8 COMPLETE KNOCKDOWN lying flat horizontally on ground, eyes closed, spear and shield held beside body, unable to stand]. Never use a crouch for frame8. Full bodies, no cropping; large head compact body consistent identity; child-friendly no injuries. At least 50 pixels transparent safety between any silhouettes. Actual transparent alpha.",
+  "review": {
+    "status": "asset frame inspection complete",
+    "sourceSpacingDeviation": "model source spacing approximate; exact 50px RGBA review masters produced during normalization",
+    "inEngineReview": "not performed; user prohibited browser tests"
+  }
+}

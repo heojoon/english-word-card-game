@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "referenced_image_paths": [
+    "assets/monsters/world-12/bran/bran-sd-identity.png"
+  ],
+  "prompt": "Create production mobile RPG Crystal Quest polished anime SD sprite source sheet. EXACT canonical Bran identity from image: short brown spiky hair, sturdy young male chibi, silver-lavender crystal armor, gold shoulder cape, tool belt, enormous double-headed violet crystal pulley hammer. ALL upright poses LEFT facing. 8 distinct full-body poses arranged STRICT 4 columns x 2 rows, equal slots with generous genuine transparent safety margins, exactly 50px transparent gutters. Same character BODY scale and stable foot groundline, hammer fully visible inside every cell. Row1: 1 relaxed ready idle hammer across body; 2 alert breathing idle slightly bent knees hammer angled; 3 ATTACK anticipation winding massive hammer overhead behind RIGHT shoulder; 4 ATTACK CONTACT smash hammer LOW LEFT with both hands, strong forward torso bend and wide legs. Row2: 5 attack follow-through low hammer left, arms extended; 6 hit notice braced alarm face hammer across chest; 7 hit strongest recoil leaning steeply BACK RIGHT eyes shut one foot lifted still holding hammer; 8 COMPLETE KNOCKDOWN lying fully horizontal on ground on back, eyes closed, hammer alongside body, unable to stand, NO crouch NO recovery. Preserve face hair clothes palette exact identity, large head compact body, complete weapons and hair. No blood no damage no attacker. Real transparent alpha; no colored edge contamination, no floor no text no labels no grid. At least50px transparent separation and all bodies complete.",
+  "review": {
+    "status": "asset frame inspection complete",
+    "sourceSpacingDeviation": "model source spacing approximate; exact 50px RGBA review masters produced during normalization",
+    "inEngineReview": "not performed; user prohibited browser tests"
+  }
+}

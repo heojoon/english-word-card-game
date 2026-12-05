@@ -1,0 +1,10 @@
+{
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a24649-a18a-7182-85c7-2362486c9bb1\\exec-0742f3fd-65a1-47ed-b0e2-5dae392a5eda.png",
+  "destination": "assets/monsters/world-12/pulley-automaton/pulley-automaton-sd-identity.png",
+  "prompt": "Use case: stylized-concept. Asset type: single ordinary monster SD identity master for Wordoria Crystal Quest World12. Image1 is clean polished 2D fantasy SD STYLE reference only, not subject. Create ONE cute compact crystal-powered PULLEY AUTOMATON, not a human guard. Three-head-tall chunky mechanical helper turned depot defender: cream limestone and pale silver rounded armor, lavender joints, brass pulley wheel on its back with short neatly coiled mint rope, cyan diamond crystal core in chest, two little expressive blue glass eyes, broad mittenlike mechanical hands and sturdy little boots. Holds a short round wooden cargo mallet in one hand, other open hand forward. Facing LEFT in full-body three-quarter idle pose. A restrained violet signal ribbon on shoulder. High-quality 2D anime chibi linework and soft dimensional cel shading, pastel fantasy collectible feel, clear readable silhouette at 96px. Character alone, real transparent RGBA background, generous safety margin around ALL parts including pulley and mallet. One automaton only, no copies, no panels, no labels, letters, numbers, ground, cast shadow, UI, watermark, pixel art, 3D plastic render, realistic industrial machinery, sparks obscuring silhouette, horror, injury. Not a boss.",
+  "tool": "image_gen",
+  "model": "not disclosed",
+  "type": "static-sd-identity",
+  "sharedAcrossLearningLevels": true,
+  "userApproved": false
+}

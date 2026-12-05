@@ -1,0 +1,10 @@
+{
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a24649-a18a-7182-85c7-2362486c9bb1\\exec-ec511e0d-ca1b-4670-83c0-4c90e1041454.png",
+  "destination": "assets/monsters/world-12/bran/bran-sd-identity.png",
+  "prompt": "Use case: stylized-concept. Asset type: Worldoria Crystal Quest World12 midboss BRAN SD/chibi identity master. Image1 is AUTHORITATIVE CHARACTER IDENTITY: preserve exactly its short sandy-brown hair, adult square face, thick eyebrows, silver-lavender work armor, navy quilted suit, ochre-gold short shoulder cape, mint shoulder straps, leather tool belt with three winch keys, and giant two-handed pulley-wheel hammer. Image2 is SD PROPORTION and rendering reference only; do not copy its guard costume or spear/shield. Transform Image1 into ONE full-body chibi 2.8-head-tall boss with large readable head, compact sturdy body and large gloves. Idle ready pose facing LEFT at three-quarter side view, both hands firmly gripping the hammer, hammer head at left and not covering face. Keep full weapon, both boots, hair, cape and belt inside canvas with at least 8% margins. Do not simplify away the circular brass rim and purple crystal spokes in hammer head. Clean 2D anime linework, soft dimensional cel shading, lavender-silver highlights and cyan crystals. Real transparent RGBA background, no ground plane, pedestal, vignette, text, logos, frame, labels, extra characters, second pose, gore, pixel art. This is a SINGLE static SD identity illustration, not a strip.",
+  "tool": "image_gen",
+  "model": "not disclosed",
+  "type": "static-sd-identity",
+  "sharedAcrossLearningLevels": true,
+  "userApproved": false
+}

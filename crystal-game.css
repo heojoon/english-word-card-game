@@ -1467,3 +1467,14 @@ body[data-screen="battle"] .arena.world-seven-c-battle{background-image:url('ass
 .story-world-map-14 .story-map-region{pointer-events:auto}
 @media(max-width:340px){.story-world-map-14{aspect-ratio:1/7.5}}
 @media(max-width:360px){.world-eleven-boss-arena .world-eleven-enemy{width:182px;height:156px;right:0}}
+
+/* World12: use real SD state strips; all learning information stays outside art. */
+.world-twelve-arena{background:linear-gradient(165deg,#e0f2f2 0%,#f7f0df 58%,#d4dfd4 100%);isolation:isolate}
+.world-twelve-enemy{position:absolute;right:14px;bottom:16px;width:142px;height:142px;z-index:4;background:none;border:0;box-shadow:none;transform:none}
+.world-twelve-enemy.world-twelve-boss{width:174px;height:149px}
+.world-twelve-sprite{display:block;width:100%;height:100%;background-repeat:no-repeat;transform-origin:50% 97.5%}
+.world-twelve-enemy.shielded:after{content:"";position:absolute;inset:8% 2%;border:3px solid #60d9cf;border-radius:48%;box-shadow:0 0 12px #60d9cf88;pointer-events:none}
+.world-twelve-notice{position:absolute;left:14px;right:14px;bottom:3px;z-index:8;text-align:center;font-size:12px;font-weight:800;color:#24214c;text-shadow:0 1px #fff;background:#f7f7ffde;border-radius:10px}
+.world-twelve-notice:empty{display:none}.world-twelve-notice.warning{color:#a72f43}
+.world-twelve-arena .guardian-health{z-index:7}.world-twelve-arena .abyss-hp-label{z-index:8}
+@media(max-width:360px){.world-twelve-enemy{right:4px;width:125px;height:125px}.world-twelve-enemy.world-twelve-boss{width:148px;height:127px}}

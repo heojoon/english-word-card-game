@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "referenced_image_paths": [
+    "assets/monsters/world-12/pulley-automaton/pulley-automaton-sd-identity.png"
+  ],
+  "prompt": "Production mobile RPG Crystal Quest polished anime SD sprite sheet. Image is canonical identity; preserve EXACT cream silver lavender little robot, cyan eyes and crystals, gold mint rope pulley backpack and wooden mallet. LEFT FACING in all upright poses. 8 DIFFERENT full-body action poses in STRICT FOUR columns TWO rows (4x2), equal cells and same body scale. Exactly 50px transparent gutters, extra transparent padding; complete mallet and backpack INSIDE each slot. Row1: 1 relaxed upright idle mallet low; 2 alert idle knees bent eyes blink mallet raised slightly; 3 anticipation mallet raised above head; 4 attack contact smashing mallet hard DOWN LEFT, legs wide and body bent. Row2: 5 follow-through mallet low LEFT and chest leaning forward; 6 notice surprised bright eyes mallet protecting chest; 7 strongest recoil thrown sharply backward RIGHT off balance; 8 complete knockdown robot lying flat horizontally on side with backpack and mallet, inactive eyes thin lines, NO crouching NO recovery. 8 complete robot bodies, no extra figures, no missing limbs, stable design. Transparent real alpha with no background, no floor, no text, no grid, no border; child-friendly no damage or injury. Keep every silhouette separated by minimum 50px empty alpha.",
+  "review": {
+    "status": "asset frame inspection complete",
+    "sourceSpacingDeviation": "model source spacing approximate; exact 50px RGBA review masters produced during normalization",
+    "inEngineReview": "not performed; user prohibited browser tests"
+  }
+}

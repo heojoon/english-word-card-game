@@ -9,7 +9,7 @@
     sniper:{image:'active-sniper-deadeyes.webp',name:'데드아이즈',icon:'sword',description:'MP 1 · 첫 정답부터 10초간 다음 정답의 힌트를 계속 보여줘요.'},
     bard:{image:'active-bard-healing-aria.png',name:'치유의 아리아',icon:'aura',description:'MP 1 · 하프의 선율로 HP를 1 회복해요. 최대 HP를 넘지 않아요.',availableFromStart:true}
   };
-  const isBoss=s=>Boolean(s.guardian||s.boss||s.keurus||s.vargas||s.trainingBoss||s.hiddenKind==='king');
+  const isBoss=s=>Boolean(s.worldTwelveBoss||s.guardian||s.boss||s.keurus||s.vargas||s.trainingBoss||s.hiddenKind==='king');
   function attach(s,classCode,{burn=()=>{},unlocked=false}={}){
     const definition=definitions[classCode];
     unlocked=Boolean(unlocked||definition?.availableFromStart);
