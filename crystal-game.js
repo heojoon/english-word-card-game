@@ -1353,7 +1353,7 @@
   function recoverAfterBattle(battle,clear,previousLevel=stats().level){
     if(!selectedCharacter||battle.localBossSkipped||(battle.storyCharacterId&&battle.storyCharacterId!==selectedCharacter.id))return;
     const stage=stages[selectedStage],chapter=stage?.storyChapter||1;
-    const finalStage=chapter===15?24:chapter===14?44:chapter===13?40:chapter<=3?7:chapter<=7?20:30;
+    const finalStage=chapter===15?44:chapter===14?44:chapter===13?40:chapter<=3?7:chapter<=7?20:30;
     const finalBossCleared=clear&&battle.story&&!battle.hiddenKind&&stage?.storyNumber===finalStage;
     if(!finalBossCleared&&stats().level<=previousLevel)return;
     const {hpMax,mpMax}=storyVitals(),vitals={hp:hpMax,mp:mpMax,hpMax,mpMax};
@@ -1635,7 +1635,7 @@
     if(stage.chapter===5&&[9,19].includes(stage.number)&&worldFiveHiddenKind(stage.key)){void startWorldFiveHidden(worldFiveHiddenKind(stage.key));return;}
     if(stage.chapter===3&&stage.number===7&&hasWordCrystalSpirit()){showCrystalGhostEncounter();return;}
     if((stage.chapter||1)===1&&stage.number===7){run={story:true,directBossStage:true,storyReplay:stageCleared(stage.key),result:null};pendingStoryRun=null;storyDialogueIndex=0;go('storyEpilogue');return;}
-    if(stage.chapter===15&&[1,12,24].includes(stage.number)){storyDialogueIndex=0;go(stage.number===1?'storyChapterSevenIntro':stage.number===12?'storyChapterSevenMidbossStart':'storyChapterSevenBossStart');return;}
+    if(stage.chapter===15&&[1,22,44].includes(stage.number)){storyDialogueIndex=0;go(stage.number===1?'storyChapterSevenIntro':stage.number===22?'storyChapterSevenMidbossStart':'storyChapterSevenBossStart');return;}
     if(stage.chapter===14&&[1,22,44].includes(stage.number)){storyDialogueIndex=0;go(stage.number===1?'storyChapterSevenIntro':stage.number===22?'storyChapterSevenMidbossStart':'storyChapterSevenBossStart');return;}
     if(stage.chapter===13&&[1,20,40,43].includes(stage.number)){storyDialogueIndex=0;go(stage.number===1?'storyChapterSevenIntro':stage.number===20?'storyChapterSevenMidbossStart':'storyChapterSevenBossStart');return;}
     if([11,12].includes(stage.chapter)&&[1,15,30].includes(stage.number)){storyDialogueIndex=0;go(stage.number===1?'storyChapterSevenIntro':stage.number===15?'storyChapterSevenMidbossStart':'storyChapterSevenBossStart');return;}
@@ -3418,6 +3418,10 @@
     if(run.worldTwelveBoss){const skill=window.WORDORIA_WORLD_TWELVE_BOSS.skillVisual(run),notice=document.querySelector('.world-twelve-notice');if(notice){notice.textContent=skill.notice||'';notice.classList.toggle('warning',skill.warning);}$('arena')?.classList.toggle('wrong',Boolean(run.stunned||skill.playerHit));$('arena')?.classList.toggle('story-stunned',Boolean(run.stunned||skill.playerHit));document.querySelector('.world-twelve-enemy')?.classList.toggle('shielded',skill.shield);if($('twelve-hp-fill'))$('twelve-hp-fill').style.width=`${run.bossHp/run.bossMaxHp*100}%`;if($('twelve-hp-label'))$('twelve-hp-label').textContent=`HP ${run.bossHp} / ${run.bossMaxHp} · DMG ${run.bossAttackSteps}`;}
     updateWarriorSlash();refreshNewSkillFeedback();
   }
+  function worldTwelveLocalBossClaimed(stage,kind){
+    const legacyStage=`스토리 12장 ${kind==='bran'?12:24} · 흰재 분지의 여섯 받침`;
+    return demoState.records.some(r=>r.player===player&&r.cleared&&(r.stage===stage||(r.stage===legacyStage&&String(r.id).startsWith('demo-world12-'))));
+  }
   async function saveWorldTwelveBossResult(battle){
     if(battle.savingWorldTwelve||battle.result?.game_score_id)return;
     battle.savingWorldTwelve=true;battle.saveError=false;battle.saveRetryable=false;
@@ -3425,7 +3429,7 @@
       if(battle.bossHp!==0||!Number.isInteger(battle.correct)||battle.correct<0)throw Error('boss not cleared');
       const stage=stageRecordName(battle.storyStageKey),characterId=battle.storyCharacterId;
       if(localMode){
-        const character=demoState.characters.find(c=>c.id===characterId),claimed=demoState.records.some(r=>r.player===player&&r.stage===stage&&r.cleared);
+        const character=demoState.characters.find(c=>c.id===characterId),claimed=worldTwelveLocalBossClaimed(stage,battle.worldTwelveBoss);
         if(!character)throw Error('character unavailable');
         const info=window.WORDORIA_WORLD_TWELVE_BOSS.config(battle.worldTwelveBoss,battle.worldTwelveLevel),reward=claimed?0:earnedCoins(battle.correct,true)+Number(battle.slashBonus||0)+info.firstExtra;
         const row={id:`demo-world12-${crypto.randomUUID()}`,player,stage,character_id:characterId,correct:battle.correct,total:Math.max(1,battle.correct),cleared:true,duration_ms:Math.max(1,Math.round(battle.elapsed)),coins_earned:reward,created_at:new Date().toISOString()};
@@ -3790,7 +3794,7 @@
       selectedStoryStage=next?.key||storyStage.key;
       selectedStoryWorld=storyStage.chapter||1;
     }
-    go(clear&&run.story&&storyStage?.chapter===15&&[12,24].includes(storyStage.number)?(storyStage.number===12?'storyChapterSevenMidbossEnd':'storyChapterSevenBossEnd'):clear&&run.story&&storyStage?.chapter===14&&[22,44].includes(storyStage.number)?(storyStage.number===22?'storyChapterSevenMidbossEnd':'storyChapterSevenBossEnd'):clear&&run.story&&storyStage?.chapter===13&&[20,40,43].includes(storyStage.number)?(storyStage.number===20?'storyChapterSevenMidbossEnd':'storyChapterSevenBossEnd'):clear&&run.arkaon?'storyChapterSevenMidbossEnd':clear&&run.story&&[8,9,10,11,12].includes(storyStage?.chapter)&&(storyStage?.chapter===10?[10,30]:[15,30]).includes(storyStage?.number)?(storyStage.number===(storyStage.chapter===10?10:15)?'storyChapterSevenMidbossEnd':'storyChapterSevenBossEnd'):clear&&run.story&&storyStage?.chapter===6&&storyStage?.number===20?'storyChapterSixBBossEnd':clear&&run.story&&storyStage?.chapter===6&&storyStage?.number===10?'storyChapterSixBMidbossEnd':clear&&run.story&&storyStage?.chapter===7&&storyStage?.number===20?'storyChapterSixABossEnd':clear&&run.story&&storyStage?.chapter===7&&storyStage?.number===10?'storyChapterSixAMidbossEnd':clear&&run.story&&storyStage?.chapter===5&&storyStage?.number===10?'storyChapterFiveMidbossEnd':clear&&run.story&&storyStage?.chapter===4&&storyStage?.number===20?'storyChapterFourBossEnd':clear&&run.story&&storyStage?.chapter===4&&storyStage?.number===10?'storyChapterFourMidbossEnd':clear&&run.story&&storyStage?.chapter===2&&storyStage?.number===7?'storyChapterTwoBossEnd':clear&&run.story&&(storyStage?.epilogue||((storyStage?.chapter||1)===1&&storyStage?.number===7))?'storyEpilogue':'result');
+    go(clear&&run.story&&storyStage?.chapter===15&&[22,44].includes(storyStage.number)?(storyStage.number===22?'storyChapterSevenMidbossEnd':'storyChapterSevenBossEnd'):clear&&run.story&&storyStage?.chapter===14&&[22,44].includes(storyStage.number)?(storyStage.number===22?'storyChapterSevenMidbossEnd':'storyChapterSevenBossEnd'):clear&&run.story&&storyStage?.chapter===13&&[20,40,43].includes(storyStage.number)?(storyStage.number===20?'storyChapterSevenMidbossEnd':'storyChapterSevenBossEnd'):clear&&run.arkaon?'storyChapterSevenMidbossEnd':clear&&run.story&&[8,9,10,11,12].includes(storyStage?.chapter)&&(storyStage?.chapter===10?[10,30]:[15,30]).includes(storyStage?.number)?(storyStage.number===(storyStage.chapter===10?10:15)?'storyChapterSevenMidbossEnd':'storyChapterSevenBossEnd'):clear&&run.story&&storyStage?.chapter===6&&storyStage?.number===20?'storyChapterSixBBossEnd':clear&&run.story&&storyStage?.chapter===6&&storyStage?.number===10?'storyChapterSixBMidbossEnd':clear&&run.story&&storyStage?.chapter===7&&storyStage?.number===20?'storyChapterSixABossEnd':clear&&run.story&&storyStage?.chapter===7&&storyStage?.number===10?'storyChapterSixAMidbossEnd':clear&&run.story&&storyStage?.chapter===5&&storyStage?.number===10?'storyChapterFiveMidbossEnd':clear&&run.story&&storyStage?.chapter===4&&storyStage?.number===20?'storyChapterFourBossEnd':clear&&run.story&&storyStage?.chapter===4&&storyStage?.number===10?'storyChapterFourMidbossEnd':clear&&run.story&&storyStage?.chapter===2&&storyStage?.number===7?'storyChapterTwoBossEnd':clear&&run.story&&(storyStage?.epilogue||((storyStage?.chapter||1)===1&&storyStage?.number===7))?'storyEpilogue':'result');
 
     if(clear){document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:'success'}}));}
   }

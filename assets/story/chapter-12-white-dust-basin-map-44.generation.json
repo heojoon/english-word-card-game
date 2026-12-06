@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-06",
+  "world": 12,
+  "title": "흰재 분지의 여섯 받침 · 44단계",
+  "tool": "image_gen.imagegen (built-in)",
+  "model": "not disclosed by tool",
+  "styleReference": "assets/story/chapter-1-library-map.webp",
+  "layoutReference": "assets/story/chapter-12-white-dust-basin-map.png",
+  "guide": "WORLD_MAP_IMAGE_GUIDE.md",
+  "prompts": [
+    {
+      "panel": 1,
+      "prompt": "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\nUse case: stylized-concept.\nAsset type: Wordoria Crystal Quest WORLD 12 map, panel 1 of four consecutive vertical panels, total 44 stages.\nReference roles: Image 1 authoritative STYLE; Image 2 world12 existing map geography/materials only. EXTEND that region, not duplicate all its landmarks into every quarter. This is NOT ash or volcanic wasteland. Natural shapes and proportions, never squashed scenery.\nScene: TOP QUARTER, stages 1–11. White limestone basin entrance with grassy cream rock terraces, ruined small entrance arch at TOP side, wheel tracks, tiny lavender-roofed depot sheds at edges, turquoise drainage channel. No large destination building. Exit bottom center.\nComposition: portrait 2:3, 1024x1536, full bleed, elevated 3/4 view. This image is only ONE quarter of a 1024x6144 scroll. NO horizon or sky band at top, no frame. Land and path continue across top and bottom edges at x50%; edges level cream terrace grass on sides. Single connected gold path enters TOP CENTER and proceeds through every stage strictly DOWNWARD, exits BOTTOM CENTER. No branch, no route returning upwards.\nGameplay contract: EXACTLY ELEVEN distinct violet-blue crystal waypoints on gold-rimmed circular pedestals, one per consecutive horizontal band. Crystal about 45px tall; base about 75px wide. Generous separated scenic area between stages. Normalized requested centers for stages 1–11: [{\"stage\":1,\"x\":50,\"y\":5},{\"stage\":2,\"x\":70,\"y\":13.9},{\"stage\":3,\"x\":76,\"y\":22.8},{\"stage\":4,\"x\":58,\"y\":31.700000000000003},{\"stage\":5,\"x\":34,\"y\":40.6},{\"stage\":6,\"x\":24,\"y\":49.5},{\"stage\":7,\"x\":36,\"y\":58.400000000000006},{\"stage\":8,\"x\":60,\"y\":67.30000000000001},{\"stage\":9,\"x\":76,\"y\":76.2},{\"stage\":10,\"x\":64,\"y\":85.10000000000001},{\"stage\":11,\"x\":50,\"y\":94}]. All 11 discs fully visible, no extra waypoint-like discs, no decorative purple cargo crystals on circular gold bases. Use distant cyan crystals as scenery only. Count EXACTLY 11. Final waypoint y94%, keep its base fully visible. Keep all nodes unobscured, path broad, warm sunny hopeful adventure. DO NOT DRAW NUMBERS OR LABELS.\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+      "source": "assets/story/source/world-12/map44-panel-1-original.png",
+      "toolOutputHint": "Generated images are saved to C:\\Users\\Administrator\\.codex\\generated_images\\01a248bd-302e-7973-ac5b-9b49f586ea13 as C:\\Users\\Administrator\\.codex\\generated_images\\01a248bd-302e-7973-ac5b-9b49f586ea13\\exec-706b08df-fbde-4f5b-b54c-d64366fd73a4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "panel": 2,
+      "prompt": "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\nUse case: stylized-concept.\nAsset type: Wordoria Crystal Quest WORLD 12 map, panel 2 of four consecutive vertical panels, total 44 stages.\nReference roles: Image 1 authoritative STYLE; Image 2 world12 existing map geography/materials only. EXTEND that region, not duplicate all its landmarks into every quarter. This is NOT ash or volcanic wasteland. Natural shapes and proportions, never squashed scenery.\nScene: SECOND QUARTER, stages 12–22. Abandoned loading yard and timber transport bridge. Cream stone terraces, lavender-roofed loading sheds along side edges, timber pulley crane at side. Last stage near BOTTOM sits on a broad timber transport bridge crossing turquoise gorge. Do not obscure final waypoint with bridge rails. Top and bottom golden road centered.\nComposition: portrait 2:3, 1024x1536, full bleed, elevated 3/4 view. This image is only ONE quarter of a 1024x6144 scroll. NO horizon or sky band at top, no frame. Land and path continue across top and bottom edges at x50%; edges level cream terrace grass on sides. Single connected gold path enters TOP CENTER and proceeds through every stage strictly DOWNWARD, exits BOTTOM CENTER. No branch, no route returning upwards.\nGameplay contract: EXACTLY ELEVEN distinct violet-blue crystal waypoints on gold-rimmed circular pedestals, one per consecutive horizontal band. Crystal about 45px tall; base about 75px wide. Generous separated scenic area between stages. Normalized requested centers for stages 12–22: [{\"stage\":12,\"x\":50,\"y\":5},{\"stage\":13,\"x\":70,\"y\":13.9},{\"stage\":14,\"x\":76,\"y\":22.8},{\"stage\":15,\"x\":58,\"y\":31.700000000000003},{\"stage\":16,\"x\":34,\"y\":40.6},{\"stage\":17,\"x\":24,\"y\":49.5},{\"stage\":18,\"x\":36,\"y\":58.400000000000006},{\"stage\":19,\"x\":60,\"y\":67.30000000000001},{\"stage\":20,\"x\":76,\"y\":76.2},{\"stage\":21,\"x\":64,\"y\":85.10000000000001},{\"stage\":22,\"x\":50,\"y\":94}]. All 11 discs fully visible, no extra waypoint-like discs, no decorative purple cargo crystals on circular gold bases. Use distant cyan crystals as scenery only. Count EXACTLY 11. Final waypoint y94%, keep its base fully visible. Keep all nodes unobscured, path broad, warm sunny hopeful adventure. DO NOT DRAW NUMBERS OR LABELS.\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+      "source": "assets/story/source/world-12/map44-panel-2-original.png",
+      "toolOutputHint": "Generated images are saved to C:\\Users\\Administrator\\.codex\\generated_images\\01a248bd-302e-7973-ac5b-9b49f586ea13 as C:\\Users\\Administrator\\.codex\\generated_images\\01a248bd-302e-7973-ac5b-9b49f586ea13\\exec-5c719dac-746d-4e17-9f51-6f53d861559f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "panel": 3,
+      "prompt": "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\nUse case: stylized-concept.\nAsset type: Wordoria Crystal Quest WORLD 12 map, panel 3 of four consecutive vertical panels, total 44 stages.\nReference roles: Image 1 authoritative STYLE; Image 2 world12 existing map geography/materials only. EXTEND that region, not duplicate all its landmarks into every quarter. This is NOT ash or volcanic wasteland. Natural shapes and proportions, never squashed scenery.\nScene: THIRD QUARTER, stages 23–33. Descending maintenance paths below transport bridge: cream limestone terraces, hanging crystal cargo baskets and rope winches, small repair sheds at edges, gentle turquoise waterfalls, lush shrubs. No final destination yet. Top and bottom golden road centered.\nComposition: portrait 2:3, 1024x1536, full bleed, elevated 3/4 view. This image is only ONE quarter of a 1024x6144 scroll. NO horizon or sky band at top, no frame. Land and path continue across top and bottom edges at x50%; edges level cream terrace grass on sides. Single connected gold path enters TOP CENTER and proceeds through every stage strictly DOWNWARD, exits BOTTOM CENTER. No branch, no route returning upwards.\nGameplay contract: EXACTLY ELEVEN distinct violet-blue crystal waypoints on gold-rimmed circular pedestals, one per consecutive horizontal band. Crystal about 45px tall; base about 75px wide. Generous separated scenic area between stages. Normalized requested centers for stages 23–33: [{\"stage\":23,\"x\":50,\"y\":5},{\"stage\":24,\"x\":70,\"y\":13.9},{\"stage\":25,\"x\":76,\"y\":22.8},{\"stage\":26,\"x\":58,\"y\":31.700000000000003},{\"stage\":27,\"x\":34,\"y\":40.6},{\"stage\":28,\"x\":24,\"y\":49.5},{\"stage\":29,\"x\":36,\"y\":58.400000000000006},{\"stage\":30,\"x\":60,\"y\":67.30000000000001},{\"stage\":31,\"x\":76,\"y\":76.2},{\"stage\":32,\"x\":64,\"y\":85.10000000000001},{\"stage\":33,\"x\":50,\"y\":94}]. All 11 discs fully visible, no extra waypoint-like discs, no decorative purple cargo crystals on circular gold bases. Use distant cyan crystals as scenery only. Count EXACTLY 11. Final waypoint y94%, keep its base fully visible. Keep all nodes unobscured, path broad, warm sunny hopeful adventure. DO NOT DRAW NUMBERS OR LABELS.\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+      "source": "assets/story/source/world-12/map44-panel-3-original.png",
+      "toolOutputHint": "Generated images are saved to C:\\Users\\Administrator\\.codex\\generated_images\\01a248bd-302e-7973-ac5b-9b49f586ea13 as C:\\Users\\Administrator\\.codex\\generated_images\\01a248bd-302e-7973-ac5b-9b49f586ea13\\exec-57537ee7-4358-4c46-ba4d-593dad7269c2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "panel": 4,
+      "prompt": "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\nUse case: stylized-concept.\nAsset type: Wordoria Crystal Quest WORLD 12 map, panel 4 of four consecutive vertical panels, total 44 stages.\nReference roles: Image 1 authoritative STYLE; Image 2 world12 existing map geography/materials only. EXTEND that region, not duplicate all its landmarks into every quarter. This is NOT ash or volcanic wasteland. Natural shapes and proportions, never squashed scenery.\nScene: BOTTOM QUARTER, stages 34–44. Assembly courtyard approach. Cream stone maintenance terraces lead DOWN to a grand circular assembly courtyard at BOTTOM. Exactly TWO tall empty cream stone machinery supports with lavender panels and gold fittings flank final stage on left and right, linked by faint cyan line. No other similar pillars. FINAL stage 44 at (50%,94%) in assembly courtyard BELOW the machinery pillars. Top golden road centered.\nComposition: portrait 2:3, 1024x1536, full bleed, elevated 3/4 view. This image is only ONE quarter of a 1024x6144 scroll. NO horizon or sky band at top, no frame. Land and path continue across top and bottom edges at x50%; edges level cream terrace grass on sides. Single connected gold path enters TOP CENTER and proceeds through every stage strictly DOWNWARD, exits BOTTOM CENTER. No branch, no route returning upwards.\nGameplay contract: EXACTLY ELEVEN distinct violet-blue crystal waypoints on gold-rimmed circular pedestals, one per consecutive horizontal band. Crystal about 45px tall; base about 75px wide. Generous separated scenic area between stages. Normalized requested centers for stages 34–44: [{\"stage\":34,\"x\":50,\"y\":5},{\"stage\":35,\"x\":70,\"y\":13.9},{\"stage\":36,\"x\":76,\"y\":22.8},{\"stage\":37,\"x\":58,\"y\":31.700000000000003},{\"stage\":38,\"x\":34,\"y\":40.6},{\"stage\":39,\"x\":24,\"y\":49.5},{\"stage\":40,\"x\":36,\"y\":58.400000000000006},{\"stage\":41,\"x\":60,\"y\":67.30000000000001},{\"stage\":42,\"x\":76,\"y\":76.2},{\"stage\":43,\"x\":64,\"y\":85.10000000000001},{\"stage\":44,\"x\":50,\"y\":94}]. All 11 discs fully visible, no extra waypoint-like discs, no decorative purple cargo crystals on circular gold bases. Use distant cyan crystals as scenery only. Count EXACTLY 11. Final waypoint y94%, keep its base fully visible. Keep all nodes unobscured, path broad, warm sunny hopeful adventure. DO NOT DRAW NUMBERS OR LABELS.\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+      "source": "assets/story/source/world-12/map44-panel-4-original.png",
+      "toolOutputHint": "Generated images are saved to C:\\Users\\Administrator\\.codex\\generated_images\\01a248bd-302e-7973-ac5b-9b49f586ea13 as C:\\Users\\Administrator\\.codex\\generated_images\\01a248bd-302e-7973-ac5b-9b49f586ea13\\exec-2853b938-b0ed-455b-871f-5e81516d3728.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    }
+  ],
+  "runtime": "assets/story/chapter-12-white-dust-basin-map-44.webp",
+  "actualDimensions": [
+    1024,
+    6144
+  ],
+  "targetDimensions": [
+    1024,
+    6144
+  ],
+  "processing": "Four original 1024x1536 panels concatenated at native proportions. Three seam corrections generated against square crops, proportionally normalized to 1024 square and composited with 160px feathered edges. Original waypoint regions protected by masks (184x153px, 8px feather) to preserve all 44 measured centers. No global stretching or cropping.",
+  "review": {
+    "waypointCount": 44,
+    "positionMethod": "Manual gold pedestal centers in original panels",
+    "direction": "top-to-bottom",
+    "userApproval": false,
+    "browserAlignment": "Chromium local demo: 320/390/768px viewports, 1:6 rendered ratio, 44 buttons, stages22/44 selection and mobile captures checked.",
+    "style": "Visually compared all four panels with chapter-1 library reference; 11 gold waypoint pedestals per panel.",
+    "seams": "Visually reviewed connected gold path, limestone and stream transitions. Original waypoint centers preserved."
+  },
+  "positions": [
+    {
+      "stage": 1,
+      "xPercent": 49.6094,
+      "yPercent": 2.1484
+    },
+    {
+      "stage": 2,
+      "xPercent": 69.9219,
+      "yPercent": 3.8411
+    },
+    {
+      "stage": 3,
+      "xPercent": 76.3672,
+      "yPercent": 6.1035
+    },
+    {
+      "stage": 4,
+      "xPercent": 58.2031,
+      "yPercent": 7.9915
+    },
+    {
+      "stage": 5,
+      "xPercent": 35.5469,
+      "yPercent": 9.6029
+    },
+    {
+      "stage": 6,
+      "xPercent": 22.2656,
+      "yPercent": 11.7188
+    },
+    {
+      "stage": 7,
+      "xPercent": 37.4023,
+      "yPercent": 13.3626
+    },
+    {
+      "stage": 8,
+      "xPercent": 60.5469,
+      "yPercent": 15.2181
+    },
+    {
+      "stage": 9,
+      "xPercent": 76.4648,
+      "yPercent": 17.3177
+    },
+    {
+      "stage": 10,
+      "xPercent": 60.8398,
+      "yPercent": 19.4661
+    },
+    {
+      "stage": 11,
+      "xPercent": 44.7266,
+      "yPercent": 22.0052
+    },
+    {
+      "stage": 12,
+      "xPercent": 50,
+      "yPercent": 26.6439
+    },
+    {
+      "stage": 13,
+      "xPercent": 71.582,
+      "yPercent": 28.0762
+    },
+    {
+      "stage": 14,
+      "xPercent": 78.0273,
+      "yPercent": 30.1432
+    },
+    {
+      "stage": 15,
+      "xPercent": 57.6172,
+      "yPercent": 32.1615
+    },
+    {
+      "stage": 16,
+      "xPercent": 29.9805,
+      "yPercent": 33.4635
+    },
+    {
+      "stage": 17,
+      "xPercent": 19.043,
+      "yPercent": 35.5957
+    },
+    {
+      "stage": 18,
+      "xPercent": 34.2773,
+      "yPercent": 37.2559
+    },
+    {
+      "stage": 19,
+      "xPercent": 61.7188,
+      "yPercent": 38.7533
+    },
+    {
+      "stage": 20,
+      "xPercent": 73.9258,
+      "yPercent": 41.1784
+    },
+    {
+      "stage": 21,
+      "xPercent": 50.7813,
+      "yPercent": 42.8385
+    },
+    {
+      "stage": 22,
+      "xPercent": 49.0234,
+      "yPercent": 45.8008
+    },
+    {
+      "stage": 23,
+      "xPercent": 49.3164,
+      "yPercent": 51.5462
+    },
+    {
+      "stage": 24,
+      "xPercent": 74.0234,
+      "yPercent": 53.1087
+    },
+    {
+      "stage": 25,
+      "xPercent": 80.6641,
+      "yPercent": 55.1432
+    },
+    {
+      "stage": 26,
+      "xPercent": 56.543,
+      "yPercent": 57.0964
+    },
+    {
+      "stage": 27,
+      "xPercent": 29.5898,
+      "yPercent": 58.9518
+    },
+    {
+      "stage": 28,
+      "xPercent": 17.5781,
+      "yPercent": 61.1491
+    },
+    {
+      "stage": 29,
+      "xPercent": 37.207,
+      "yPercent": 62.6139
+    },
+    {
+      "stage": 30,
+      "xPercent": 64.8438,
+      "yPercent": 64.1439
+    },
+    {
+      "stage": 31,
+      "xPercent": 80.5664,
+      "yPercent": 67.0573
+    },
+    {
+      "stage": 32,
+      "xPercent": 59.4727,
+      "yPercent": 68.9941
+    },
+    {
+      "stage": 33,
+      "xPercent": 42.0898,
+      "yPercent": 72.1191
+    },
+    {
+      "stage": 34,
+      "xPercent": 50,
+      "yPercent": 76.4486
+    },
+    {
+      "stage": 35,
+      "xPercent": 70.3125,
+      "yPercent": 77.832
+    },
+    {
+      "stage": 36,
+      "xPercent": 79.1992,
+      "yPercent": 79.6875
+    },
+    {
+      "stage": 37,
+      "xPercent": 56.25,
+      "yPercent": 81.0547
+    },
+    {
+      "stage": 38,
+      "xPercent": 30.0781,
+      "yPercent": 82.4382
+    },
+    {
+      "stage": 39,
+      "xPercent": 21.1914,
+      "yPercent": 84.6029
+    },
+    {
+      "stage": 40,
+      "xPercent": 36.6211,
+      "yPercent": 86.263
+    },
+    {
+      "stage": 41,
+      "xPercent": 60.0586,
+      "yPercent": 87.6302
+    },
+    {
+      "stage": 42,
+      "xPercent": 78.0273,
+      "yPercent": 89.3229
+    },
+    {
+      "stage": 43,
+      "xPercent": 59.7656,
+      "yPercent": 90.8691
+    },
+    {
+      "stage": 44,
+      "xPercent": 49.9023,
+      "yPercent": 96.9727
+    }
+  ],
+  "seamCorrections": "assets/story/source/world-12/map44-join-prompts.json"
+}

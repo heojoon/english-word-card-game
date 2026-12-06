@@ -28,7 +28,7 @@
   },
   "bosses": {
     "bran": {
-      "stage": 12,
+      "stage": 22,
       "name": "권양감독 브란",
       "illustration": "assets/novel/characters/char_bran_world12_standing.png",
       "sd": "assets/monsters/world-12/bran/bran-sd-identity.png",
@@ -58,7 +58,7 @@
       }
     },
     "selka": {
-      "stage": 24,
+      "stage": 44,
       "name": "조율관 셀카",
       "illustration": "assets/novel/characters/char_selka_world12_standing.png",
       "sd": "assets/monsters/world-12/selka/selka-sd-identity.png",

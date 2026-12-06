@@ -1469,6 +1469,12 @@ body[data-screen="battle"] .arena.world-seven-c-battle{background-image:url('ass
 @media(max-width:360px){.world-eleven-boss-arena .world-eleven-enemy{width:182px;height:156px;right:0}}
 
 /* World12: use real SD state strips; all learning information stays outside art. */
+.story-world-map-15{aspect-ratio:1/6;width:calc(100% + 32px);margin-inline:-16px}
+.story-world-map-15 .story-world-map-art{object-fit:contain}
+.story-world-map-15 .story-map-node{width:44px;height:44px;min-width:44px;min-height:44px;pointer-events:none}
+.story-world-map-15 button.story-map-node::after{content:'';position:absolute;inset:0;border-radius:50%;clip-path:circle(50%);pointer-events:auto}
+.story-world-map-15 .story-map-navigation{pointer-events:none}
+.story-world-map-15 .story-map-region{pointer-events:auto}
 .world-twelve-arena{background:linear-gradient(165deg,#e0f2f2 0%,#f7f0df 58%,#d4dfd4 100%);isolation:isolate}
 .world-twelve-enemy{position:absolute;right:14px;bottom:16px;width:142px;height:142px;z-index:4;background:none;border:0;box-shadow:none;transform:none}
 .world-twelve-enemy.world-twelve-boss{width:174px;height:149px}
