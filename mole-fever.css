@@ -1,0 +1,18 @@
+.mole-fever{max-width:560px;margin:auto;color:var(--ink,#24214c)}
+.mole-fever h1{font-size:clamp(24px,6vw,34px);margin:8px 0}
+.mole-fever .fever-hud{gap:12px;flex-wrap:wrap}
+.mole-fever .mole-speed{display:block;color:#5751d8;font-weight:800;margin:10px 0}
+.mole-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,20px);padding:20px 12px;border:1px solid #dedcf6;border-radius:28px;background:radial-gradient(ellipse at top,#fff,#eeedff 70%);box-shadow:0 12px 36px #5751d81a}
+.mole-hole{position:relative;isolation:isolate;aspect-ratio:1;min-height:68px;overflow:hidden;border:0;border-radius:45%;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;padding:0}
+.mole-hole:disabled{opacity:1;cursor:default}
+.mole-hole:focus-visible{outline:3px solid #5751d8;outline-offset:2px}
+.mole-hole:after{content:'';position:absolute;inset:66% 3% 4%;border-radius:50%;background:radial-gradient(ellipse,#302751 35%,#a49ac7 62%,#d9d2ef 65%);z-index:-1}
+.mole-creature{position:absolute;left:17%;right:17%;bottom:15%;height:68%;border-radius:48% 48% 38% 38%;background:radial-gradient(ellipse at 35% 20%,#d4b9ed,#9d78bd 65%,#795896);box-shadow:inset 0 -7px 0 #72508b33;animation:mole-emerge .14s ease-out;transform-origin:50% 100%}
+.mole-creature:before{content:'';position:absolute;width:30%;height:32%;left:35%;top:-13%;background:linear-gradient(135deg,#d8ffff,#60d9cf 55%,#7868ef);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.mole-eyes{position:absolute;left:25%;right:25%;top:35%;display:flex;justify-content:space-between;color:#24214c;font-size:clamp(13px,4vw,22px);line-height:1}
+.mole-nose{position:absolute;left:37%;right:37%;top:54%;height:20%;border-radius:50%;background:#f5d7eb;border-bottom:3px solid #795896}
+.mole-caught .mole-creature{transform:scale(.85);filter:brightness(1.2);animation:none}
+.mole-gain{position:absolute;inset:12% 0 auto;font-size:clamp(18px,5vw,28px);font-weight:900;color:#5751d8;text-shadow:0 2px #fff;z-index:2}
+.mole-fever-note{font-size:14px;color:#74718a;line-height:1.6}
+@keyframes mole-emerge{from{transform:translateY(70%) scale(.9)}to{transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.mole-creature{animation:none}}

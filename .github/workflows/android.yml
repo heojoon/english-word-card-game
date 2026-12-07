@@ -20,6 +20,8 @@ on:
       - 'map-creator-entry.js'
       - 'crystal-game.js'
       - 'crystal-game.css'
+      - 'mole-fever.js'
+      - 'mole-fever.css'
       - 'native-bridge.js'
       - 'playable-preview.css'
       - 'playable-preview.js'

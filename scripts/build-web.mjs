@@ -21,6 +21,8 @@ const files = [
   'character-select-concepts.js',
   'crystal-game.css',
   'crystal-game.js',
+  'mole-fever.js',
+  'mole-fever.css',
   'blackroot-elder-boss.js',
   'vargas-boss.js',
   'world-nine-boss.js',
