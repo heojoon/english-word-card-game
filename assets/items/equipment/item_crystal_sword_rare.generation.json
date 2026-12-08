@@ -1,0 +1,67 @@
+{
+  "set": "crystal",
+  "rarity": "rare",
+  "rarity_stars": 3,
+  "tool": "image_gen.imagegen",
+  "prompt_origin": "New Crystal-set prompts; common rendering constraints from crystal-quest-item-art, not copied Light/Corrupted prompts.",
+  "references": [
+    {
+      "path": "assets/items/equipment/item_gale_boots_normal.webp",
+      "role": "Primary silver/lavender material and rendering authority"
+    },
+    {
+      "path": "assets/items/equipment/item_starlight_crown_legendary.webp",
+      "role": "Violet/cyan crystal refraction; reduced ornament for Rare tier"
+    }
+  ],
+  "transparent_background": true,
+  "user_approved": false,
+  "prompt": "Use case: stylized-concept. Create ONE individual transparent square equipment icon for Wordoria Crystal Quest's new CRYSTAL set. Rarity: Rare, three-star metadata only (DO NOT draw stars). Reference image 1 (Gale boots) is the PRIMARY rendering and metal material authority: softly blended painterly volume, soft silver highlights, pale lavender shadows, rounded metal, thin violet contours, clean smooth enamel finish. Reference image 2 (Starlight crown) is ONLY the authority for violet-blue/cyan crystal refraction and collectible polish; greatly REDUCE its gold ornament and aura to rare tier. NEW SET DESIGN: structural violet-blue and mint-cyan translucent crystal facets held in pearl-silver settings, pale lavender textile, repeated elongated diamond prism motif, restrained soft luminous core, medium ornament density, NO gold-dominant palette. Friendly collectible mobile fantasy, not gritty. COMPOSITION: one centered object (boots are one pair) mild three-quarter view; complete silhouette, square canvas, roughly 10% transparent margin on ALL sides, readable at 64px. Real transparent alpha including holes. No characters, hands, mannequin, floor, pedestal, cast ground shadow, frame, price, lettering, stars, watermark, thick black outlines, hard cel shading, pixel art, low-poly or photorealism. Do not copy boots or crown as the subject unless specified below. SUBJECT: One complete single-handed sword, diagonal tip upper right and pommel lower left, broad translucent violet-blue crystal blade with cyan refraction, silver rounded crossguard and lavender wrapped grip. Clearly show blade tip and pommel.",
+  "part": "sword",
+  "original": {
+    "path": "output/imagegen/crystal-equipment/item_crystal_sword_rare.original.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_bbox_threshold_8": [
+      175,
+      88,
+      1169,
+      1174
+    ]
+  },
+  "runtime": {
+    "path": "assets/items/equipment/item_crystal_sword_rare.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  "padding": "Original square canvas preserved; uniform Lanczos resize only. No background removal.",
+  "review": {
+    "path": "output/imagegen/crystal-equipment/review/sword.png",
+    "backgrounds": [
+      "#F7F7FF",
+      "#5751D8"
+    ],
+    "sizes": [
+      512,
+      64,
+      128
+    ],
+    "status": "passed_asset_visual_review",
+    "findings": [
+      "Original and 512px runtime inspected. Complete silhouette; no clipped tips or canvas-edge contact.",
+      "Inspected composites on Moon White and Crystal Violet at 512, 128 and 64px. No visible painted background, ground shadow, or lost silver highlights.",
+      "Consistent soft silver highlights, lavender shading and violet/cyan crystal material across all seven items.",
+      "64px silhouette remains identifiable; fine engravings intentionally resolve mainly at 128px and above.",
+      "Ring center and helmet face opening show the composited background; armor openings are lined interior cavities.",
+      "Technical asset review only. User approval and in-game integration remain pending."
+    ]
+  }
+}
