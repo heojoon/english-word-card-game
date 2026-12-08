@@ -173,6 +173,22 @@
       "sources": [
         "assets/audio/sfx/roulette/sfx_roulette_blank_01.wav"
       ]
+    },
+    "MOLE_APPEAR": {
+      "category": "sfx",
+      "volume": 0.42,
+      "pitchVariation": 0.045,
+      "sources": [
+        "assets/audio/sfx/mole/sfx_mole_appear_pyong_01.wav"
+      ]
+    },
+    "MOLE_HIT": {
+      "category": "sfx",
+      "volume": 0.8,
+      "pitchVariation": 0.025,
+      "sources": [
+        "assets/audio/sfx/mole/sfx_mole_hit_aiko_01.wav"
+      ]
     }
   },
   "lobbyTracks": [

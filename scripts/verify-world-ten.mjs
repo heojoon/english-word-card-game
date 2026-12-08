@@ -9,6 +9,10 @@ function content(level='middle'){
   const c=vm.createContext({window:{},document:{createElement:()=>({}),head:{appendChild(){}},currentScript:null,documentElement:{classList:{contains:()=>false}}},learningLevel:()=>level,stageLevel:s=>s.learningLevel||'middle',shuffle:a=>a.slice().reverse(),chosenStoryBranch:()=> '6A'});
   for(const file of ['stages.js','elementary-stages.js','stage6.js','stage7.js','stage8.js','stage15.js','stage35.js'])vm.runInContext(readFileSync(new URL('../'+file,import.meta.url),'utf8'),c);
   c.window.QUIZ_STAGES.elementary={learningLevel:'elementary',words:[['apple','n','사과'],['book','n','책'],['cat','n','고양이'],['dog','n','개']]};
+  vm.runInContext(source.split('\n').find(line=>line.startsWith('  function worldTwelveEnemyName(')),c);
+  c.window.WORDORIA_NOVELS={};
+  c.learningLabels ||= {elementary:'Elementary',middle:'Middle'};
+  vm.runInContext(readFileSync(new URL('../world-twelve-content.js',import.meta.url),'utf8'),c);
   vm.runInContext('const stages=window.QUIZ_STAGES;'+extract('  const storyStages = [','  const storyStageKey=')+'\nconfigureStoryContent();globalThis.catalog=stages;globalThis.worlds=storyWorlds;globalThis.story=storyStages;',c);
   return c;
 }

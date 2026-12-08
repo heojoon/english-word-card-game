@@ -42,6 +42,27 @@ function runtime(){
   }
   return Object.assign(c,{calls,nodes});
 }
+
+test('mole hit shows a distinct face and plays once; spawn cue only follows a new mole',()=>{
+  const c=runtime(),sounds=[];
+  c.esc=value=>String(value);
+  c.emitAudio=id=>sounds.push(id);
+  c.run.moleFever=c.window.WORDORIA_MOLE_FEVER.create(120000,180000);
+  c.run.fever=true;
+  c.advanceMoleFever();
+  assert.deepEqual(sounds,['MOLE_APPEAR']);
+  c.advanceMoleFever();
+  assert.equal(sounds.length,1);
+  const hole=c.run.moleFever.holes.findIndex(Boolean),id=c.run.moleFever.holes[hole].id;
+  assert.doesNotMatch(c.renderMoleFever(),/mole-dizzy/);
+  c.collectMole(hole,id);c.collectMole(hole,id);
+  assert.deepEqual(sounds,['MOLE_APPEAR','MOLE_HIT']);
+  assert.match(c.renderMoleFever(),/mole-dizzy/);
+  assert.match(c.renderMoleFever(),/아이코~/);
+  assert.equal(c.run.feverCollected,1);
+  c.run.paused=true;c.collectMole(hole,id);
+  assert.equal(sounds.length,2);
+});
 test('real runtime freezes intro and pause; uses only remaining time for normal and boss fever',()=>{
   for(const boss of [false,true]){
     const c=runtime();c.run.worldTwelveBoss=boss?'bran':null;c.run.worldTwelveNormal=!boss;

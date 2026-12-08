@@ -9,6 +9,10 @@ function content(level='middle'){
   const words=Array.from({length:30},(_,i)=>[`word${i}`,'단어',`뜻${i}`]);
   const levels=Object.fromEntries(['elementary','middle'].map(level=>[level,Array.from({length:44},(_,i)=>({number:i+1,name:`주제 ${i+1}`,words:words.map(row=>row.slice())}))]));
   const c=vm.createContext({window:{QUIZ_STAGES:{},WORDORIA_WORLD_ELEVEN_CONTENT:{levels}},learningLabels:{elementary:'초등학생',middle:'중학생'},learningLevel:()=>level,stageLevel:s=>s.learningLevel||'middle',shuffle:a=>a.slice().reverse(),chosenStoryBranch:()=> '6A'});
+  vm.runInContext(source.split('\n').find(line=>line.startsWith('  function worldTwelveEnemyName(')),c);
+  c.window.WORDORIA_NOVELS={};
+  c.learningLabels ||= {elementary:'Elementary',middle:'Middle'};
+  vm.runInContext(readFileSync(new URL('../world-twelve-content.js',import.meta.url),'utf8'),c);
   vm.runInContext('const stages=window.QUIZ_STAGES;'+extract('  const storyStages = [','  const storyStageKey=')+'\nconfigureStoryContent();globalThis.catalog=stages;globalThis.worlds=storyWorlds;globalThis.story=storyStages;',c);return c;
 }
 function bossContext(kind='garel',dmg=4){

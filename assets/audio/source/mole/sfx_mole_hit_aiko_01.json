@@ -1,0 +1,14 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech/PDoCXqBQFGsvfO0hNkEs",
+  "request": {
+    "text": "[surprised] 아이코~!",
+    "model_id": "eleven_v3",
+    "language_code": "ko",
+    "voice_settings": {
+      "stability": 0.5
+    }
+  },
+  "source": "sfx_mole_hit_aiko_01.mp3",
+  "review": "Generated; listening review pending"
+}

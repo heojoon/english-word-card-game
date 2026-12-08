@@ -1,0 +1,13 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "sound-generation",
+  "request": {
+    "text": "One single cute bouncy cartoon spring pop, pronounced pyong or boing in its musical shape, as a friendly little crystal mole pops out of a hole. Immediate rounded plucky attack, fast rising rubbery pitch bend then tiny sparkling magical chime. Bright polished fantasy mobile game for children, soft and playful, dry isolated close sound, no music, no speech, no ambience, short tail. One event only.",
+    "duration_seconds": 0.5,
+    "prompt_influence": 0.75,
+    "model_id": "eleven_text_to_sound_v2",
+    "loop": false
+  },
+  "source": "sfx_mole_appear_pyong_01.mp3",
+  "review": "Generated; listening review pending"
+}

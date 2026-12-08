@@ -280,7 +280,7 @@
   }
   function syncBGM(target=page){
     if(target==='battle'&&run?.roulette&&run.paused)return;
-    if(target==='battle'&&run?.story&&!run.feverAudioPreloaded&&window.wordoriaSound){run.feverAudioPreloaded=true;window.wordoriaSound.preloadAudio(['FEVER_CRYSTAL_TAP','FEVER_CRYSTAL_POP','FEVER_BGM','ROULETTE_BGM','ROULETTE_BUTTON','ROULETTE_WHEEL_TICK','ROULETTE_CHEER','ROULETTE_BLANK']);}
+    if(target==='battle'&&run?.story&&!run.feverAudioPreloaded&&window.wordoriaSound){run.feverAudioPreloaded=true;window.wordoriaSound.preloadAudio(['MOLE_APPEAR','MOLE_HIT','FEVER_CRYSTAL_TAP','FEVER_CRYSTAL_POP','FEVER_BGM','ROULETTE_BGM','ROULETTE_BUTTON','ROULETTE_WHEEL_TICK','ROULETTE_CHEER','ROULETTE_BLANK']);}
     if(target==='battle'){emitAudio(run?.fever&&!run.done?(run.roulette?(run.roulette.phase==='result'&&run.roulette.index!==4?'ROULETTE_CHEER':'ROULETTE_BGM'):'FEVER_BGM'):run?.worldTwelveBoss||run?.boss||run?.guardian||run?.trainingBoss||run?.vargas||run?.blackroot||run?.keurus||run?.hiddenKind==='king'?'BOSS_BGM':!run?.story&&run?.index===run?.deck?.length-1?'BOSS_BGM':'BATTLE_BGM','bgm',{crossfadeMs:350});return;}
     if(target==='result'&&run?.clear){emitAudio('ENDING_BGM','bgm',{crossfadeMs:420});return;}
     if(target==='result'){window.wordoriaSound?.fadeOut(300);return;}
@@ -3507,7 +3507,9 @@
     return milestone?1700:1050;
   }
   function advanceMoleFever(){
+    const sequence=run.moleFever.sequence;
     const changed=window.WORDORIA_MOLE_FEVER.advance(run.moleFever,run.elapsed);
+    if(run.moleFever.sequence!==sequence)emitAudio('MOLE_APPEAR','sfx');
     if(changed)render();
     const timer=$('timer');if(timer)timer.textContent=(Math.max(0,run.storyTimeLimit-run.elapsed)/1000).toFixed(1);
   }
@@ -3518,12 +3520,12 @@
     if(!run?.moleFever||!run.fever||run.done||run.paused)return;
     if(!window.WORDORIA_MOLE_FEVER.catch(run.moleFever,hole,id,run.elapsed))return;
     run.feverCollected=run.moleFever.collected;
-    emitAudio('FEVER_CRYSTAL_POP','sfx');
+    emitAudio('MOLE_HIT','sfx');
     document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:'success'}}));render();
   }
   function renderMoleFever(){
     const state=run.moleFever,pace=window.WORDORIA_MOLE_FEVER.speed(state,run.elapsed);
-    return `<section class="mole-fever"><div class="eyebrow">WORLD 12 · FEVER TIME</div><h1>크리스털 두더지 잡기</h1><p>올라온 두더지를 눌러요! 한 마리마다 ◆ 1개</p><div class="fever-hud"><span role="status" aria-live="polite">잡은 두더지 ${state.collected}마리 · ◆ ${state.collected}</span><strong><span id="timer">${(Math.max(0,state.end-run.elapsed)/1000).toFixed(1)}</span>초</strong></div><span class="mole-speed" role="status">${pace.label}</span><div class="mole-board" aria-label="두더지 구멍 9개">${state.holes.map((mole,hole)=>`<button type="button" class="mole-hole ${mole?.caught?'mole-caught':''}" data-action="mole-pick" data-hole="${hole}" data-id="${mole?.id||0}" aria-label="${hole+1}번 구멍${mole&&!mole.caught?' 두더지 잡기':''}" ${!mole||mole.caught||run.paused?'disabled':''}>${mole?'<span class="mole-creature" aria-hidden="true"><span class="mole-eyes"><i>●</i><i>●</i></span><span class="mole-nose"></span></span>':''}${mole?.caught?'<span class="mole-gain" aria-hidden="true">◆ +1</span>':''}</button>`).join('')}</div><p class="mole-fever-note">30% 천천히 → 30% 중간 → 30% 빠르게 → 마지막 10% 최고 속도${run.storyReplay?'<br>재도전에서는 추가 크리스털이 지급되지 않아요.':''}</p><button class="secondary" data-action="pause">잠깐 쉬기</button></section>`;
+    return `<section class="mole-fever"><div class="eyebrow">WORLD 12 · FEVER TIME</div><h1>크리스털 두더지 잡기</h1><p>올라온 두더지를 눌러요! 한 마리마다 ◆ 1개</p><div class="fever-hud"><span role="status" aria-live="polite">잡은 두더지 ${state.collected}마리 · ◆ ${state.collected}</span><strong><span id="timer">${(Math.max(0,state.end-run.elapsed)/1000).toFixed(1)}</span>초</strong></div><span class="mole-speed" role="status">${pace.label}</span><div class="mole-board" aria-label="두더지 구멍 9개">${state.holes.map((mole,hole)=>`<button type="button" class="mole-hole ${mole?.caught?'mole-caught':''}" data-action="mole-pick" data-hole="${hole}" data-id="${mole?.id||0}" aria-label="${hole+1}번 구멍${mole?.caught?' 두더지 잡았어요':mole?' 두더지 잡기':''}" ${!mole||mole.caught||run.paused?'disabled':''}>${mole?`<span class="mole-creature" aria-hidden="true"><span class="mole-eyes"><i>${mole.caught?'›':'●'}</i><i>${mole.caught?'‹':'●'}</i></span><span class="mole-nose"></span>${mole.caught?'<span class="mole-mouth"></span><span class="mole-impact"></span>':''}</span>${mole.caught?'<span class="mole-dizzy" aria-hidden="true"><i>✦</i><i>★</i><i>✧</i></span><span class="mole-ouch" aria-hidden="true">아이코~</span>':''}`:''}${mole?.caught?'<span class="mole-gain" aria-hidden="true">◆ +1</span>':''}</button>`).join('')}</div><p class="mole-fever-note">30% 천천히 → 30% 중간 → 30% 빠르게 → 마지막 10% 최고 속도${run.storyReplay?'<br>재도전에서는 추가 크리스털이 지급되지 않아요.':''}</p><button class="secondary" data-action="pause">잠깐 쉬기</button></section>`;
   }
   function continueAfterFeedback(){
     if(!run||run.done||!run.feedbackPending)return;
