@@ -25,18 +25,18 @@
     category:'avatar',slot:'pet',stat_key:'luk',stat_value:12,rarity:'legendary',stars:5,
     icon:'◆',repeatable:false,active:true,art_path:'assets/items/equipment/item_word_crystal_sprite_legendary.webp',
     description:'정령의 속삭임 · 8% 확률 · 정답 하나 알려주기'});
-  function attach(state,item,{random=Math.random,notify=()=>{}}={}) {
+  function attach(state,item,{random=Math.random,notify=()=>{},dragonSet=false}={}) {
     const pet=catalog.find(row=>row.code===item?.code);
-    if(!pet||!state.story)return null;
+    if((!pet&&!dragonSet)||!state.story)return null;
     state.petShield=false;state.petTimeMs=0;state.petRevived=false;
     state.petNotice='';state.petNoticeMs=0;state.petHint=null;
     const allowed=()=>!state.done&&!state.fever&&!state.feverTransition;
-    const announce=message=>{state.petNotice=`${pet.skill} · ${message}`;state.petNoticeMs=1600;notify(state.petNotice);};
+    const announce=(message,skill=pet?.skill)=>{state.petNotice=`${skill} · ${message}`;state.petNoticeMs=1600;notify(state.petNotice);};
     return {
       pet,
       onQuestion() {
         state.petHint=null;
-        if(!allowed()||state.hp<=0||pet.effect!=='hint')return false;
+        if(!allowed()||state.hp<=0||pet?.effect!=='hint')return false;
         const pair=(state.spelling||state.guardian&&!state.worldElevenBoss&&!state.sealKnight&&!state.elliot&&!state.redReaper&&!state.lichDragon&&!state.morgana)?null:state.matchEn?.find(row=>!state.matched?.has(row.id));
         const question=state.spelling||(state.guardian&&!state.worldElevenBoss&&!state.sealKnight&&!state.elliot&&!state.redReaper&&!state.lichDragon&&!state.morgana)?state.question:null;
         if(!pair&&!question||random()>=pet.chance)return false;
@@ -45,10 +45,13 @@
         return true;
       },
       onCorrect() {
-        if(!allowed()||state.paused||state.hp<=0||['revive','hint'].includes(pet.effect))return false;
-        if(pet.effect==='shield'&&state.petShield||pet.effect==='time'&&state.petTimeMs>0)return false;
-        if(['hp','mp'].includes(pet.effect)&&state[pet.effect]>=state[`${pet.effect}Max`])return false;
-        if(random()>=pet.chance)return false;
+        if(!allowed()||state.paused||state.hp<=0)return false;
+        let activated=false;
+        if(dragonSet&&state.petTimeMs<=0&&random()<.10){state.petTimeMs=3000;announce('시간 정지 3초','드래곤 세트');activated=true;}
+        if(!pet||['revive','hint'].includes(pet.effect))return activated;
+        if(pet.effect==='shield'&&state.petShield||pet.effect==='time'&&state.petTimeMs>0)return activated;
+        if(['hp','mp'].includes(pet.effect)&&state[pet.effect]>=state[`${pet.effect}Max`])return activated;
+        if(random()>=pet.chance)return activated;
         if(pet.effect==='shield'){state.petShield=true;announce('보호막 준비');}
         else if(pet.effect==='time'){state.petTimeMs=3000;announce('시간 정지 3초');}
         else{state[pet.effect]=Math.min(state[`${pet.effect}Max`],state[pet.effect]+1);announce(`${pet.effect.toUpperCase()} +1`);}
@@ -59,7 +62,7 @@
         if(state.petShield){state.petShield=false;announce('피해 방어!');return 0;}
         const before=state.hp;
         state.hp=Math.max(0,state.hp-Math.max(0,amount));
-        if(!state.hp&&pet.effect==='revive'&&!state.petRevived){
+        if(!state.hp&&pet?.effect==='revive'&&!state.petRevived){
           state.hp=1;state.mp=1;state.petRevived=true;announce('HP 1 · MP 1로 부활!');
         }
         return before-state.hp;

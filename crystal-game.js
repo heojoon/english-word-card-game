@@ -368,10 +368,23 @@
     const {level,exp,expMax}=levelProgress(correct);
     return {answered,correct,clears,level,exp,expMax,accuracy:answered?Math.round(correct/answered*100):0,best:rows.reduce((n,r)=>Math.max(n,Number(r.correct||0)),0)};
   }
+  function crystalSetStatus(character=selectedCharacter){
+    const loadout=equippedMap(character);
+    const slots={head:['crystal_helmet'],body:['crystal_armor'],weapon:['crystal_sword','crystal_staff'],feet:['crystal_boots'],back:['crystal_cape'],aura:['crystal_ring']};
+    const count=Object.entries(slots).filter(([slot,codes])=>codes.includes(itemById(loadout[slot])?.code)).length;
+    return {count,complete:count===6,hp:count===6?50:0};
+  }
+  function dragonSetStatus(character=selectedCharacter){
+    const loadout=equippedMap(character);
+    const slots={head:'dragon_helmet',body:'dragon_armor',weapon:'dragon_sword',feet:'dragon_boots',back:'dragon_cape',aura:'dragon_pants'};
+    const count=Object.entries(slots).filter(([slot,code])=>itemById(loadout[slot])?.code===code).length;
+    return {count,complete:count===6};
+  }
   function combatStats(level){
     const equippedItems=Object.values(equippedMap()).map(itemById).filter(Boolean),equipped=equippedItems.length;
     const bonus={hp:0,mp:0,atk:0,luk:0};
     equippedItems.forEach(item=>{const key=item.stat_key==='def'?'hp':item.stat_key;if(Object.prototype.hasOwnProperty.call(bonus,key))bonus[key]+=Number(item.stat_value||0);});
+    bonus.hp+=crystalSetStatus().hp;
     const {stats:base,growth:perLevel}=characterDef(selectedCharacter),growth=Math.max(0,level-1);
     const hp=base.hp*50+growth*perLevel.hp+bonus.hp,mp=base.mp*50+growth*perLevel.mp+bonus.mp,atk=base.atk*50+growth*perLevel.atk+bonus.atk,luk=base.luk*50+growth*perLevel.luk+bonus.luk;
     return {hp,mp,atk,luk,power:hp*4+mp*2+atk*12+luk*8,equipped,bonus};
@@ -487,6 +500,19 @@
     resetCreatorContent();
     if(localMode){
       allCharacters=demoState.characters;shopItems=[
+        {"id":120,"code":"dragon_sword","name":"드래곤 용턱 대검","category":"avatar","price":660,"icon":"◆","description":"적갈색 비늘과 구리빛 장식의 드래곤 장비입니다. 드래곤 6종 착용 시 Story 정답 공격 접촉마다 10% 확률로 3초 시간 정지 (중첩 없음).","slot":"weapon","rarity":"rare","stars":3,"stat_key":"atk","stat_value":26,"art_path":"assets/items/equipment/item_dragon_sword_rare.webp"},
+        {"id":121,"code":"dragon_boots","name":"드래곤 장화","category":"avatar","price":660,"icon":"◆","description":"적갈색 비늘과 구리빛 장식의 드래곤 장비입니다. 드래곤 6종 착용 시 Story 정답 공격 접촉마다 10% 확률로 3초 시간 정지 (중첩 없음).","slot":"feet","rarity":"rare","stars":3,"stat_key":"atk","stat_value":24,"art_path":"assets/items/equipment/item_dragon_boots_rare.webp"},
+        {"id":122,"code":"dragon_helmet","name":"드래곤 투구","category":"avatar","price":660,"icon":"◆","description":"적갈색 비늘과 구리빛 장식의 드래곤 장비입니다. 드래곤 6종 착용 시 Story 정답 공격 접촉마다 10% 확률로 3초 시간 정지 (중첩 없음).","slot":"head","rarity":"rare","stars":3,"stat_key":"atk","stat_value":21,"art_path":"assets/items/equipment/item_dragon_helmet_rare.webp"},
+        {"id":123,"code":"dragon_cape","name":"드래곤 양팔 날개","category":"avatar","price":660,"icon":"◆","description":"적갈색 비늘과 구리빛 장식의 드래곤 장비입니다. 드래곤 6종 착용 시 Story 정답 공격 접촉마다 10% 확률로 3초 시간 정지 (중첩 없음).","slot":"back","rarity":"rare","stars":3,"stat_key":"atk","stat_value":21,"art_path":"assets/items/equipment/item_dragon_cape_rare.webp"},
+        {"id":124,"code":"dragon_armor","name":"드래곤 갑옷","category":"avatar","price":660,"icon":"◆","description":"적갈색 비늘과 구리빛 장식의 드래곤 장비입니다. 드래곤 6종 착용 시 Story 정답 공격 접촉마다 10% 확률로 3초 시간 정지 (중첩 없음).","slot":"body","rarity":"rare","stars":3,"stat_key":"atk","stat_value":21,"art_path":"assets/items/equipment/item_dragon_armor_rare.webp"},
+        {"id":125,"code":"dragon_pants","name":"드래곤 바지","category":"avatar","price":660,"icon":"◆","description":"적갈색 비늘과 구리빛 장식의 드래곤 장비입니다. 드래곤 6종 착용 시 Story 정답 공격 접촉마다 10% 확률로 3초 시간 정지 (중첩 없음). 오라 슬롯에 장착하며 기존 오라와 함께 착용할 수 없습니다.","slot":"aura","rarity":"rare","stars":3,"stat_key":"atk","stat_value":21,"art_path":"assets/items/equipment/item_dragon_pants_rare.webp"},
+        {"id":113,"code":"crystal_sword","name":"크리스탈 검","category":"avatar","price":600,"icon":"◆","description":"은백색 금속과 보라·청록 수정이 공격을 강화합니다. 크리스탈 6부위 착용 시 체력 +50 (검·지팡이 중 하나).","slot":"weapon","rarity":"rare","stars":3,"stat_key":"atk","stat_value":24,"art_path":"assets/items/equipment/item_crystal_sword_rare.webp"},
+        {"id":114,"code":"crystal_boots","name":"크리스탈 장화","category":"avatar","price":600,"icon":"◆","description":"은백색 금속과 보라·청록 수정이 공격을 강화합니다. 크리스탈 6부위 착용 시 체력 +50 (검·지팡이 중 하나).","slot":"feet","rarity":"rare","stars":3,"stat_key":"atk","stat_value":22,"art_path":"assets/items/equipment/item_crystal_boots_rare.webp"},
+        {"id":115,"code":"crystal_helmet","name":"크리스탈 투구","category":"avatar","price":600,"icon":"◆","description":"은백색 금속과 보라·청록 수정이 공격을 강화합니다. 크리스탈 6부위 착용 시 체력 +50 (검·지팡이 중 하나).","slot":"head","rarity":"rare","stars":3,"stat_key":"atk","stat_value":19,"art_path":"assets/items/equipment/item_crystal_helmet_rare.webp"},
+        {"id":116,"code":"crystal_cape","name":"크리스탈 망토","category":"avatar","price":600,"icon":"◆","description":"은백색 금속과 보라·청록 수정이 공격을 강화합니다. 크리스탈 6부위 착용 시 체력 +50 (검·지팡이 중 하나).","slot":"back","rarity":"rare","stars":3,"stat_key":"atk","stat_value":19,"art_path":"assets/items/equipment/item_crystal_cape_rare.webp"},
+        {"id":117,"code":"crystal_ring","name":"크리스탈 반지","category":"avatar","price":600,"icon":"◆","description":"은백색 금속과 보라·청록 수정이 공격을 강화합니다. 크리스탈 6부위 착용 시 체력 +50 (검·지팡이 중 하나). 오라 슬롯에 장착합니다.","slot":"aura","rarity":"rare","stars":3,"stat_key":"atk","stat_value":19,"art_path":"assets/items/equipment/item_crystal_ring_rare.webp"},
+        {"id":118,"code":"crystal_armor","name":"크리스탈 갑옷","category":"avatar","price":600,"icon":"◆","description":"은백색 금속과 보라·청록 수정이 공격을 강화합니다. 크리스탈 6부위 착용 시 체력 +50 (검·지팡이 중 하나).","slot":"body","rarity":"rare","stars":3,"stat_key":"atk","stat_value":19,"art_path":"assets/items/equipment/item_crystal_armor_rare.webp"},
+        {"id":119,"code":"crystal_staff","name":"크리스탈 지팡이","category":"avatar","price":960,"icon":"◆","description":"은백색 금속과 보라·청록 수정이 공격을 강화합니다. 크리스탈 6부위 착용 시 체력 +50 (검·지팡이 중 하나).","slot":"weapon","rarity":"rare","stars":3,"stat_key":"atk","stat_value":29,"art_path":"assets/items/equipment/item_crystal_staff_rare.webp"},
         {"id":106,"code":"infinity_sword","name":"무한의 검","category":"avatar","price":500,"icon":"◆","description":"무한의 고리와 청보라 수정이 공격을 강화하는 희귀 검입니다.","slot":"weapon","rarity":"rare","stars":3,"stat_key":"atk","stat_value":20,"art_path":"assets/items/equipment/item_infinity_sword_rare.webp"},
         {"id":107,"code":"infinity_boots","name":"무한의 장화","category":"avatar","price":500,"icon":"◆","description":"무한의 고리와 청보라 수정이 공격을 강화하는 희귀 장화입니다.","slot":"feet","rarity":"rare","stars":3,"stat_key":"atk","stat_value":18,"art_path":"assets/items/equipment/item_infinity_boots_rare.webp"},
         {"id":108,"code":"infinity_helmet","name":"무한의 투구","category":"avatar","price":500,"icon":"◆","description":"무한의 고리와 청보라 수정이 공격을 강화하는 희귀 투구입니다.","slot":"head","rarity":"rare","stars":3,"stat_key":"atk","stat_value":16,"art_path":"assets/items/equipment/item_infinity_helmet_rare.webp"},
@@ -1479,7 +1505,7 @@
     const s=stats(),eq=equippedMap(),cs=combatStats(s.level),vitals=storyVitals();
     const slotButton=(slot,label,art)=>{const item=itemById(eq[slot]),rarity=item?displayRarity(item):null;return `<button class="gear-status-slot ${item?'equipped':'empty'} ${item?`rarity-${rarity}`:''}" data-action="slot" data-slot="${slot}" aria-label="${esc(label)}${item?` ${rarityNames[rarity]} ${esc(item.name)} 장착 중`:' 비어 있음'}" title="${esc(item?`${label} · ${item.name} 장착 중`:label)}"><span class="gear-slot-art">${item?itemArt(item):icon(art)}</span></button>${slot==='pet'?potionSlotButton(0)+potionSlotButton(1):''}`;};
     const stat=(label,value,bonus=0)=>`<div class="gear-stat"><span>${label}</span><strong>${num(Math.trunc(value))}</strong>${Math.trunc(bonus)?`<small>+${num(Math.trunc(bonus))}</small>`:''}</div>`;
-    return `<div class="gear-page-title"><div><span>MY ADVENTURER</span><h1>장비</h1></div><button class="text-btn" data-action="characters">캐릭터 변경 ›</button></div><section class="gear-status-hero ${portraitSceneClass(selectedCharacter)}"><div class="gear-identity"><button class="gear-level-exp" data-action="stats" aria-label="레벨 ${s.level}, ${s.expMax?`경험치 ${num(s.exp)} / ${num(s.expMax)}`:'최고 레벨'}, 캐릭터 정보 보기"><span class="level">LV.${s.level}</span><span class="gear-inline-exp">${s.expMax?`<span>EXP</span> <b>${num(s.exp)}</b><span> / ${num(s.expMax)}</span>`:'<b>MAX LEVEL</b>'}</span><span class="gear-current-vitals"><span aria-label="현재 HP ${vitals.hp}"><i class="hp-heart" aria-hidden="true">♥</i>${vitals.hp}</span><span aria-label="현재 MP ${vitals.mp}"><i class="mp-heart" aria-hidden="true">♥</i>${vitals.mp}</span><span class="gear-damage" aria-label="보스 공격 피해 ${bossAttackSteps()}"><svg class="damage-fist" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V7a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 1 2 2 0 0 1 3 2v5c0 2-1.5 4-3 5v3H7v-3c-2.5-1.5-4-4-4-7Z"/><path d="M8 6v5m5-5v5m5-4v5M4 12h9a2.5 2.5 0 0 1 0 5H9m-2 2h11"/></svg>${bossAttackSteps()}</span></span></button><h2>${esc(selectedCharacter.name)}</h2></div><div class="gear-stat-rail">${stat('체력',cs.hp,cs.bonus.hp)}${stat('정신',cs.mp,cs.bonus.mp)}${stat('공격',cs.atk,cs.bonus.atk)}${stat('행운',cs.luk,cs.bonus.luk)}</div><div class="gear-character">${portrait()}<span>전투력 <b>${num(Math.trunc(cs.power))}</b></span></div><div class="gear-slot-rail">${slotButton('head','머리','crown')}${slotButton('body','몸','armor')}${slotButton('weapon','무기','sword')}${slotButton('feet','신발','boots')}${slotButton('back','등','cape')}${slotButton('aura','오라','aura')}${slotButton('skin','스킨','profile')}${slotButton('pet','펫','pet')}</div></section><div class="section-title gear-collection-title"><span class="eyebrow">COLLECTION</span><button class="text-btn" data-action="nav" data-page="shop">상점 가기 ›</button></div><div class="items catalog gear-inventory-grid">${['red','blue','gold'].map(potionCollectionCard).join('')}${shopItems.filter(itemOwned).map(i=>renderItemCard(i,true)).join('')}</div>`;
+    return `<div class="gear-page-title"><div><span>MY ADVENTURER</span><h1>장비</h1></div><button class="text-btn" data-action="characters">캐릭터 변경 ›</button></div><section class="gear-status-hero ${portraitSceneClass(selectedCharacter)}"><div class="gear-identity"><button class="gear-level-exp" data-action="stats" aria-label="레벨 ${s.level}, ${s.expMax?`경험치 ${num(s.exp)} / ${num(s.expMax)}`:'최고 레벨'}, 캐릭터 정보 보기"><span class="level">LV.${s.level}</span><span class="gear-inline-exp">${s.expMax?`<span>EXP</span> <b>${num(s.exp)}</b><span> / ${num(s.expMax)}</span>`:'<b>MAX LEVEL</b>'}</span><span class="gear-current-vitals"><span aria-label="현재 HP ${vitals.hp}"><i class="hp-heart" aria-hidden="true">♥</i>${vitals.hp}</span><span aria-label="현재 MP ${vitals.mp}"><i class="mp-heart" aria-hidden="true">♥</i>${vitals.mp}</span><span class="gear-damage" aria-label="보스 공격 피해 ${bossAttackSteps()}"><svg class="damage-fist" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V7a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 1 2 2 0 0 1 3 2v5c0 2-1.5 4-3 5v3H7v-3c-2.5-1.5-4-4-4-7Z"/><path d="M8 6v5m5-5v5m5-4v5M4 12h9a2.5 2.5 0 0 1 0 5H9m-2 2h11"/></svg>${bossAttackSteps()}</span></span></button><h2>${esc(selectedCharacter.name)}</h2></div><div class="gear-stat-rail">${stat('체력',cs.hp,cs.bonus.hp)}${stat('정신',cs.mp,cs.bonus.mp)}${stat('공격',cs.atk,cs.bonus.atk)}${stat('행운',cs.luk,cs.bonus.luk)}</div><div class="gear-character">${portrait()}<span>전투력 <b>${num(Math.trunc(cs.power))}</b></span></div><div class="gear-slot-rail">${slotButton('head','머리','crown')}${slotButton('body','몸','armor')}${slotButton('weapon','무기','sword')}${slotButton('feet','신발','boots')}${slotButton('back','등','cape')}${slotButton('aura','오라','aura')}${slotButton('skin','스킨','profile')}${slotButton('pet','펫','pet')}</div></section>${dragonSetStatus().count?`<p class="small muted" role="status">드래곤 세트 ${dragonSetStatus().count}/6 · ${dragonSetStatus().complete?'정답 공격 접촉 시 10% 확률로 3초 시간 정지 적용 중':'6종 착용 시 10% 확률로 3초 시간 정지'} <span>(바지는 오라 칸)</span></p>`:''}${crystalSetStatus().count?`<p class="small muted" role="status">크리스탈 세트 ${crystalSetStatus().count}/6 · ${crystalSetStatus().complete?'체력 +50 적용 중':'6부위 착용 시 체력 +50'} <span>(검·지팡이 중 하나)</span></p>`:''}<div class="section-title gear-collection-title"><span class="eyebrow">COLLECTION</span><button class="text-btn" data-action="nav" data-page="shop">상점 가기 ›</button></div><div class="items catalog gear-inventory-grid">${['red','blue','gold'].map(potionCollectionCard).join('')}${shopItems.filter(itemOwned).map(i=>renderItemCard(i,true)).join('')}</div>`;
   }
   function renderShop(){
     if(!selectedCharacter)return noCharacter('상점을 이용하려면 모험가가 필요해요.');
@@ -1781,7 +1807,7 @@
       clearInterval(timerId);clearTimeout(nextTimer);removeBattleReward();
       const source=stages[stageKey];
       run={story:true,hiddenKind:kind,hiddenSession:session,storyCharacterId:characterId,deck:buildQuestionDeck(source),index:0,correct:0,elapsed:0,last:performance.now(),done:false,paused:false,locked:false,clear:false,result:null,resultStep:'summary',mobs:[],hp:storyVitals().hp,hpMax:storyVitals().hpMax,mp:storyVitals().mp,mpMax:storyVitals().mpMax,storyReplay:false,storyTimeLimit:kind==='king'?300000:60000,fever:kind==='fever',feverWords:[],feverWordSequence:0,feverNextSpawnAt:0,feverCollected:0,hiddenRound:0,hiddenRoundCounts:[],hiddenRoundStartCount:0,bossHp:999,bossDamage:0,bossAttackSteps:bossAttackSteps(),slashCombo:0,slashBonus:0,slashExpiresAt:0,eagleEyeRemoved:[],matched:new Set(),selectedKo:null,selectedEn:null};
-      if(kind==='king')prepareHiddenKingBoard();else advanceFeverCrystals();
+      if(kind==='king'){initializeBattlePet();prepareHiddenKingBoard();}else advanceFeverCrystals();
       closeDialog();go('battle');tick();
     }catch(error){if(!localMode)await loadWorldFiveHidden();toast('히든 스테이지에 입장하지 못했어요. 입장 가능 여부를 확인해 주세요.');}finally{hiddenStarting=false;}
   }
@@ -1797,7 +1823,10 @@
     run.hiddenRound++;run.hiddenRoundStartCount=run.feverCollected;run.storyTimeLimit=(run.hiddenRound+1)*60000;run.feverWords=[];run.feverNextSpawnAt=run.elapsed;render();
   }
   function advanceWorldFiveHidden(delta){
-    run.elapsed=Math.min(run.storyTimeLimit,run.elapsed+(run.iceTimeActive?0:delta));
+    const clockDelta=run.petEffects?run.petEffects.advance(delta):delta;
+    document.querySelector('.pet-time-status')?.toggleAttribute('hidden',!(run.petTimeMs>0));
+    document.querySelector('.pet-skill-notice')?.toggleAttribute('hidden',!(run.petNoticeMs>0));
+    run.elapsed=Math.min(run.storyTimeLimit,run.elapsed+(run.iceTimeActive?0:clockDelta));
     const clock=$('timer');if(clock)clock.textContent=royalSlimeTime(Math.max(0,run.storyTimeLimit-run.elapsed));
     if(run.hiddenKind==='fever')advanceFeverCrystals();
     if(run.elapsed>=run.storyTimeLimit){if(run.hiddenKind==='fever')hiddenFeverRoundComplete();else finishBattle(true,'hidden-complete');}
@@ -1816,7 +1845,7 @@
     run.selectedKo=null;run.selectedEn=null;run.eagleEyeActive=false;run.matched.add(id);run.correct++;run.index++;run.attack=true;run.locked=true;run.hiddenNotice='';run.hiddenKingContact=false;
     speak(entry[0]);render();setHeroAttackTravel();
     const contact=battleContactDelay(),duration=storyAttackDuration($('arena'),contact);
-    schedule(()=>{if(run!==battle||battle.done)return;const damage=Math.min(battle.bossHp,battle.activeSkills?.attackDamage(battle.bossAttackSteps)??battle.bossAttackSteps);battle.bossHp-=damage;battle.bossDamage+=damage;battle.hiddenKingContact=true;document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:'success'}}));render();},contact);
+    schedule(()=>{if(run!==battle||battle.done)return;const damage=Math.min(battle.bossHp,battle.activeSkills?.attackDamage(battle.bossAttackSteps)??battle.bossAttackSteps);battle.bossHp-=damage;battle.bossDamage+=damage;battle.hiddenKingContact=true;battle.petEffects?.onCorrect();document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:'success'}}));render();},contact);
     nextTimer=schedule(()=>{if(run!==battle||battle.done)return;battle.attack=false;battle.hiddenKingContact=false;battle.locked=false;if(battle.matched.size===battle.matchBoard.length)prepareHiddenKingBoard();render();},duration);
   }
   function renderHiddenKing(){
@@ -1860,8 +1889,7 @@
     if(!run?.story)return;
     ensureNewActiveSkills();
     const pet=itemById(equippedMap().pet);
-    if(!pet||!itemOwned(pet))return;
-    run.petEffects=window.WORDORIA_PETS.attach(run,pet,{notify(){document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:'success'}}));}});
+    run.petEffects=window.WORDORIA_PETS.attach(run,pet&&itemOwned(pet)?pet:null,{dragonSet:dragonSetStatus().complete,notify(){document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:'success'}}));}});
   }
   function petAnswerHintMarkup(answer){
     return run.petHint?.question===run.question&&answer===run.question.answer?'<small class="pet-answer-hint">정령의 정답</small>':'';
@@ -1872,6 +1900,7 @@
   function petBattleMarkup(){
     const effect=run?.petEffects;if(!effect||run.done||run.fever||run.feverTransition)return '';
     const pet=effect.pet;
+    if(!pet)return `<div class="battle-pet" aria-label="드래곤 세트">${run.petTimeMs>0?'<span class="pet-time-status" role="status">드래곤 시간 정지</span>':''}</div>${run.petNoticeMs>0?`<div class="pet-skill-notice" role="status" aria-live="polite">${esc(run.petNotice)}</div>`:''}`;
     return `<div class="battle-pet" aria-label="동행 펫 ${esc(pet.name)}"><img src="${esc(deployedAssetUrl(pet.art_path))}" alt="">${run.petShield?'<span class="pet-shield-status" role="status">보호막</span>':''}${run.petTimeMs>0?'<span class="pet-time-status" role="status">시간 정지</span>':''}</div>${run.petNoticeMs>0?`<div class="pet-skill-notice" role="status" aria-live="polite">${esc(run.petNotice)}</div>`:''}`;
   }
   function refreshPetBattleFeedback(){
@@ -3792,7 +3821,7 @@
     if(run?.vargas&&!run.done)window.WORDORIA_VARGAS.clear(run);
     if(run?.blackroot&&!run.done)window.WORDORIA_BLACKROOT_ELDER.clear(run);
     if(run&&!run.done)recoverAfterBattle(run,clear);
-    if(run.done)return;if(run.hiddenKind){run.done=true;run.clear=clear;run.reason=reason;run.iceTimeActive=false;persistStoryBattleVitals();clearInterval(timerId);clearTimeout(nextTimer);cancelSpeech();await saveBattleResult(run,clear);selectedStoryWorld=5;selectedStoryStage=selectedStage;go('result');return;}if(run.guardian&&!run.worldElevenBoss&&!run.sorcerus&&!run.redSkullKnight&&!run.banditChief&&!run.abyssGolem&&!run.morgana&&!run.elliot&&!run.darkTriton&&!run.arkaon&&!run.sealKnight&&!run.nereus){finishGuardianBattle(clear,reason);return;}if(run.boss){finishRoyalSlimeBattle(clear,reason);return;}persistStoryBattleVitals();run.weavingStepActive=false;run.weavingStepDodging=false;run.weavingStepNotice='';run.eagleEyeActive=false;run.eagleEyeRemoved=[];run.eagleEyePairId=null;run.iceTimeActive=false;run.petEffects?.clear();run.done=true;run.clear=clear;run.reason=reason;run.feedbackPending=false;clearInterval(timerId);clearTimeout(nextTimer);removeBattleReward();cancelSpeech();
+    if(run.done)return;if(run.hiddenKind){run.done=true;run.clear=clear;run.reason=reason;run.iceTimeActive=false;run.petEffects?.clear();persistStoryBattleVitals();clearInterval(timerId);clearTimeout(nextTimer);cancelSpeech();await saveBattleResult(run,clear);selectedStoryWorld=5;selectedStoryStage=selectedStage;go('result');return;}if(run.guardian&&!run.worldElevenBoss&&!run.sorcerus&&!run.redSkullKnight&&!run.banditChief&&!run.abyssGolem&&!run.morgana&&!run.elliot&&!run.darkTriton&&!run.arkaon&&!run.sealKnight&&!run.nereus){finishGuardianBattle(clear,reason);return;}if(run.boss){finishRoyalSlimeBattle(clear,reason);return;}persistStoryBattleVitals();run.weavingStepActive=false;run.weavingStepDodging=false;run.weavingStepNotice='';run.eagleEyeActive=false;run.eagleEyeRemoved=[];run.eagleEyePairId=null;run.iceTimeActive=false;run.petEffects?.clear();run.done=true;run.clear=clear;run.reason=reason;run.feedbackPending=false;clearInterval(timerId);clearTimeout(nextTimer);removeBattleReward();cancelSpeech();
     if(run.trainingBoss){if(run.worldTenBoss)window.WORDORIA_WORLD_TEN_BOSS.clear(run);run.trainingAction=null;run.trainingVictoryMs=null;if(clear)run.deck=run.deck.slice(0,Math.max(1,run.correct));}
     if(run.redSkullKnight){window.WORDORIA_RED_SKULL_KNIGHT.clear(run);if(clear)run.deck=run.deck.slice(0,run.correct);}
     if(run.darkTriton){window.WORDORIA_DARK_TRITON.clear(run);if(clear)run.deck=run.deck.slice(0,run.correct);}
@@ -4482,8 +4511,11 @@
     if(accountMode)accountCrystals=Number(rows?.[0]?.balance??accountCrystals);else selectedCharacter.coins=rows?.[0]?.balance??selectedCharacter.coins;
     return Number(rows?.[0]?.reward||0);
   }
+  function storyRewardCandidates(rarity,specialWorld=false){
+    return shopItems.filter(item=>item.active!==false&&item.category==='avatar'&&item.slot!=='skin'&&(specialWorld?['normal','special'].includes(item.rarity):item.rarity===rarity||(rarity==='unique'&&item.rarity==='rare'&&/^crystal_(sword|staff|boots|helmet|cape|ring|armor)$/.test(item.code))));
+  }
   async function claimStoryItemReward(){
-    if(localMode){const level=stages[selectedStage].storyNumber-1,potions=level>=3?3:Math.max(1,level),rarity=level>=3?'unique':'normal',specialWorld=[5,6,7].includes(stages[selectedStage].storyChapter),candidates=shopItems.filter(item=>item.active!==false&&item.category==='avatar'&&item.slot!=='skin'&&(specialWorld?['normal','special'].includes(item.rarity):item.rarity===rarity));const item=candidates[Math.floor(Math.random()*candidates.length)];if(item)demoState.inventory.push({character_id:selectedCharacter.id,item_id:item.id});const current={...potionInventory};current.red_potion_count=Number(current.red_potion_count||0)+potions;demoState.potionInventory={...(demoState.potionInventory||{}),[selectedCharacter.id]:current};demoState.redPotions=(demoState.redPotions||0)+potions;saveDemo();await loadCharacterExtras();return {item_id:item?.id||null,item_name:item?.name||'힐링포션',potion_count:potions};}
+    if(localMode){const level=stages[selectedStage].storyNumber-1,potions=level>=3?3:Math.max(1,level),rarity=level>=3?'unique':'normal',specialWorld=[5,6,7].includes(stages[selectedStage].storyChapter),candidates=storyRewardCandidates(rarity,specialWorld);const item=candidates[Math.floor(Math.random()*candidates.length)];if(item)demoState.inventory.push({character_id:selectedCharacter.id,item_id:item.id});const current={...potionInventory};current.red_potion_count=Number(current.red_potion_count||0)+potions;demoState.potionInventory={...(demoState.potionInventory||{}),[selectedCharacter.id]:current};demoState.redPotions=(demoState.redPotions||0)+potions;saveDemo();await loadCharacterExtras();return {item_id:item?.id||null,item_name:item?.name||'힐링포션',potion_count:potions};}
     const rows=await rpc('claim_story_item_treasure',{p_character_id:selectedCharacter.id,p_game_score_id:run.result.game_score_id});
     await loadCharacterExtras();return rows?.[0];
   }

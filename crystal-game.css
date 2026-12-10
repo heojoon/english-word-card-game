@@ -681,6 +681,7 @@ body:has(dialog[open]) .black-dragon-drain i{animation-play-state:paused}
 .pet-skill-notice{position:absolute;left:50%;top:8%;transform:translateX(-50%);max-width:90%;padding:6px 10px;border-radius:14px;background:#f7f7fff0;color:#24214c;border:1px solid #60d9cf;font-size:12px;font-weight:800;text-align:center;z-index:14;pointer-events:none}
 .arena:has(.pet-time-status:not([hidden])) .story-mob:not(.dead),.arena:has(.pet-time-status:not([hidden])) .guardian-idle,.arena:has(.pet-time-status:not([hidden])) .royal-slime-enemy:not(.royal-slime-recoil){animation-play-state:paused!important}
 .arena.hit:has(.pet-time-status:not([hidden])) .story-mob{animation-play-state:running!important}
+.arena:has(.pet-time-status:not([hidden])) .spider-idle-strip,.arena:has(.pet-time-status:not([hidden])) .keurus-idle,.arena:has(.pet-time-status:not([hidden])) .hidden-king-sleep,.arena:has(.pet-time-status:not([hidden])) .hidden-king-body{animation-play-state:paused!important}
 
 /* Boss information belongs to the entry screen, above the learning battle. */
 .story-stage-introduction{display:grid;gap:12px;text-align:left}

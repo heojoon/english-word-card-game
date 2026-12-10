@@ -1,0 +1,46 @@
+{
+  "part": "weapon",
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a257e8-cfbb-7e11-930f-42407fc23de6\\exec-6d9ca378-d770-4f49-a216-6d48735bca01.png",
+  "destination": "output/imagegen/dragon-equipment/concept-v2/dragon-weapon.png",
+  "prompt": "EDIT reference image 1, an existing Crystal Quest dragon equipment concept. References 2 and 3 are REQUIRED rendering-quality references only: keep their soft hand-painted blended volume, clean enamel surfaces and refractive gemstone finish, but USER EXPLICITLY OVERRIDES THEIR SILVER/LAVENDER/CYAN PALETTE. Recolor the entire item into a coherent REDDISH-BROWN dragon set: dominant rich chestnut red / burnt sienna enamel (#873C2B, #A54C32), dark mahogany leather and shadows (#46231F), restrained warm burnished copper edge highlights (#C48252). Gemstones become translucent ember amber / garnet red, not cyan or violet. Warm copper metallic dragon teeth/claws. The item must read reddish brown rather than bright red, gold or orange. Preserve exact identity, silhouette, ornaments and camera of reference 1 except the explicit redesign below. Friendly polished mobile fantasy, not gritty or photoreal. One isolated item or matching wearable pair on true transparent alpha, square canvas, entire silhouette with 10% margins; no text, labels, floor, cast ground shadow, person, hands, mannequin, framing or watermark. Keep the same dragon-jaw greatsword with two open toothed jaws, visible grip and pommel. Recolor only; improve generous clear margins all around without cutting blade tip.",
+  "references": [
+    "C:/git/english-word-card-game/output/imagegen/dragon-equipment/concept-v1/dragon-weapon.png",
+    "C:/git/english-word-card-game/assets/items/equipment/item_gale_boots_normal.webp",
+    "C:/git/english-word-card-game/assets/items/equipment/item_starlight_crown_legendary.webp"
+  ],
+  "measured_size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "tool": "built-in image_gen",
+  "image": "item_dragon_sword_rare.webp",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "source_bounds": [
+    25,
+    31,
+    1222,
+    1238
+  ],
+  "runtime_size": [
+    512,
+    512
+  ],
+  "normalized_bounds": [
+    52,
+    78,
+    456,
+    442
+  ],
+  "padding": "fit alpha bounds within 410px; preserve aspect ratio; center in 512px cell",
+  "user_approved": false,
+  "visual_direction": "User requested reddish-brown palette and paired arm-mounted wings",
+  "review": "See dragon-runtime-review.png; browser review not requested"
+}

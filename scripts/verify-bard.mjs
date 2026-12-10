@@ -21,7 +21,7 @@ test('bard male and female share sniper base stats, growth and experience curve 
   assert.match(c.defs.bard.paths.male,/bard-male/);assert.match(c.defs.bard.paths.female,/bard-female/);
   c.equippedMap=()=>({});c.itemById=()=>null;c.selectedCharacter={class:'bard'};
   c.characterDef=character=>c.defs[character.class];
-  vm.runInContext(source.slice(source.indexOf('  function combatStats('),source.indexOf('  function bossAttackSteps(')),c);
+  vm.runInContext(source.slice(source.indexOf('  function crystalSetStatus('),source.indexOf('  function bossAttackSteps(')),c);
   for(let level=1;level<=100;level++){
     c.selectedCharacter.class='bard';const bard=c.combatStats(level);
     c.selectedCharacter.class='sniper';assert.deepEqual(bard,c.combatStats(level));

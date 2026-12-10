@@ -1,0 +1,46 @@
+{
+  "part": "cape",
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a257e8-cfbb-7e11-930f-42407fc23de6\\exec-c84a1e2d-2d49-459c-96db-0eaaa2c3c741.png",
+  "destination": "output/imagegen/dragon-equipment/concept-v2/dragon-cape.png",
+  "prompt": "EDIT reference image 1, an existing Crystal Quest dragon equipment concept. References 2 and 3 are REQUIRED rendering-quality references only: keep their soft hand-painted blended volume, clean enamel surfaces and refractive gemstone finish, but USER EXPLICITLY OVERRIDES THEIR SILVER/LAVENDER/CYAN PALETTE. Recolor the entire item into a coherent REDDISH-BROWN dragon set: dominant rich chestnut red / burnt sienna enamel (#873C2B, #A54C32), dark mahogany leather and shadows (#46231F), restrained warm burnished copper edge highlights (#C48252). Gemstones become translucent ember amber / garnet red, not cyan or violet. Warm copper metallic dragon teeth/claws. The item must read reddish brown rather than bright red, gold or orange. Preserve exact identity, silhouette, ornaments and camera of reference 1 except the explicit redesign below. Friendly polished mobile fantasy, not gritty or photoreal. One isolated item or matching wearable pair on true transparent alpha, square canvas, entire silhouette with 10% margins; no text, labels, floor, cast ground shadow, person, hands, mannequin, framing or watermark. REDESIGN THE CLOAK STRUCTURE. Replace the central back-hanging cloak with ONE MATCHING PAIR of LEFT AND RIGHT ARM-MOUNTED DRAGON WINGS. Exactly two mirrored separate wing attachments, one worn along each arm, arranged side by side for this equipment icon. Each wing attaches using TWO CLEAR HOLLOW ARM CUFFS/STRAPS along its leading edge, upper-arm and wrist mounts, so the wearer spreads their arms to spread the wings. Visible empty cuff openings communicate attachment; NO actual arms or body. Fan-shaped batlike dragon wing membranes extend outward/down from each arm rail, scalloped three-tip trailing edge, chestnut-red leathery membrane with dark mahogany ribs and copper edging, one small garnet gem on each cuff. Both wings equally large and fully visible, small transparent gap between them. NO neck collar, clasp linking wings, central cape, fabric hanging from back, central dragon head, torso attachment or conventional back-mounted wings. Treat the mirrored wings as one paired equipment item.",
+  "references": [
+    "C:/git/english-word-card-game/output/imagegen/dragon-equipment/concept-v1/dragon-cape.png",
+    "C:/git/english-word-card-game/assets/items/equipment/item_gale_boots_normal.webp",
+    "C:/git/english-word-card-game/assets/items/equipment/item_starlight_crown_legendary.webp"
+  ],
+  "measured_size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "tool": "built-in image_gen",
+  "image": "item_dragon_cape_rare.webp",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "source_bounds": [
+    2,
+    43,
+    1224,
+    1230
+  ],
+  "runtime_size": [
+    512,
+    512
+  ],
+  "normalized_bounds": [
+    66,
+    75,
+    451,
+    409
+  ],
+  "padding": "fit alpha bounds within 410px; preserve aspect ratio; center in 512px cell",
+  "user_approved": false,
+  "visual_direction": "User requested reddish-brown palette and paired arm-mounted wings",
+  "review": "See dragon-runtime-review.png; browser review not requested"
+}

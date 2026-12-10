@@ -29,17 +29,21 @@
     else{if(state.activeSkills)state.activeSkills.damage(1);else if(state.petEffects)state.petEffects.damage(1);else state.hp=Math.max(0,state.hp-1);state.stunned=true;}
     return true;
   }
-  function advance(state,delta){
+  function advance(state,delta,random=Math.random,clockDelta=delta){
     const events=[];
     const durationScale=state.guardianReducedMotion?0.5:1;
     let budget=Math.max(0,delta);
+    let clockBudget=state.iceTimeActive?0:Math.max(0,clockDelta);
     function advanceMask(step){
       const before=state.guardianBlindMs;
-      state.guardianBlindMs=Math.max(0,before-step);
+      const activeStep=Math.min(step,clockBudget);clockBudget-=activeStep;
+      state.guardianBlindMs=Math.max(0,before-activeStep);
       if(before>0&&!state.guardianBlindMs)events.push('blind-end');
     }
     while(budget>0&&state.guardianPhase!=='idle'){
-      const step=Math.min(budget,state.guardianRemaining);
+      const enemyClock=['beam-charge','beam-hold'].includes(state.guardianPhase);
+      if(enemyClock&&clockBudget<=0)break;
+      const step=Math.min(budget,state.guardianRemaining,enemyClock?clockBudget:Infinity);
       state.guardianRemaining-=step;advanceMask(step);budget-=step;
       if(state.guardianRemaining>0)break;
       switch(state.guardianPhase){
@@ -53,6 +57,7 @@
         case 'hit':
           state.attack=false;
           if(state.guardianPendingBeam){
+            if(clockBudget<=0)return events;
             state.guardianPendingBeams=Math.max(0,(state.guardianPendingBeams||1)-1);state.guardianPendingBeam=state.guardianPendingBeams>0;state.guardianPhase='beam-charge';state.guardianRemaining=600*durationScale;state.guardianVisual='attack';state.guardianBeamHit=false;events.push('beam-start');
           }else{state.guardianPhase='idle';state.guardianVisual='idle';state.locked=false;events.push('ready');}
           break;
