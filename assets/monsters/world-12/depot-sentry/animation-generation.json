@@ -1,0 +1,34 @@
+{
+  "tool": "image_gen",
+  "date": "2026-12-13",
+  "prompt": "Create a NEW production enemy animation master sheet for Wordoria Crystal Quest, using the attached depot sentry as identity reference, improving pose readability. Exactly NINE full-body chibi figures in a regular 3 columns x 3 rows grid on genuine transparent alpha. Landscape canvas, equal square slots, at least 50px fully transparent gutters between columns and rows, no labels or grid lines. Every figure faces screen LEFT. Same small youthful guard identity: silver lavender cargo-tag helmet, dark navy uniform, mint scarf, cyan gems, short spear and violet crystal round shield. Clean dark-indigo anime outlines, polished soft cel shading, friendly bright premium mobile RPG style. Row 1 IDLE: ready, gentle breathing raised shoulders, ready. Row 2 ATTACK: spear drawn back anticipation, spear thrust toward LEFT contact, extended spear follow-through. Row 3 HIT: shield raised notice, strongest recoil knocked backward, lying completely flat knocked down on ground with gear beside body. All heads, weapons, effects completely inside cells, stable character scale, equal ground baseline per row. No blood or wounds, no backgrounds, no checkerboard, no text. Preserve all white armor as opaque white. These are enemies on the right attacking a hero on left. Save output and return local path.",
+  "reference": "assets/monsters/world-12/depot-sentry/depot-sentry-sd-identity.png",
+  "source": "source/poses-generated.png",
+  "runtimeCell": [
+    384,
+    320
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "facing": "left",
+  "states": {
+    "idle": [
+      "ready",
+      "breathe",
+      "ready"
+    ],
+    "attack": [
+      "anticipation",
+      "contact",
+      "follow-through"
+    ],
+    "hit": [
+      "notice",
+      "recoil",
+      "knockdown"
+    ]
+  },
+  "status": "packed; RGBA dimensions verified; light/violet composites reviewed; runtime integration pending"
+}

@@ -1,0 +1,34 @@
+{
+  "tool": "image_gen",
+  "date": "2026-12-13",
+  "prompt": "New production animation master sheet for Wordoria Crystal Quest. Match attached pulley automaton identity: friendly compact ivory-silver robot, lavender joints, blue eyes and cyan chest crystal, brass pulley reel on back with mint rope, wooden cargo mallet. Exactly NINE complete figures, regular 3 columns x 3 rows equal square grid, generous 50px transparent gutters, no labels/grid. All face LEFT, consistent large head chibi proportions and same scale. Clean dark-indigo anime outlines, polished soft cel painting. Row1 IDLE ready, breathing, ready. Row2 ATTACK raises mallet anticipation, swings mallet LEFT for contact, extended low follow-through. Row3 HIT notices/guards, strongest recoil backward, completely knocked down lying flat on ground with mallet. Stable ground baseline per row, full tools inside each slot, extra space around every edge. Genuine transparent RGBA background, opaque white armor preserved. No checkerboard, text, scenery, gore or injuries.",
+  "reference": "assets/monsters/world-12/pulley-automaton/pulley-automaton-sd-identity.png",
+  "source": "source/poses-generated.png",
+  "runtimeCell": [
+    384,
+    320
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "facing": "left",
+  "states": {
+    "idle": [
+      "ready",
+      "breathe",
+      "ready"
+    ],
+    "attack": [
+      "anticipation",
+      "contact",
+      "follow-through"
+    ],
+    "hit": [
+      "notice",
+      "recoil",
+      "knockdown"
+    ]
+  },
+  "status": "packed; RGBA dimensions verified; light/violet composites reviewed; runtime integration pending"
+}

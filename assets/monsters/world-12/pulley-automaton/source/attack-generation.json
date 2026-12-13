@@ -1,0 +1,6 @@
+{
+  "tool": "image_gen",
+  "prompt": "Using attached robot identity, create THREE separate full body attack poses in ONE HORIZONTAL ROW on a genuinely transparent background. Canvas wide landscape. Exactly 3 complete ivory-lavender chibi pulley robots facing LEFT, same size, ground line, cyan crystal chest, mint rope and brass reel on back, wooden mallet. Left pose raises mallet back overhead. Middle pose mallet swings down-left to contact. Right pose low mallet follow-through. Very short small swing arc ONLY inside middle slot. Every robot and its entire mallet, rope, reel and arc must fit inside its own square slot, no overlap or neighboring fragments. Broad transparent padding minimum 80px at every side of each figure and 100px BETWEEN figures. No background no labels no shadows no text. Clean polished anime mobile RPG cel shading. Opaque white armor, transparent empty space.",
+  "reference": "../pulley-automaton-sd-identity.png",
+  "reason": "Original crowded sheet failed seam review; replacement isolated three-frame group."
+}

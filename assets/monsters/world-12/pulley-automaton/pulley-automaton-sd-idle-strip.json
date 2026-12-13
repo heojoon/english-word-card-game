@@ -1,8 +1,8 @@
 {
   "image": "pulley-automaton-sd-idle-strip.png",
-  "frameWidth": 320,
+  "frameWidth": 384,
   "frameHeight": 320,
-  "frameCount": 2,
+  "frameCount": 3,
   "layout": "horizontal",
   "facing": "left",
   "anchor": {
@@ -10,28 +10,22 @@
     "y": 0.975
   },
   "sourceFrameGapPx": 50,
-  "frameDurationsMs": [
-    600,
-    600
-  ],
-  "durationMs": 1200,
+  "source": "source/poses-generated.png",
+  "scale": 0.592274678111588,
   "loop": true,
-  "finalHold": false,
+  "holdLastFrame": false,
   "frames": [
     {
       "name": "ready",
-      "durationMs": 600
+      "durationMs": 260
     },
     {
       "name": "breathe",
-      "durationMs": 600
+      "durationMs": 260
+    },
+    {
+      "name": "ready",
+      "durationMs": 260
     }
-  ],
-  "source": "source/animation-generated-original.png",
-  "reviewMaster": "review/idle-source-50px.png",
-  "normalization": {
-    "sharedScale": 0.6788990825688074,
-    "alphaFloorRemoved": 16,
-    "originalGeneratedGutters": "approximate; exact 50px normalized review master retained"
-  }
+  ]
 }

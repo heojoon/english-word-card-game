@@ -1,0 +1,6 @@
+{
+  "tool": "image_gen",
+  "prompt": "Create THREE isolated full-body HIT/DEFEAT animation poses in ONE HORIZONTAL ROW using attached ivory lavender pulley robot identity. LEFT facing friendly chibi robot with brass back reel mint rope, cyan chest crystal, blue eyes and wooden mallet. First: standing raises hand in startled guard. Second: very strong backward recoil, one foot lifted, keeps mallet, surprised eyes. Third: completely knocked down lying flat horizontal face down on ground, mallet lying with hands beside head, reel still attached, eyes closed. Not kneeling, not recovery. Same head/body scale across figures. Clean polished anime cel painting. Equal generous square slots, minimum 100px TRANSPARENT gaps, each figure and all tools completely inside slot, no overlap or clipped parts. Genuine alpha transparent, white armor opaque, no aura/shadow/background/checkerboard/text/blood/injuries.",
+  "reference": "../pulley-automaton-sd-identity.png",
+  "reason": "Original crowded sheet failed seam review; replacement isolated three-frame group."
+}

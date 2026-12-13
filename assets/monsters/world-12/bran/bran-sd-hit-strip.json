@@ -10,35 +10,26 @@
     "y": 0.975
   },
   "sourceFrameGapPx": 50,
-  "frameDurationsMs": [
-    140,
-    180,
-    900
-  ],
-  "durationMs": 1220,
+  "source": "source/poses-generated.png",
+  "sourceMaster": "source/hit-spaced-master.png",
+  "spacedMaster": "review/hit-spaced.png",
+  "normalizationScale": 0.8595744680851064,
+  "groundLinePx": 374,
   "loop": false,
-  "finalHold": true,
+  "holdLastFrame": true,
   "frames": [
     {
-      "name": "guard-notice",
-      "durationMs": 140
+      "name": "notice",
+      "durationMs": 180
     },
     {
-      "name": "impact-recoil",
-      "durationMs": 180,
-      "hit": true
+      "name": "strongest-recoil",
+      "durationMs": 180
     },
     {
       "name": "complete-knockdown",
-      "durationMs": 900,
+      "durationMs": 180,
       "finalHold": true
     }
-  ],
-  "source": "source/animation-generated-original.png",
-  "reviewMaster": "review/hit-source-50px.png",
-  "normalization": {
-    "sharedScale": 0.8585365853658536,
-    "alphaFloorRemoved": 16,
-    "originalGeneratedGutters": "approximate; exact 50px normalized review master retained"
-  }
+  ]
 }

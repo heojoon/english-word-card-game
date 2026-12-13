@@ -1,0 +1,290 @@
+[
+  {
+    "stage": 1,
+    "violetPixelCount": 925,
+    "violetCentroidPx": [
+      212.49,
+      144.08
+    ],
+    "violetCentroidPercent": [
+      29.349,
+      6.633
+    ]
+  },
+  {
+    "stage": 2,
+    "violetPixelCount": 679,
+    "violetCentroidPx": [
+      361.79,
+      204.27
+    ],
+    "violetCentroidPercent": [
+      49.972,
+      9.405
+    ]
+  },
+  {
+    "stage": 3,
+    "violetPixelCount": 618,
+    "violetCentroidPx": [
+      508.97,
+      249.03
+    ],
+    "violetCentroidPercent": [
+      70.299,
+      11.465
+    ]
+  },
+  {
+    "stage": 4,
+    "violetPixelCount": 950,
+    "violetCentroidPx": [
+      216.04,
+      306.36
+    ],
+    "violetCentroidPercent": [
+      29.839,
+      14.105
+    ]
+  },
+  {
+    "stage": 5,
+    "violetPixelCount": 1206,
+    "violetCentroidPx": [
+      363.84,
+      358.64
+    ],
+    "violetCentroidPercent": [
+      50.254,
+      16.512
+    ]
+  },
+  {
+    "stage": 6,
+    "violetPixelCount": 614,
+    "violetCentroidPx": [
+      508.02,
+      410.89
+    ],
+    "violetCentroidPercent": [
+      70.168,
+      18.918
+    ]
+  },
+  {
+    "stage": 7,
+    "violetPixelCount": 1025,
+    "violetCentroidPx": [
+      213.54,
+      471.77
+    ],
+    "violetCentroidPercent": [
+      29.494,
+      21.721
+    ]
+  },
+  {
+    "stage": 8,
+    "violetPixelCount": 1034,
+    "violetCentroidPx": [
+      364.12,
+      536.31
+    ],
+    "violetCentroidPercent": [
+      50.293,
+      24.692
+    ]
+  },
+  {
+    "stage": 9,
+    "violetPixelCount": 669,
+    "violetCentroidPx": [
+      509.9,
+      593.48
+    ],
+    "violetCentroidPercent": [
+      70.429,
+      27.324
+    ]
+  },
+  {
+    "stage": 10,
+    "violetPixelCount": 918,
+    "violetCentroidPx": [
+      214.06,
+      658.0
+    ],
+    "violetCentroidPercent": [
+      29.566,
+      30.295
+    ]
+  },
+  {
+    "stage": 11,
+    "violetPixelCount": 1329,
+    "violetCentroidPx": [
+      362.21,
+      714.43
+    ],
+    "violetCentroidPercent": [
+      50.029,
+      32.893
+    ]
+  },
+  {
+    "stage": 12,
+    "violetPixelCount": 1000,
+    "violetCentroidPx": [
+      512.03,
+      761.95
+    ],
+    "violetCentroidPercent": [
+      70.723,
+      35.081
+    ]
+  },
+  {
+    "stage": 13,
+    "violetPixelCount": 1062,
+    "violetCentroidPx": [
+      362.3,
+      820.74
+    ],
+    "violetCentroidPercent": [
+      50.041,
+      37.787
+    ]
+  },
+  {
+    "stage": 14,
+    "violetPixelCount": 685,
+    "violetCentroidPx": [
+      148.03,
+      939.5
+    ],
+    "violetCentroidPercent": [
+      20.446,
+      43.255
+    ]
+  },
+  {
+    "stage": 15,
+    "violetPixelCount": 1099,
+    "violetCentroidPx": [
+      316.11,
+      1009.53
+    ],
+    "violetCentroidPercent": [
+      43.662,
+      46.479
+    ]
+  },
+  {
+    "stage": 16,
+    "violetPixelCount": 1052,
+    "violetCentroidPx": [
+      486.42,
+      1065.06
+    ],
+    "violetCentroidPercent": [
+      67.185,
+      49.036
+    ]
+  },
+  {
+    "stage": 17,
+    "violetPixelCount": 904,
+    "violetCentroidPx": [
+      237.1,
+      1139.73
+    ],
+    "violetCentroidPercent": [
+      32.748,
+      52.474
+    ]
+  },
+  {
+    "stage": 18,
+    "violetPixelCount": 1034,
+    "violetCentroidPx": [
+      162.04,
+      1295.35
+    ],
+    "violetCentroidPercent": [
+      22.381,
+      59.638
+    ]
+  },
+  {
+    "stage": 19,
+    "violetPixelCount": 1490,
+    "violetCentroidPx": [
+      364.15,
+      1356.17
+    ],
+    "violetCentroidPercent": [
+      50.297,
+      62.439
+    ]
+  },
+  {
+    "stage": 20,
+    "violetPixelCount": 1032,
+    "violetCentroidPx": [
+      532.95,
+      1412.07
+    ],
+    "violetCentroidPercent": [
+      73.612,
+      65.012
+    ]
+  },
+  {
+    "stage": 21,
+    "violetPixelCount": 936,
+    "violetCentroidPx": [
+      204.63,
+      1550.37
+    ],
+    "violetCentroidPercent": [
+      28.264,
+      71.38
+    ]
+  },
+  {
+    "stage": 22,
+    "violetPixelCount": 798,
+    "violetCentroidPx": [
+      510.82,
+      1664.34
+    ],
+    "violetCentroidPercent": [
+      70.556,
+      76.627
+    ]
+  },
+  {
+    "stage": 23,
+    "violetPixelCount": 1349,
+    "violetCentroidPx": [
+      220.51,
+      1709.67
+    ],
+    "violetCentroidPercent": [
+      30.457,
+      78.714
+    ]
+  },
+  {
+    "stage": 24,
+    "violetPixelCount": 1137,
+    "violetCentroidPx": [
+      360.03,
+      2023.3
+    ],
+    "violetCentroidPercent": [
+      49.728,
+      93.154
+    ]
+  }
+]

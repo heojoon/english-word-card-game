@@ -1,0 +1,75 @@
+{
+  "runtimeCell": [
+    448,
+    384
+  ],
+  "runtimeStripSize": [
+    1344,
+    384
+  ],
+  "spacedMasterSize": [
+    1444,
+    384
+  ],
+  "sourceFrameGapPx": 50,
+  "frameAlphaBounds": {
+    "idle-1": [
+      96,
+      99,
+      352,
+      374
+    ],
+    "idle-2": [
+      86,
+      100,
+      361,
+      374
+    ],
+    "idle-3": [
+      94,
+      102,
+      354,
+      374
+    ],
+    "attack-1": [
+      113,
+      89,
+      334,
+      374
+    ],
+    "attack-2": [
+      38,
+      137,
+      409,
+      374
+    ],
+    "attack-3": [
+      54,
+      138,
+      394,
+      374
+    ],
+    "hit-1": [
+      87,
+      102,
+      360,
+      374
+    ],
+    "hit-2": [
+      83,
+      112,
+      365,
+      374
+    ],
+    "hit-3": [
+      22,
+      222,
+      426,
+      374
+    ]
+  },
+  "normalizationScale": 0.8595744680851064,
+  "alphaDustCleanup": "alpha <= 8/255 only; no RGB/color key",
+  "browserReview": "not run; user did not request browser checks",
+  "userApproval": false
+}

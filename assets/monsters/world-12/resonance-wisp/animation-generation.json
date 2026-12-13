@@ -1,0 +1,34 @@
+{
+  "tool": "image_gen",
+  "date": "2026-12-13",
+  "prompt": "NEW isolated game sprite sheet, nine opaque crystal sprites on an absolutely EMPTY transparent background, 3 columns 3 rows. Use the attached GUARD ONLY as rendering style reference. Subject is NOT the guard: each sprite is a cute floating violet diamond crystal creature with blue eyes, white silver detached gauntlet fists, gold tuning fork ring crown, small mint ribbon. No glow or bloom whatsoever, hard clear silhouettes like stickers. Clean anime linework and cel shading. All face LEFT. Row1: neutral float, gentle float, neutral float. Row2: fists wind-up, leftward punch with tiny sharp mint arc, punch follow-through. Row3: startled guard, strong backward recoil, completely down diamond body lying horizontally and fists resting on floor. Nine whole characters, uniform scale and broad transparent margins in equal slots, large 50px empty gutters. No aura, ground shadow, gradient, scenery, background color, text or checkerboard. True alpha zero everywhere outside actual character silhouette. Body gems and white gloves must be opaque. Match premium mobile fantasy soft silver/lavender shadows and bright cyan/violet materials.",
+  "reference": "assets/monsters/world-12/depot-sentry/depot-sentry-sd-identity.png",
+  "source": "source/poses-generated.png",
+  "runtimeCell": [
+    384,
+    320
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "facing": "left",
+  "states": {
+    "idle": [
+      "ready",
+      "breathe",
+      "ready"
+    ],
+    "attack": [
+      "anticipation",
+      "contact",
+      "follow-through"
+    ],
+    "hit": [
+      "notice",
+      "recoil",
+      "knockdown"
+    ]
+  },
+  "status": "packed; RGBA dimensions verified; light/violet composites reviewed; runtime integration pending"
+}

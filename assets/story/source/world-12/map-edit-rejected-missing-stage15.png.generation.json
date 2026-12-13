@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-13",
+  "tool": "built-in image_gen",
+  "model": "not exposed",
+  "prompt": "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\n\nLOCALIZED EDIT ONLY. Image1 authoritative STYLE reference. Image2 EDIT TARGET and layout reference: the current world12 map incorrectly contains25 waypoints. Image3 is ORIGINAL geography reference with23 waypoints. Preserve all geography and rendering of image2, exact724x2172 /1:3 aspect. Do not repaint or restyle.\nREMOVE EXACTLY ONE EXTRA WAYPOINT from IMAGE2: the gold circular base and violet crystal centered x50%,y55.7% (pixel362,1210). This unwanted crystal is on the RIGHT-HAND CURVE of the S-shaped golden road immediately BELOW the stage17 crystal at x32.5%,y52.8% and ABOVE the stage18 crystal x22.5%,y59.6%. Restore the empty curved golden path beneath it, matching image3 which has that curve empty.\nKEEP the newly added, WANTED stage19 crystal at x50%,y62.5% (pixel362,1358), which is LOWER than the unwanted curve crystal. Keep all other24 intended waypoints unchanged. No other new waypoint. No waypoint relocation. No scenery changes. Final image must have exactly24 gold-base violet waypoint crystals. Original image3 had23. Image2 has25 because two were added; remove only the UPPER of those two additions near y55.7%, preserving the LOWER addition near y62.5%.\nAll original waypoint centers to PRESERVE: (29,7),(50,9.6),(70.5,11.5),(29,14.4),(50,16.9),(70.5,19.1),(29,22),(50,25),(70.5,27.6),(29,30.6),(50,33.2),(70.5,35.5),(50,38.2),(20,43.4),(43.5,46.7),(67,49.5),(32.5,52.8),(22.5,59.6),(50,62.5),(73.5,65.4),(28.5,71.7),(70.5,76.8),(30.2,79),(50,93.3), all percent. Do not put numbers in image.\n\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+  "references": [
+    {
+      "path": "assets/story/chapter-1-library-map.webp",
+      "role": "authoritative style"
+    },
+    {
+      "path": "assets/story/source/world-12/map-edit-rejected-25-waypoints.png",
+      "role": "edit target25 waypoints"
+    },
+    {
+      "path": "assets/story/chapter-12-white-dust-basin-map.png",
+      "role": "original layout"
+    }
+  ],
+  "source": "assets/story/source/world-12/map-edit-rejected-missing-stage15.png",
+  "targetDimensions": [
+    724,
+    2172
+  ],
+  "review": {
+    "accepted": false,
+    "reason": "removed unwanted y55.7% crystal, kept stage19 but accidentally deleted stage15; total23",
+    "originalWaypointCount": 23,
+    "generatedWaypointCount": 23,
+    "missingStage": 15,
+    "userApproved": false
+  }
+}

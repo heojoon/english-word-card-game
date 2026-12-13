@@ -1,0 +1,12 @@
+{
+  "tool": "image_gen",
+  "date": "2026-12-13",
+  "prompt": "A single production 2D side-view RPG battle BACKGROUND for Wordoria Crystal Quest World12, White Dust Basin old cargo depot. Wide landscape 1536x1024 composition, polished hand-painted casual fantasy environment, atmospheric depth and soft sunny lighting. Pale chalk-white limestone basin cliffs beyond an old freight yard, silver-lavender stone arches, wooden pulley cranes and mint rope, orderly cargo crates, several luminous violet/cyan crystal cargoes and six empty circular stone sockets in the distant yard. The foreground bottom 40 percent is a broad quiet level pale stone battle platform, unobstructed at left and right for standing characters, camera near ground with side-on playable area, NOT a top-down world map. Detail placed at far edges and background, soft depth behind character zone, layered distant cliffs under gentle azure sky. White-lavender neutral base, mint accent light, restrained warm gold fittings. Welcoming adventure for young learners, beautiful painterly stone and foliage, no plastic low-poly toy rendering, no pixel art, no characters, no monsters, no text, no UI, no stage markers, no labels.",
+  "source": "source/white-dust-depot-battle.png",
+  "runtime": "white-dust-depot-battle.webp",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review": "quiet foreground and side battle space checked; browser review pending"
+}

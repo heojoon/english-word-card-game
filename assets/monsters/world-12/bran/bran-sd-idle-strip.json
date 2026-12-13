@@ -2,7 +2,7 @@
   "image": "bran-sd-idle-strip.png",
   "frameWidth": 448,
   "frameHeight": 384,
-  "frameCount": 2,
+  "frameCount": 3,
   "layout": "horizontal",
   "facing": "left",
   "anchor": {
@@ -10,28 +10,25 @@
     "y": 0.975
   },
   "sourceFrameGapPx": 50,
-  "frameDurationsMs": [
-    600,
-    600
-  ],
-  "durationMs": 1200,
+  "source": "source/poses-generated.png",
+  "sourceMaster": "source/idle-spaced-master.png",
+  "spacedMaster": "review/idle-spaced.png",
+  "normalizationScale": 0.8595744680851064,
+  "groundLinePx": 374,
   "loop": true,
-  "finalHold": false,
+  "holdLastFrame": false,
   "frames": [
     {
       "name": "ready",
-      "durationMs": 600
+      "durationMs": 300
     },
     {
       "name": "breathe",
-      "durationMs": 600
+      "durationMs": 300
+    },
+    {
+      "name": "ready",
+      "durationMs": 300
     }
-  ],
-  "source": "source/animation-generated-original.png",
-  "reviewMaster": "review/idle-source-50px.png",
-  "normalization": {
-    "sharedScale": 0.8585365853658536,
-    "alphaFloorRemoved": 16,
-    "originalGeneratedGutters": "approximate; exact 50px normalized review master retained"
-  }
+  ]
 }

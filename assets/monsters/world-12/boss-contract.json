@@ -14,7 +14,7 @@
       "scope": "브란·셀카의 초등/중등 HP·스킬·시간·최초 보상"
     }
   },
-  "implementationStatus": "runtime and production reward RPC integrated; frontend deployment pending",
+  "implementationStatus": "24-stage runtime combat, animated art and server reward integration implemented",
   "shared": {
     "victory": "HP 0",
     "damage": "bossAttackSteps() at actual attack contact; once",
@@ -28,7 +28,7 @@
   },
   "bosses": {
     "bran": {
-      "stage": 22,
+      "stage": 12,
       "name": "권양감독 브란",
       "illustration": "assets/novel/characters/char_bran_world12_standing.png",
       "sd": "assets/monsters/world-12/bran/bran-sd-identity.png",
@@ -58,7 +58,7 @@
       }
     },
     "selka": {
-      "stage": 44,
+      "stage": 24,
       "name": "조율관 셀카",
       "illustration": "assets/novel/characters/char_selka_world12_standing.png",
       "sd": "assets/monsters/world-12/selka/selka-sd-identity.png",
@@ -87,7 +87,7 @@
     }
   },
   "animation": {
-    "status": "idle2/attack3/hit3 runtime strips generated and visually inspected",
+    "status": "three-frame idle, attack and hit RGBA strips generated, packed and integrated",
     "facing": "left",
     "cell": [
       320,
@@ -111,7 +111,6 @@
         "complete knockdown; hold"
       ]
     },
-    "qualityNotes": "Inspect loose low-alpha edge glow and normalize canvas/ground line before runtime production.",
-    "enemyAttackContactMs": 300
+    "qualityNotes": "Inspect loose low-alpha edge glow and normalize canvas/ground line before runtime production."
   }
 }

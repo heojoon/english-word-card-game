@@ -1,6 +1,6 @@
 {
   "image": "depot-sentry-sd-hit-strip.png",
-  "frameWidth": 320,
+  "frameWidth": 384,
   "frameHeight": 320,
   "frameCount": 3,
   "layout": "horizontal",
@@ -10,35 +10,22 @@
     "y": 0.975
   },
   "sourceFrameGapPx": 50,
-  "frameDurationsMs": [
-    140,
-    180,
-    900
-  ],
-  "durationMs": 1220,
+  "source": "source/poses-generated.png",
+  "scale": 0.6370370370370371,
   "loop": false,
-  "finalHold": true,
+  "holdLastFrame": true,
   "frames": [
     {
-      "name": "guard-notice",
-      "durationMs": 140
+      "name": "notice",
+      "durationMs": 180
     },
     {
-      "name": "impact-recoil",
-      "durationMs": 180,
-      "hit": true
+      "name": "recoil",
+      "durationMs": 180
     },
     {
-      "name": "complete-knockdown",
-      "durationMs": 900,
-      "finalHold": true
+      "name": "knockdown",
+      "durationMs": 180
     }
-  ],
-  "source": "source/animation-generated-original.png",
-  "reviewMaster": "review/hit-source-50px.png",
-  "normalization": {
-    "sharedScale": 0.6519823788546255,
-    "alphaFloorRemoved": 16,
-    "originalGeneratedGutters": "approximate; exact 50px normalized review master retained"
-  }
+  ]
 }

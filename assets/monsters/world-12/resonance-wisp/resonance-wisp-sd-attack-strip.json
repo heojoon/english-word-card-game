@@ -1,6 +1,6 @@
 {
   "image": "resonance-wisp-sd-attack-strip.png",
-  "frameWidth": 320,
+  "frameWidth": 384,
   "frameHeight": 320,
   "frameCount": 3,
   "layout": "horizontal",
@@ -10,38 +10,23 @@
     "y": 0.975
   },
   "sourceFrameGapPx": 50,
-  "frameDurationsMs": [
-    300,
-    250,
-    300
-  ],
-  "durationMs": 850,
+  "source": "source/poses-generated.png",
+  "scale": 0.6433566433566433,
   "loop": false,
-  "finalHold": false,
+  "holdLastFrame": false,
   "frames": [
     {
       "name": "anticipation",
-      "durationMs": 300
+      "durationMs": 180
     },
     {
       "name": "contact",
-      "durationMs": 250,
-      "hit": true,
-      "contact": true
+      "durationMs": 180,
+      "hit": true
     },
     {
       "name": "follow-through",
-      "durationMs": 300
+      "durationMs": 180
     }
-  ],
-  "source": "source/animation-generated-original.png",
-  "reviewMaster": "review/attack-source-50px.png",
-  "normalization": {
-    "sharedScale": 0.669683257918552,
-    "alphaFloorRemoved": 16,
-    "originalGeneratedGutters": "approximate; exact 50px normalized review master retained"
-  },
-  "contactFrame": 1,
-  "contactFrameNumber": 2,
-  "contactTimeMs": 300
+  ]
 }

@@ -10,38 +10,26 @@
     "y": 0.975
   },
   "sourceFrameGapPx": 50,
-  "frameDurationsMs": [
-    300,
-    250,
-    300
-  ],
-  "durationMs": 850,
+  "source": "source/poses-generated.png",
+  "sourceMaster": "source/attack-spaced-master.png",
+  "spacedMaster": "review/attack-spaced.png",
+  "normalizationScale": 0.8595744680851064,
+  "groundLinePx": 374,
   "loop": false,
-  "finalHold": false,
+  "holdLastFrame": false,
   "frames": [
     {
       "name": "anticipation",
-      "durationMs": 300
+      "durationMs": 180
     },
     {
       "name": "contact",
-      "durationMs": 250,
-      "hit": true,
-      "contact": true
+      "durationMs": 180,
+      "hit": true
     },
     {
       "name": "follow-through",
-      "durationMs": 300
+      "durationMs": 180
     }
-  ],
-  "source": "source/animation-generated-original.png",
-  "reviewMaster": "review/attack-source-50px.png",
-  "normalization": {
-    "sharedScale": 0.8585365853658536,
-    "alphaFloorRemoved": 16,
-    "originalGeneratedGutters": "approximate; exact 50px normalized review master retained"
-  },
-  "contactFrame": 1,
-  "contactFrameNumber": 2,
-  "contactTimeMs": 300
+  ]
 }

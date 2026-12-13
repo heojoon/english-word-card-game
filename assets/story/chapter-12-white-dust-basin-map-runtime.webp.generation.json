@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-13",
+  "tool": "built-in image_gen",
+  "model": "not exposed",
+  "prompt": "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\n\nVERY SMALL LOCAL EDIT OF IMAGE2 ONLY. Image1 authoritative style reference. Image2 is full target layout, already correct except ONE accidentally missing crystal. Image3 original map shows the missing crystal's exact design and location.\nRestore exactly ONE gold-base violet crystal to IMAGE2 at x43.5%,y46.7% (pixel315,1014 of724x2172). This is on the path BELOW the long wooden bridge, immediately down/right of stage14 at x20%,43.4%, and up/left of stage16 at67%,49.5%. Image3 has the desired crystal at this location; copy its appearance back to image2. The missing crystal is ABOVE the lifting crane, on the middle terrace, NOT on the lower S-shaped road.\nKeep EVERY existing crystal and every landscape feature of image2 unchanged. In particular KEEP the wanted stage19 violet waypoint x50%,y62.5% (pixel362,1358), and KEEP the empty road curve around x50%,y55.7% empty. Do not remove any existing crystal. Only add exactly one small violet crystal on gold round base at315,1014. Final total24 stage waypoints. Preserve full724x2172 portrait1:3 aspect. No cropping. No global redraw.\nThe region changed must be limited to a rectangle x280–350,y975–1045; outside this small rectangle preserve image2. Match image3 waypoint scale and subtle glow. No text or stage numbers.\n\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+  "references": [
+    {
+      "path": "assets/story/chapter-1-library-map.webp",
+      "role": "authoritative painterly STYLE reference; viewed and attached every call"
+    },
+    {
+      "path": "assets/story/source/world-12/map-edit-rejected-missing-stage15.png",
+      "role": "edit target and layout reference with correct stage19, missing stage15"
+    },
+    {
+      "path": "assets/story/chapter-12-white-dust-basin-map.png",
+      "role": "original layout and stage15 restoration reference"
+    }
+  ],
+  "originalSource": "assets/story/source/world-12/map-original-23-waypoints.png",
+  "generatedSource": "assets/story/source/world-12/map-final-24-waypoints.png",
+  "runtime": "assets/story/chapter-12-white-dust-basin-map-runtime.webp",
+  "targetDimensions": [
+    724,
+    2172
+  ],
+  "actualDimensions": [
+    724,
+    2172
+  ],
+  "aspectRatio": "1:3 portrait",
+  "stageCount": 24,
+  "originalWaypointCount": 23,
+  "changedWaypoint": {
+    "stage": 19,
+    "requestedPercent": [
+      50,
+      62.5
+    ],
+    "measuredVioletCentroidPx": [
+      364.15,
+      1356.17
+    ],
+    "measuredVioletCentroidPercent": [
+      50.297,
+      62.439
+    ]
+  },
+  "measurements": "assets/story/source/world-12/map-final-waypoint-measurements.json",
+  "previousGenerationRecords": [
+    "assets/story/source/world-12/map-edit-rejected-25-waypoints.png.generation.json",
+    "assets/story/source/world-12/map-edit-rejected-missing-stage15.png.generation.json"
+  ],
+  "review": {
+    "technicalStatus": "passed static asset review",
+    "userApproved": false,
+    "originalMapCount": "23 gold-base waypoint crystals; stage19 empty; decorative cargo crystals excluded",
+    "finalMapCount": "24 visually counted gold-base waypoint crystals; all24 configured stage windows have>600 qualifying violet pixels",
+    "unwantedCurveWaypoint": "x50%,y55.7% window contains0 qualifying violet pixels",
+    "route": "top-to-bottom order, all original bridges/landmarks/connections retained",
+    "viewportShift": "none; same724x2172 canvas; original waypoint positions retained within minor rendering variation",
+    "newStage19": "matches gold base, violet facets, local lighting, readable distinct from18 and20; requested center within3px of measured violet centroid",
+    "style": "compared against authoritative chapter1 and original world12; consistent painterly light, stone, foliage, water, crystal materials",
+    "browserCheck": "not run; user did not request browser checks"
+  },
+  "export": {
+    "format": "WebP RGB",
+    "quality": 95,
+    "method": 6,
+    "sourcePreserved": true
+  }
+}
