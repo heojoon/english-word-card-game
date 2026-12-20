@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-18",
+  "tool": "ImageGen (built-in)",
+  "model": "not exposed",
+  "userApproved": false,
+  "original": "assets/novel/characters/source/world-13/click-standing.png",
+  "runtime": "assets/novel/characters/char_click_world13_standing.png",
+  "prompt": "Full-body dialogue portrait for a Crystal Quest mobile game boss, pure transparent RGBA, 2D anime fantasy character art, match the exact identity of the top-left idle figure in the attached reference sheet. Click is a bureaucratic brass-and-slate checkpoint robot with one amber eye, cream shoulder plates and a distinctive broad stamp hammer. Preserve its compact chunky proportions. Three-quarter view facing left, calm determined pre-fight expression, one complete figure with prop, leave padding around silhouette. Clean hand-painted line and three-tone rendering, maintain crystal materials. No text, cast shadow, ground, checkerboard or border.",
+  "reference": "assets/monsters/world-13/click/source/click-generated.png",
+  "width": 900,
+  "height": 900
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-18",
+  "tool": "ImageGen (built-in)",
+  "model": "not exposed",
+  "userApproved": false,
+  "source": "assets/monsters/world-13/pass-sentry/source/pass-sentry-generated.png",
+  "styleReference": "assets/monsters/world-12/depot-sentry/depot-sentry-sd-identity.png",
+  "prompt": "Game asset for Crystal Quest. Style reference only: preserve the attached sprite's clear 2D hand-painted anime linework, polished enamel, cel shadows and youthful chibi proportions. Create one transparent RGBA sprite source for A compact mountain sentry, dark blue windswept hair, silver-blue helmet with a turquoise vane, slate padded clothes with a mustard yellow scarf and a short crystal spear. Determined, wide-eyed.\nThe exact same full-body character faces left in each of 9 isolated poses. Square orthogonal 3 by 3 grid, each cell equal, rows align at each cell's bottom at a constant scale. The sprite always fills the majority of its slot height, body centered and with blank margins at every edge. Exactly 50 px transparent gutters between the contents of adjacent cells. No shared effect, painted checkerboard, floor, backdrop, letters, numbers or grid lines. Top row: neutral idle, tiny breath/wind in cloth, neutral idle. Middle row: attack anticipation with raised weapon or fist, leftward contact strike, held follow-through. Bottom row: notice and guard, strongest recoil tipping backward, completely knocked down lying on the ground with the same prop still in view and visibly unable to stand. No blood or injury detail. Strong crisp silhouette at 128px. Every panel shows the complete character, no overlapping or cropped effects.",
+  "cropBounds": [
+    [
+      115,
+      15,
+      376,
+      391
+    ],
+    [
+      507,
+      15,
+      768,
+      391
+    ],
+    [
+      899,
+      15,
+      1160,
+      391
+    ],
+    [
+      93,
+      441,
+      359,
+      791
+    ],
+    [
+      405,
+      445,
+      790,
+      791
+    ],
+    [
+      830,
+      442,
+      1187,
+      791
+    ],
+    [
+      86,
+      852,
+      361,
+      1203
+    ],
+    [
+      456,
+      861,
+      813,
+      1203
+    ],
+    [
+      820,
+      996,
+      1231,
+      1205
+    ]
+  ],
+  "uniformScale": 0.8775510204081632,
+  "sourceFrameGapPx": 50,
+  "review": "assets/monsters/world-13/pass-sentry/review/mobile-light-violet.png"
+}

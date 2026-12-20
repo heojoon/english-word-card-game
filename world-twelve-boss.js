@@ -8,12 +8,12 @@
   const periodic=s=>s.worldTwelveBoss==='bran'?(middle(s)?15000:20000):(middle(s)?16000:22000);
   const warning=s=>s.worldTwelveBoss==='bran'?(middle(s)?1500:2500):(middle(s)?2000:3000);
   const timeLimit=(hp,dmg,level='elementary')=>Math.max(180,Math.ceil(hp/Math.max(1,dmg))*(level==='middle'?6:8))*1000;
-  function reset(kind,learningLevel='elementary',dmg=1){
+  function reset(kind,learningLevel='elementary',dmg=1,skillNames){
     if(!KINDS[kind])throw Error('Unknown World 12 boss');
     const level=learningLevel==='elementary'?'elementary':'middle';
     const hp=kind==='hexaron'?(level==='middle'?400:320):kind==='bran'?(level==='middle'?220:180):(level==='middle'?280:220);
     const s={guardian:true,worldTwelveBoss:kind,worldTwelveLevel:level,worldTwelveDeckSize:level==='middle'?30:20,bossHp:hp,bossMaxHp:hp,bossAttackSteps:Math.max(1,Number(dmg)||1),storyTimeLimit:timeLimit(hp,dmg,level),guardianPhase:'idle',guardianRemaining:0,pendingPair:null,selectedKo:null,selectedEn:null,answeredCorrect:0,w12Stopped:false,w12IdleMs:0,w12ShieldMs:0,w12CastMs:0,w12PlayerHitMs:0,w12ThresholdTriggered:false,w12ThresholdPending:false,w12Skill:'',w12SkillMs:0,w12SkillContact:false,w12WrongContact:false};
-    s.w12NextPeriodic=periodic(s);return s;
+    s.w12NextPeriodic=periodic(s);s.w12SkillNames=skillNames;return s;
   }
   function clearSkills(s){s.w12ThresholdQueue=0;s.w12ShieldMs=0;s.w12CastMs=0;s.w12PlayerHitMs=0;s.w12ThresholdPending=false;s.w12Skill='';s.w12SkillMs=0;s.w12SkillContact=false;}
   function clear(s){clearSkills(s);s.w12Stopped=true;s.pendingPair=null;s.selectedKo=null;s.selectedEn=null;s.queuedStoryPairs=[];s.iceTimeActive=false;s.timeStopped=false;s.attack=false;s.stunned=false;s.locked=true;}
@@ -129,9 +129,9 @@
   function skillVisual(s){
     let effect='',notice='',title='',progress=0;
     if(s.w12Skill){
-      const strike=s.w12SkillMs>=warning(s);title=s.worldTwelveBoss==='hexaron'?'육주 공명파':s.worldTwelveBoss==='bran'?'권양 강타':'분지 공명';effect=s.w12Skill+(strike?'-strike':'');progress=Math.min(1,s.w12SkillMs/warning(s));notice=strike?title+'!':`${title} · ${(Math.max(0,warning(s)-s.w12SkillMs)/1000).toFixed(1)}초`;
-    }else if(s.w12ShieldMs>0){effect='shield';title=s.worldTwelveBoss==='hexaron'?'육주 보호막':'권양 방패';notice=`${title} · 피해 ${middle(s)?50:40}% 감소 · ${(s.w12ShieldMs/1000).toFixed(1)}초`;}
-    else if(s.w12CastMs>0&&s.worldTwelveBoss==='selka'){effect='reorder';title='받침 재조율';notice=middle(s)?'선택지 재배열!':'남은 카드 재배열!';}
+      const strike=s.w12SkillMs>=warning(s);title=s.w12SkillNames?.threshold||(s.worldTwelveBoss==='hexaron'?'육주 공명파':s.worldTwelveBoss==='bran'?'권양 강타':'분지 공명');effect=s.w12Skill+(strike?'-strike':'');progress=Math.min(1,s.w12SkillMs/warning(s));notice=strike?title+'!':`${title} · ${(Math.max(0,warning(s)-s.w12SkillMs)/1000).toFixed(1)}초`;
+    }else if(s.w12ShieldMs>0){effect='shield';title=s.w12SkillNames?.periodic||(s.worldTwelveBoss==='hexaron'?'육주 보호막':'권양 방패');notice=`${title} · 피해 ${middle(s)?50:40}% 감소 · ${(s.w12ShieldMs/1000).toFixed(1)}초`;}
+    else if(s.w12CastMs>0&&s.worldTwelveBoss==='selka'){effect='reorder';title=s.w12SkillNames?.periodic||'받침 재조율';notice=(s.w12SkillNames?title+' · ':'')+(middle(s)?'선택지 재배열!':'남은 카드 재배열!');}
     return {effect,notice,title,progress,shield:s.w12ShieldMs>0,reordering:s.worldTwelveBoss==='selka'&&s.w12CastMs>0,playerHit:s.w12PlayerHitMs>0,impact:s.w12PlayerHitMs/250,castProgress:1-s.w12CastMs/1200};
   }
   function advance(s,delta,shuffle){

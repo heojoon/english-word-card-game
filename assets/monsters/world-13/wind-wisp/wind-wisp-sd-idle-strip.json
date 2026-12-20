@@ -1,0 +1,27 @@
+{
+  "image": "wind-wisp-sd-idle-strip.png",
+  "frameWidth": 448,
+  "frameHeight": 384,
+  "frameCount": 3,
+  "layout": "horizontal",
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "facing": "left",
+  "sourceFrameGapPx": 50,
+  "frames": [
+    {
+      "name": "ready",
+      "durationMs": 300
+    },
+    {
+      "name": "breathe",
+      "durationMs": 300
+    },
+    {
+      "name": "settle",
+      "durationMs": 300
+    }
+  ]
+}

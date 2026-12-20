@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-18",
+  "tool": "ImageGen (built-in)",
+  "model": "not exposed",
+  "userApproved": false,
+  "original": "assets/environments/world-13/source/wind-pass-terrace.png",
+  "runtime": "assets/environments/world-13/wind-pass-terrace.webp",
+  "prompt": "Paint a clean side-view landscape battle backdrop for Crystal Quest World 13 Wind Pass, landscape 3:2 framing. Match attached battle scene's painterly anime style, soft daylight, low-detail flat pale stone foreground and medium-low contrast behind chibi characters. Set at a windswept mountain relay terrace with broad cobbled platform, low stone wall, distant blue clouds and layered cliffs, two small gold bells, a few blue glass wind vanes and pennants pointing in the breeze. Soft blue shadows, warm cream stone and muted foliage. No characters, words, numerals, UI, borders, foreground debris or strong grid. The low half is an uninterrupted clear staging area.",
+  "reference": "assets/environments/world-12/white-dust-depot-battle.webp",
+  "dimensions": {
+    "width": 1536,
+    "height": 1024
+  }
+}

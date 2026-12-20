@@ -1,0 +1,28 @@
+{
+  "image": "rasel-sd-attack-strip.png",
+  "frameWidth": 448,
+  "frameHeight": 384,
+  "frameCount": 3,
+  "layout": "horizontal",
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "facing": "left",
+  "sourceFrameGapPx": 50,
+  "frames": [
+    {
+      "name": "anticipation",
+      "durationMs": 180
+    },
+    {
+      "name": "contact",
+      "durationMs": 180,
+      "hit": true
+    },
+    {
+      "name": "follow-through",
+      "durationMs": 180
+    }
+  ]
+}

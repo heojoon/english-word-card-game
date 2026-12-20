@@ -1,0 +1,28 @@
+{
+  "image": "click-sd-hit-strip.png",
+  "frameWidth": 448,
+  "frameHeight": 384,
+  "frameCount": 3,
+  "layout": "horizontal",
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "facing": "left",
+  "sourceFrameGapPx": 50,
+  "frames": [
+    {
+      "name": "guard",
+      "durationMs": 180
+    },
+    {
+      "name": "impact",
+      "durationMs": 180
+    },
+    {
+      "name": "knockdown",
+      "durationMs": 180,
+      "hold": true
+    }
+  ]
+}

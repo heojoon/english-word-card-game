@@ -31,6 +31,8 @@ const files = [
   'world-eleven-content.js',
   'world-twelve-content.js',
   'world-twelve.js',
+  'world-thirteen-content.js',
+  'world-thirteen.js',
   'world-twelve-fever.js',
   'world-twelve.css',
   'world-twelve-boss.js',
