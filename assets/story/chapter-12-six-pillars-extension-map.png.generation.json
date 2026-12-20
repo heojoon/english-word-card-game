@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-19",
+  "tool": "built-in image_gen",
+  "model": "not exposed",
+  "prompts": [
+    "STYLE LOCK — Crystal Quest Painterly World Map.\r\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\r\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\r\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\r\n\nWorld 12 White Dust Basin, EXTENSION from stages25 through44. Image1 authoritative painterly style, image2 prior basin map topology reference only. New lower basin: cream-stone terraces, violet crystal pylons, turquoise sluice, ivy, golden descending serpentine road, ending at SIX crystal columns around a circular guardian arena at BOTTOM. Exactly20 violet-blue waypoint crystals on gold round pedestals, TOP TO BOTTOM order. Portrait 1:3 composition, target1024x3072. Centers x alternate 28%,50%,72%,50% repeating for five groups; y=6%,10.5%,15%,19.5%,24%,28.5%,33%,37.5%,42%,46.5%,51%,55.5%,60%,64.5%,69%,73.5%,78%,82.5%,87%,93%. Path travels down all20 waypoints in order, separate and unobscured, final crystal at bottom arena. No extra violet waypoint bases.\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.\r\n",
+    "STYLE LOCK — Crystal Quest Painterly World Map.\r\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\r\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\r\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\r\n\nEDIT TARGET image2 only: White Dust Basin lower extension. Preserve whole724x2172 portrait1:3 geography, lighting and every building. Current image has23 gold-base violet waypoint crystals; remove EXACTLY THREE waypoint crystals AND their round gold bases, filling only with the existing golden road at centers (363,369),(363,1247),(363,1466) pixels. These are x50.1%, y17.0%,57.4%,67.5%. Keep ALL remaining20 waypoint crystals and all six final-arena columns unchanged. Do not add any new waypoint. Remove pedestal plus crystal plus glow only at the THREE specified spots, patch road naturally. The final arena waypoint at(363,1890) remains. No other modifications, no crop. Image1 authoritative painterly style; image2 edit target.\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.\r\n",
+    "STYLE LOCK — Crystal Quest Painterly World Map.\r\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\r\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\r\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\r\n\nLOCAL EDIT only Image2: add exactly ONE small violet-blue waypoint crystal on a gold round base at pixel(512,425), x70.7%,y19.57% in724x2172 canvas. It belongs on the golden road curve below the third waypoint at(512,259) and above next waypoint(212,489). The local rectangle allowed to change is x480..550,y390..456. Match the other crystal waypoints' scale, about45px wide gold base and40px crystal. Keep EVERY other pixel and every other waypoint unchanged. Current19 becomes20. Do not remove, move, duplicate or redraw any existing crystal, all six arena columns remain. No crop. Image1 style, Image2 edit target. Preserve724x2172.\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.\r\n"
+  ],
+  "references": [
+    {
+      "path": "assets/story/chapter-1-library-map.webp",
+      "role": "authoritative painterly style"
+    },
+    {
+      "path": "assets/story/chapter-12-white-dust-basin-map-runtime.webp",
+      "role": "prior region topology only"
+    }
+  ],
+  "source": "assets/story/source/world-12/map-extension-20-waypoints.png",
+  "runtime": "assets/story/chapter-12-six-pillars-extension-map.png",
+  "actualDimensions": [
+    724,
+    2172
+  ],
+  "stageCount": 20,
+  "stageRange": [
+    25,
+    44
+  ],
+  "waypointCentersPx": [
+    [
+      212,
+      147
+    ],
+    [
+      363,
+      202
+    ],
+    [
+      512,
+      258
+    ],
+    [
+      470,
+      386
+    ],
+    [
+      212,
+      489
+    ],
+    [
+      363,
+      552
+    ],
+    [
+      512,
+      610
+    ],
+    [
+      212,
+      681
+    ],
+    [
+      363,
+      747
+    ],
+    [
+      511,
+      800
+    ],
+    [
+      363,
+      856
+    ],
+    [
+      146,
+      963
+    ],
+    [
+      363,
+      1041
+    ],
+    [
+      510,
+      1097
+    ],
+    [
+      211,
+      1186
+    ],
+    [
+      517,
+      1309
+    ],
+    [
+      212,
+      1402
+    ],
+    [
+      518,
+      1528
+    ],
+    [
+      213,
+      1617
+    ],
+    [
+      363,
+      1890
+    ]
+  ],
+  "review": {
+    "waypointCount": "20, manually counted",
+    "topToBottom": "passed in extension panel; original stages1–24 retain first panel",
+    "overlay": "prepared",
+    "browserAlignment": "pending; browser checks not requested",
+    "userApproved": false
+  }
+}

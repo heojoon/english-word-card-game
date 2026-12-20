@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-19",
+  "tool": "built-in image_gen",
+  "model": "not exposed",
+  "prompt": "Create a production sprite pose sheet for Crystal Quest NEW final boss HEXARON, the six-pillar crystal guardian. Reference image is STYLE ONLY: match polished hand-painted anime SD fantasy, silver highlights, pale lavender shadows, violet blue crystals, cyan core and restrained gold. Design an original nonhuman compact stone-and-silver automaton with six short crystal pylons forming a crown around its shoulders, chunky hands, cyan glowing chest core, friendly formidable boss silhouette, no weapons. Face LEFT throughout. Transparent RGBA. EXACT 3 columns by 3 rows, one complete same character in each of NINE equal slots; EXACTLY 50px transparent gutters between columns. Row1 idle ready / slight breathe / ready; Row2 attack anticipation raising both hands / slam contact hands down with small cyan ground ring / follow-through hands forward; Row3 hit guard-notice / strongest recoil leaning backwards / COMPLETELY KNOCKED DOWN lying horizontally on its side, no recovery. Every limb and effect within own slot. Stable character scale in all nine frames, same baseline except knockdown. Spacious margins, nothing clipped. No text labels, no UI, no backgrounds, no blood. Target sheet 1536x1024. Runtime contract 448x384 cells bottom center anchor .5,.975, three frames per state, attack frame2 contact, hit frame3 held. The new identity must be clearly unlike the human hammer boss in reference.",
+  "edits": [
+    "Edit this exact nine-pose sprite sheet. Remove the entire gray purple gradient backdrop and any floor shadow; produce genuinely fully transparent alpha background including gaps. Preserve every pixel of the nine guardian poses, their white silver armor, cyan glow and violet crystals. Do not redesign poses. Keep EXACT 3x3 row order idle/attack/hit with final bottom-right fully knocked down. Separate columns with exactly50px transparent gap. Make all margins and gaps fully alpha0, no checkerboard painting. Keep image1536x1024. Do NOT paint any background gradient.",
+    "TRUE TRANSPARENT PNG SPRITE ATLAS, NOT AN ILLUSTRATION ON A BACKGROUND. Draw nine separate full-body SD crystal golem poses in a3x3 grid on completely EMPTY TRANSPARENT CANVAS. DO NOT PAINT ANY BACKDROP. NO GRADIENT, NO GLOW BEHIND CHARACTERS, NO SHADOW ON FLOOR. Match the guardian from reference silver/lavender armor violet crystal crown cyan eyes and chest. All look LEFT. Row1 three idle. Row2 raise hands then slam contact then followthrough. Row3 notice then recoil then completely knocked down lying sideways. Every pose full uncropped. Exactly50px EMPTY TRANSPARENT gutters horizontally. RGBAs of every pixel outside each guardian MUST have alpha0. White armor stays opaque. Hard clean edges, effects limited tiny cyan ring only in center slam pose.1536x1024. Reference includes an UNWANTED painted backdrop; do NOT copy that backdrop. The actual asset MUST be a transparent cutout atlas."
+  ],
+  "references": [
+    {
+      "path": "assets/monsters/world-12/bran/bran-sd-idle-strip.png",
+      "role": "rendering style only; new guardian identity"
+    }
+  ],
+  "source": "assets/monsters/world-12/hexaron/source/poses-generated.png",
+  "runtimeContract": {
+    "cell": [
+      448,
+      384
+    ],
+    "anchor": [
+      0.5,
+      0.975
+    ],
+    "facing": "left",
+    "states": {
+      "idle": 3,
+      "attack": 3,
+      "hit": 3
+    },
+    "contactFrame": 2,
+    "knockdownFrame": 3,
+    "sourceFrameGapPx": 50
+  },
+  "review": {
+    "alpha": "light and Crystal Violet composites passed",
+    "frameByFrame": "passed",
+    "inEngine": "pending; browser checks not requested",
+    "userApproved": false
+  }
+}

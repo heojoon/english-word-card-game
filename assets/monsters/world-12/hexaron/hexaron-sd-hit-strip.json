@@ -1,0 +1,33 @@
+{
+  "image": "hexaron-sd-hit-strip.png",
+  "frameWidth": 448,
+  "frameHeight": 384,
+  "frameCount": 3,
+  "layout": "horizontal",
+  "facing": "left",
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "sourceFrameGapPx": 50,
+  "frames": [
+    {
+      "name": "notice",
+      "durationMs": 180
+    },
+    {
+      "name": "strongest-recoil",
+      "durationMs": 180
+    },
+    {
+      "name": "complete-knockdown",
+      "durationMs": 180,
+      "hold": true
+    }
+  ],
+  "review": {
+    "alpha": "light and Crystal Violet composites inspected",
+    "frameReview": "passed; actual in-engine review pending",
+    "browser": "not requested"
+  }
+}

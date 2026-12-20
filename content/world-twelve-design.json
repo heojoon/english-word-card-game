@@ -55,7 +55,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -67,14 +67,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 1
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 2,
@@ -95,7 +96,7 @@
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -107,14 +108,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 2
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 3,
@@ -135,7 +137,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -147,14 +149,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 3
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 4,
@@ -175,7 +178,7 @@
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -187,14 +190,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 4
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 5,
@@ -215,7 +219,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -227,14 +231,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 5
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 6,
@@ -255,7 +260,7 @@
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -267,14 +272,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 6
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 7,
@@ -295,7 +301,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -307,20 +313,21 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 7
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 8,
       "key": "story-ch12-8",
       "name": "반짝이는 화물칸",
-      "kind": "bonus",
+      "kind": "ordinary",
       "boss": null,
       "prerequisite": "story-ch12-7",
       "positionPercent": [
@@ -328,14 +335,14 @@
         25
       ],
       "region": "분지 입구와 적재장",
-      "enemy": null,
+      "enemy": "resonance-wisp",
       "levels": {
         "elementary": {
           "questionCount": 20,
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": "crystal-collection",
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -347,14 +354,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": "roulette",
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 8
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 9,
@@ -375,7 +383,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -387,14 +395,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 9
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 10,
@@ -415,7 +424,7 @@
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -427,14 +436,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 10
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 11,
@@ -455,7 +465,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -467,14 +477,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 11
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 12,
@@ -514,7 +525,8 @@
             "poolNumber": 12
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 13,
@@ -535,7 +547,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -547,14 +559,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 13
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 14,
@@ -575,7 +588,7 @@
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -587,14 +600,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 14
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 15,
@@ -615,7 +629,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -627,14 +641,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 15
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 16,
@@ -655,7 +670,7 @@
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -667,14 +682,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 16
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 17,
@@ -695,7 +711,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -707,14 +723,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 17
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 18,
@@ -735,7 +752,7 @@
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -747,14 +764,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 18
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 19,
@@ -775,7 +793,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -787,20 +805,21 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 19
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 20,
       "key": "story-ch12-20",
       "name": "나린의 기록 정리",
-      "kind": "bonus",
+      "kind": "ordinary",
       "boss": null,
       "prerequisite": "story-ch12-19",
       "positionPercent": [
@@ -808,14 +827,14 @@
         65.4
       ],
       "region": "점검로와 배차 기록",
-      "enemy": null,
+      "enemy": "resonance-wisp",
       "levels": {
         "elementary": {
           "questionCount": 20,
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": "crystal-collection",
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -827,14 +846,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": "roulette",
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 20
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 21,
@@ -855,7 +875,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -867,14 +887,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 21
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 22,
@@ -895,7 +916,7 @@
           "deckSize": 20,
           "questionType": "B",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -907,14 +928,15 @@
           "deckSize": 30,
           "questionType": "C",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 22
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 23,
@@ -935,7 +957,7 @@
           "deckSize": 20,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "elementary",
@@ -947,14 +969,15 @@
           "deckSize": 30,
           "questionType": "A",
           "timeSeconds": 180,
-          "bonus": null,
+          "bonus": "mole-fever",
           "vocabularySource": {
             "path": "content/world-eleven-vocabulary.json",
             "level": "middle",
             "poolNumber": 23
           }
         }
-      }
+      },
+      "part": 1
     },
     {
       "number": 24,
@@ -994,7 +1017,828 @@
             "poolNumber": 24
           }
         }
-      }
+      },
+      "part": 1
+    },
+    {
+      "number": 25,
+      "key": "story-ch12-25",
+      "name": "남쪽 집하장",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-24",
+      "positionPercent": [
+        29.282,
+        6.768
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 25
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 25
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 26,
+      "key": "story-ch12-26",
+      "name": "되찾은 운반표",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-25",
+      "positionPercent": [
+        50.138,
+        9.3
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 26
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 26
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 27,
+      "key": "story-ch12-27",
+      "name": "가라앉은 수로",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-26",
+      "positionPercent": [
+        70.718,
+        11.878
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 27
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 27
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 28,
+      "key": "story-ch12-28",
+      "name": "수정 배수문",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-27",
+      "positionPercent": [
+        64.917,
+        17.772
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 28
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 28
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 29,
+      "key": "story-ch12-29",
+      "name": "이끼 낀 돌계단",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-28",
+      "positionPercent": [
+        29.282,
+        22.514
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 29
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 29
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 30,
+      "key": "story-ch12-30",
+      "name": "첫 번째 받침",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-29",
+      "positionPercent": [
+        50.138,
+        25.414
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 30
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 30
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 31,
+      "key": "story-ch12-31",
+      "name": "고요한 적재장",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-30",
+      "positionPercent": [
+        70.718,
+        28.085
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "depot-sentry",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 31
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 31
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 32,
+      "key": "story-ch12-32",
+      "name": "두 번째 받침",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-31",
+      "positionPercent": [
+        29.282,
+        31.354
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 32
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 32
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 33,
+      "key": "story-ch12-33",
+      "name": "수로 감시초소",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-32",
+      "positionPercent": [
+        50.138,
+        34.392
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 33
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 33
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 34,
+      "key": "story-ch12-34",
+      "name": "세 번째 받침",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-33",
+      "positionPercent": [
+        70.58,
+        36.832
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 34
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 34
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 35,
+      "key": "story-ch12-35",
+      "name": "낡은 도르래길",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-34",
+      "positionPercent": [
+        50.138,
+        39.411
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 35
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 35
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 36,
+      "key": "story-ch12-36",
+      "name": "네 번째 받침",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-35",
+      "positionPercent": [
+        20.166,
+        44.337
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 36
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 36
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 37,
+      "key": "story-ch12-37",
+      "name": "푸른 메아리 회랑",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-36",
+      "positionPercent": [
+        50.138,
+        47.928
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 37
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 37
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 38,
+      "key": "story-ch12-38",
+      "name": "다섯 번째 받침",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-37",
+      "positionPercent": [
+        70.442,
+        50.506
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "pulley-automaton",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 38
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 38
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 39,
+      "key": "story-ch12-39",
+      "name": "수정 가루 다리",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-38",
+      "positionPercent": [
+        29.144,
+        54.604
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 39
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 39
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 40,
+      "key": "story-ch12-40",
+      "name": "여섯 번째 받침",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-39",
+      "positionPercent": [
+        71.409,
+        60.267
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 40
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 40
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 41,
+      "key": "story-ch12-41",
+      "name": "육주 연결로",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-40",
+      "positionPercent": [
+        29.282,
+        64.549
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 41
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 41
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 42,
+      "key": "story-ch12-42",
+      "name": "공명 중심부",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-41",
+      "positionPercent": [
+        71.547,
+        70.35
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 42
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 42
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 43,
+      "key": "story-ch12-43",
+      "name": "수호자의 문",
+      "kind": "ordinary",
+      "boss": null,
+      "prerequisite": "story-ch12-42",
+      "positionPercent": [
+        29.42,
+        74.448
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": "resonance-wisp",
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 43
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "A",
+          "timeSeconds": 180,
+          "bonus": "mole-fever",
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 43
+          }
+        }
+      },
+      "part": 2
+    },
+    {
+      "number": 44,
+      "key": "story-ch12-44",
+      "name": "육주 수호자 헥사론",
+      "kind": "boss",
+      "boss": "hexaron",
+      "prerequisite": "story-ch12-43",
+      "positionPercent": [
+        50.138,
+        87.017
+      ],
+      "region": "분지 남부와 육주 성소",
+      "enemy": null,
+      "levels": {
+        "elementary": {
+          "questionCount": 20,
+          "deckSize": 20,
+          "questionType": "B",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "elementary",
+            "poolNumber": 44
+          }
+        },
+        "middle": {
+          "questionCount": 30,
+          "deckSize": 30,
+          "questionType": "C",
+          "timeSeconds": 180,
+          "bonus": null,
+          "vocabularySource": {
+            "path": "content/world-eleven-vocabulary.json",
+            "level": "middle",
+            "poolNumber": 44
+          }
+        }
+      },
+      "part": 2
     }
   ],
   "assets": [
@@ -1033,5 +1877,16 @@
       "type": "static-sd-identity",
       "sharedAcrossLearningLevels": true
     }
-  ]
+  ],
+  "extension": {
+    "date": "2026-12-19",
+    "stageCount": 44,
+    "preservedBossStages": [
+      12,
+      24
+    ],
+    "finalBoss": "hexaron",
+    "ordinaryBonus": "remaining-time-mole-fever",
+    "mapExtension": "assets/story/chapter-12-six-pillars-extension-map.png"
+  }
 }

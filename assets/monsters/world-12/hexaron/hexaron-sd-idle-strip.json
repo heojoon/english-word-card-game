@@ -1,0 +1,32 @@
+{
+  "image": "hexaron-sd-idle-strip.png",
+  "frameWidth": 448,
+  "frameHeight": 384,
+  "frameCount": 3,
+  "layout": "horizontal",
+  "facing": "left",
+  "anchor": {
+    "x": 0.5,
+    "y": 0.975
+  },
+  "sourceFrameGapPx": 50,
+  "frames": [
+    {
+      "name": "ready",
+      "durationMs": 300
+    },
+    {
+      "name": "breathe",
+      "durationMs": 300
+    },
+    {
+      "name": "ready",
+      "durationMs": 300
+    }
+  ],
+  "review": {
+    "alpha": "light and Crystal Violet composites inspected",
+    "frameReview": "passed; actual in-engine review pending",
+    "browser": "not requested"
+  }
+}

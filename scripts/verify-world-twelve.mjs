@@ -10,10 +10,10 @@ const world=context.window.WORDORIA_WORLD_TWELVE;
 vm.runInContext(readFileSync(new URL('../world-eleven-content.js',import.meta.url),'utf8'),context);
 const pools=context.window.WORDORIA_WORLD_ELEVEN_CONTENT.levels;
 
-test('24 ordered stages use internal chapter15 and shared record names',()=>{
-  assert.equal(world.stages.length,24);assert.equal(world.world().number,15);
+test('44 ordered stages use internal chapter15 and shared record names',()=>{
+  assert.equal(world.stages.length,44);assert.equal(world.world().number,15);
   assert.equal(world.world().displayNumber,'12');
-  for(const level of ['elementary','middle'])for(let n=1;n<=24;n++){
+  for(const level of ['elementary','middle'])for(let n=1;n<=44;n++){
     const stage=world.stage(n,level,pools);
     assert.equal(stage.storyChapter,15);assert.equal(stage.storyNumber,n);
     assert.equal(stage.recordName,`스토리 12장 ${n} · 흰재 분지의 여섯 받침`);
@@ -23,18 +23,19 @@ test('24 ordered stages use internal chapter15 and shared record names',()=>{
   }
 });
 test('ordinary and bonus question types follow both learning versions',()=>{
-  for(let n=1;n<=24;n++)for(const level of ['elementary','middle']){
+  for(let n=1;n<=44;n++)for(const level of ['elementary','middle']){
     const stage=world.stage(n,level,pools);
-    if([12,24].includes(n)){assert.equal(stage.questionType,level==='elementary'?'B':'C');continue;}
+    if([12,24,44].includes(n)){assert.equal(stage.questionType,level==='elementary'?'B':'C');continue;}
     assert.equal(stage.questionType,n%2?'A':level==='elementary'?'B':'C');
     assert.equal(stage.questionTimeMs*stage.questionCount,180000);
-    assert.equal(Boolean(stage.worldTwelveBonus),[8,20].includes(n));
-    assert.equal(Boolean(stage.worldTwelveEnemy),![8,20].includes(n));
+    assert.equal(Boolean(stage.worldTwelveBonus),true);
+    assert.equal(Boolean(stage.worldTwelveEnemy),true);
   }
 });
 test('map is top to bottom and every battle asset exists',()=>{
-  const map=world.world();assert.equal(map.positions.length,24);
-  for(let n=1;n<24;n++)assert.ok(parseFloat(map.positions[n][1])>parseFloat(map.positions[n-1][1]));
+  const map=world.world();assert.equal(map.positions.length,44);
+  assert.deepEqual(Array.from(map.parts,p=>p.positions.length),[24,20]);
+  for(const part of map.parts)for(let n=1;n<part.positions.length;n++)assert.ok(parseFloat(part.positions[n][1])>parseFloat(part.positions[n-1][1]));
   for(const id of ['depot-sentry','pulley-automaton','resonance-wisp'])for(const action of ['idle','attack','hit']){
     const root=new URL(`../assets/monsters/world-12/${id}/`,import.meta.url);
     const manifest=JSON.parse(readFileSync(new URL(`${id}-sd-${action}-strip.json`,root)));
@@ -42,8 +43,8 @@ test('map is top to bottom and every battle asset exists',()=>{
     if(action==='attack')assert.equal(manifest.frames[1].hit,true);
   }
 });
-test('each learning version has all five narrative scenes',()=>{
-  for(const level of ['elementary','middle'])for(const phase of ['Prologue','MidbossStart','MidbossEnd','BossStart','BossEnd']){
+test('each learning version has all seven narrative scenes',()=>{
+  for(const level of ['elementary','middle'])for(const phase of ['Prologue','MidbossStart','MidbossEnd','SelkaStart','SelkaEnd','BossStart','BossEnd']){
     const lines=world.story(level,phase);assert.ok(lines.length>2);
     assert.ok(lines.every(line=>line.speaker&&line.text));
   }
@@ -59,24 +60,24 @@ test('new ordinary and boss renderers support actual level-specific questions',(
   vm.createContext(env);
   vm.runInContext(readFileSync(new URL('../world-twelve-boss.js',import.meta.url),'utf8'),env);
   for(const name of ['worldTwelveMonsterStyle','worldTwelveMonsterMarkup','worldTwelveSpriteStyle','worldTwelveSkillMarkup','renderWorldTwelveBattle'])vm.runInContext(extract(name),env);
-  for(const level of ['elementary','middle'])for(const n of [1,2,8,12,20,24]){
+  for(const level of ['elementary','middle'])for(const n of [1,2,8,12,20,24,25,43,44]){
     const stage=world.stage(n,level,pools);env.stages.stage=stage;
     const boss=stage.worldTwelveBoss;
     env.run={story:true,hp:3,mp:1,index:0,correct:0,elapsed:0,deck:[],storyTimeLimit:180000,worldTwelveEnemy:stage.worldTwelveEnemy};
     if(boss){Object.assign(env.run,env.window.WORDORIA_WORLD_TWELVE_BOSS.reset(boss,level,5));env.run.deck=env.window.WORDORIA_WORLD_TWELVE_BOSS.deck(stage.words,a=>a.slice(),stage.questionCount);env.window.WORDORIA_WORLD_TWELVE_BOSS.board(env.run,a=>a.slice());}
     else{env.run.deck=stage.words.slice(0,stage.questionCount);env.run.question={mode:stage.questionType==='C'?'spelling':'en-ko',prompt:'test',answer:'e',choices:['e','a','b','c'],hidden:[1],meaning:'시험'};}
     const html=env.renderWorldTwelveBattle();assert.ok(html.includes('world-twelve-battle'));
-    if(stage.worldTwelveBonus)assert.ok(!html.includes('world-twelve-single'));
+    if(stage.worldTwelveBonus)assert.ok(html.includes('world-twelve-single'));
     if(boss&&level==='elementary')assert.ok(html.includes('data-action="story-pick"'));
     if(boss&&level==='middle')assert.ok(html.includes('data-action="answer"'));
   }
 });
 
-test('roulette is limited to middle bonus stages and progress accepts chapter15',()=>{
+test('World12 uses mole fever for both levels without roulette',()=>{
   const env={run:{story:true},stages:{},selectedStage:'stage',learningLevel:()=>env.level};vm.createContext(env);vm.runInContext(extract('storyRouletteEligible'),env);
-  for(const level of ['elementary','middle'])for(let n=1;n<=24;n++){
+  for(const level of ['elementary','middle'])for(let n=1;n<=44;n++){
     env.level=level;env.stages.stage=world.stage(n,level,pools);env.run.worldTwelveBoss=env.stages.stage.worldTwelveBoss;
-    assert.equal(env.storyRouletteEligible(),level==='middle'&&[8,20].includes(n));
+    assert.equal(env.storyRouletteEligible(),false);
   }
 });
 

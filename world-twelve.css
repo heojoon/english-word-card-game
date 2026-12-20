@@ -19,3 +19,15 @@ body[data-screen="battle"] .arena.world-twelve-battle{background:#e9e6f3 url('as
 @media(max-width:360px){.world-twelve-boss-arena .world-twelve-enemy{right:-12px;width:202px;height:173px}.arena.world-twelve-battle .enemy.world-twelve-single{width:192px;height:160px}}
 @media(prefers-reduced-motion:reduce){.world-twelve-mob .spider-idle-strip{animation:none}.world-twelve-mob.spider-is-attacking .spider-attack-strip{animation-duration:180ms!important}.world-twelve-shield .world-twelve-enemy::after{box-shadow:none}}
 .arena.paused .world-twelve-mob .crystal-spider-sprite{animation-play-state:paused!important}
+.mole-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.mole-hole{position:relative;isolation:isolate;min-width:0;height:104px;border:1px solid #d6d1f2;border-radius:24px;background:radial-gradient(ellipse at 50% 75%,#48416b 0 30%,#b9aedb 31% 38%,#eeeafa 39%);color:#24214c;overflow:hidden;touch-action:manipulation}
+.mole-hole:disabled{opacity:1}
+.mole-hole.mole-up{border:2px solid #5751d8;background-color:#f7f7ff;cursor:pointer}
+.mole-hole b{position:absolute;bottom:4px;left:2px;right:2px;z-index:2;padding:3px 2px;border-radius:8px;background:#f7f7fff2;font-size:clamp(10px,3vw,14px);overflow-wrap:anywhere;line-height:1.2}
+.mole-body{position:absolute;left:20%;right:20%;top:15px;height:70px;border-radius:48% 48% 38% 38%;background:linear-gradient(120deg,#e5d6fa,#a699d8);border:2px solid #7464af;box-shadow:inset 0 -10px 0 #7868ef22;animation:mole-rise 120ms ease-out}
+.mole-body::before,.mole-body::after{content:'';position:absolute;top:22px;width:6px;height:8px;border-radius:50%;background:#24214c}
+.mole-body::before{left:25%}.mole-body::after{right:25%}.mole-body i{position:absolute;left:40%;top:35px;width:20%;height:10px;border-radius:50%;background:#60d9cf}
+.mole-word-feedback{min-height:48px;padding:12px;border-radius:14px;background:#f7f7ff;color:#24214c;font-weight:700;text-align:center}
+@keyframes mole-rise{from{transform:translateY(25px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.mole-body{animation:none}}
+@media(max-width:360px){.mole-grid{gap:8px}.mole-hole{height:96px}}

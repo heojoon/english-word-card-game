@@ -17,7 +17,7 @@ begin
     raise exception 'direct score guard missing';
   end if;
   select pg_get_functiondef('private.validate_world_twelve_score(uuid,text,integer,integer,boolean,integer,boolean)'::regprocedure) into definition;
-  if position('v_number in (12,24)' in definition)=0
+  if position('v_number in (12,24,44)' in definition)=0
     or position('wordoria.world_twelve_claim' in definition)=0
     or position('previous stage clear required' in definition)=0
     or position('p_total<>v_questions' in definition)=0 then
@@ -27,8 +27,8 @@ begin
   -- before attempting ownership lookup.
   foreach signature in array array[
     '스토리 12장 0 · 흰재 분지의 여섯 받침',
-    '스토리 12장 25 · 흰재 분지의 여섯 받침',
-    '스토리 12장 44 · 흰재 분지의 여섯 받침',
+    '스토리 12장 45 · 흰재 분지의 여섯 받침',
+    '스토리 12장 100 · 흰재 분지의 여섯 받침',
     '스토리 12장 1 · 흰재 분지의 여섯 받침 · 초등학생'
   ] loop
     begin
@@ -57,19 +57,19 @@ begin
     raise exception 'boss ownership, level, actual answers or atomic receipts missing';
   end if;
   select pg_get_functiondef('public.award_game_result(uuid,text,integer,integer,boolean,integer,integer,integer)'::regprocedure) into definition;
-  if position('world twelve crystal collection requires elementary bonus clear' in definition)=0
-    or position('world_twelve_mole_cap' in definition)>0 then
-    raise exception 'obsolete mole fever or missing elementary bonus guard';
+  if position('World12 mole fever requires ordinary clear' in definition)=0
+    or position('world_twelve_mole_cap' in definition)=0 then
+    raise exception 'ordinary mole fever guard missing';
   end if;
   select pg_get_functiondef('public.claim_story_roulette_reward(uuid,uuid,text,integer,integer,integer,integer,integer)'::regprocedure) into definition;
   if position('world twelve roulette requires middle learning level' in definition)=0 then
     raise exception 'middle roulette guard missing';
   end if;
-  select count(*) into v_count from generate_series(1,24) n
+  select count(*) into v_count from generate_series(1,44) n
     cross join lateral private.story_clear_position('스토리 12장 '||n||' · 흰재 분지의 여섯 받침') p
     where p.stage_value=12000+n and p.label='12-'||n;
-  if v_count<>24 or exists(select 1 from private.story_clear_position('스토리 12장 25 · 흰재 분지의 여섯 받침')) then
-    raise exception 'hall of fame must have exactly 24 World 12 positions';
+  if v_count<>44 or exists(select 1 from private.story_clear_position('스토리 12장 45 · 흰재 분지의 여섯 받침')) then
+    raise exception 'hall of fame must have exactly 44 World 12 positions';
   end if;
   raise notice 'World 12 backend contract verified (read-only)';
 end $verify$;

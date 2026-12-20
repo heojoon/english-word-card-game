@@ -31,6 +31,7 @@ const files = [
   'world-eleven-content.js',
   'world-twelve-content.js',
   'world-twelve.js',
+  'world-twelve-fever.js',
   'world-twelve.css',
   'world-twelve-boss.js',
   'story-novel.js', 'red-skull-knight-boss.js', 'dark-triton-boss.js', 'nereus-boss.js', 'arkaon-boss.js', 'seal-knight-boss.js', 'morgana-boss.js', 'abyss-golem-boss.js', 'bandit-chief-boss.js', 'elliot-boss.js', 'lich-dragon-boss.js', 'sorcerus-boss.js', 'guardian-boss.js', 'red-reaper-boss.js', 'shadow-sorceress-boss.js', 'black-dragon-boss.js', 'pet-system.js', 'active-skills.js',
@@ -59,7 +60,7 @@ await cp(new URL('assets/', root), new URL('assets/', dist), { recursive: true, 
     && !/\/monsters\/world-9\/training-dummy\/(?:source(?:\/|$)|(?:basic|advanced)\/(?:source-frames|review|idle|attack|hit)(?:\/|$))/.test(path)
     && !/\/monsters\/world-9\/(?:griffin|iris)\/(?:source|source-frames|review|idle|attack|hit|skill)(?:\/|$)/.test(path)
     && !/\/monsters\/world-10\/(?:lumen|seiran|crystal-king|starlight-scout)\/(?:source|source-frames|review|idle|attack|hit|skill|shield)(?:\/|$)/.test(path)
-    && !/\/monsters\/world-12\/(?:bran|selka|depot-sentry|pulley-automaton|resonance-wisp)\/(?:idle|attack|hit)(?:\/|$)/.test(path)
+    && !/\/monsters\/world-12\/(?:bran|selka|hexaron|depot-sentry|pulley-automaton|resonance-wisp)\/(?:idle|attack|hit)(?:\/|$)/.test(path)
     && !/\/monsters\/world-11\/(?:garel|orden|convoy-guard)\/(?:idle|attack|hit)(?:\/|$)/.test(path)
     && !/\/novel\/characters\/source\/world-9(?:\/|$)/.test(path)
     && !/\/audio\/source\/roulette(?:\/|$)/.test(path)
