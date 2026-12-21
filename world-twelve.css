@@ -4,9 +4,9 @@
 body[data-screen="battle"] .arena.world-twelve-battle{background:#e9e6f3 url('assets/environments/world-12/white-dust-depot-battle.webp') center 62%/cover no-repeat}
 .arena.world-twelve-battle::before,.arena.world-twelve-battle::after,.world-twelve-battle .arena-floor{display:none}
 .world-twelve-battle .enemy-label{top:10px;right:10px;padding:4px 8px;border-radius:10px;background:#f7f7ffdc;color:#24214c;max-width:58%;font-size:12px}
-.arena.world-twelve-battle .enemy.world-twelve-mob{width:144px;height:120px;margin-right:-18px;clip-path:none;background:none;box-shadow:none;border:0;animation:none;transform:none}
-.arena.world-twelve-battle .enemy.world-twelve-single{right:0;bottom:18px;width:216px;height:180px;margin:0}
-.world-twelve-mob .spider-idle-strip{background-image:var(--world-twelve-idle);animation:crystal-spider-strip 780ms steps(2,end) infinite alternate}
+.arena.world-twelve-battle .enemy.story-mob.crystal-spider-mob.world-twelve-mob{width:144px;height:120px;margin-right:-18px;clip-path:none;background:none;box-shadow:none;border:0;animation:none;transform:none}
+.arena.world-twelve-battle .enemy.story-mob.crystal-spider-mob.world-twelve-single{right:0;bottom:18px;width:216px;height:180px;margin:0}
+.world-twelve-mob .spider-idle-strip{background-image:var(--world-twelve-idle);background-size:300% 100%;animation:crystal-spider-strip 780ms steps(2,end) infinite alternate}
 .world-twelve-mob .spider-attack-strip{background-image:var(--world-twelve-attack)}
 .world-twelve-mob .spider-hit-strip{background-image:var(--world-twelve-hit)}
 .world-twelve-mob.spider-is-attacking .spider-attack-strip{animation:crystal-spider-strip 360ms steps(2,end) calc(0ms - var(--spider-phase-elapsed,0ms)) forwards}
@@ -16,7 +16,7 @@ body[data-screen="battle"] .arena.world-twelve-battle{background:#e9e6f3 url('as
 .world-twelve-skill-feedback[hidden]{display:none}
 .world-twelve-shield .world-twelve-enemy::after{display:block;content:'';position:absolute;inset:14px 25px 5px;border:3px solid #60d9cf;border-radius:45%;background:linear-gradient(120deg,#f7f7ff22,#60d9cf22);box-shadow:0 0 12px #7868ef55;pointer-events:none}
 .world-twelve-boss-arena .abyss-hp-label{z-index:8}
-@media(max-width:360px){.world-twelve-boss-arena .world-twelve-enemy{right:-12px;width:202px;height:173px}.arena.world-twelve-battle .enemy.world-twelve-single{width:192px;height:160px}}
+@media(max-width:360px){.world-twelve-boss-arena .world-twelve-enemy{right:-12px;width:202px;height:173px}.arena.world-twelve-battle .enemy.story-mob.crystal-spider-mob.world-twelve-single{width:192px;height:160px}}
 @media(prefers-reduced-motion:reduce){.world-twelve-mob .spider-idle-strip{animation:none}.world-twelve-mob.spider-is-attacking .spider-attack-strip{animation-duration:180ms!important}.world-twelve-shield .world-twelve-enemy::after{box-shadow:none}}
 .arena.paused .world-twelve-mob .crystal-spider-sprite{animation-play-state:paused!important}
 .mole-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}

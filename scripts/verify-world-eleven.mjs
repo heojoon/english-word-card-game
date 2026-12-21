@@ -14,6 +14,7 @@ function content(level='middle'){
   vm.runInContext(readFileSync(new URL('../world-twelve-content.js',import.meta.url),'utf8'),c);
   if(!c.window.WORDORIA_WORLD_ELEVEN_CONTENT)vm.runInContext(readFileSync(new URL('../world-eleven-content.js',import.meta.url),'utf8'),c);
   vm.runInContext(readFileSync(new URL('../world-twelve.js',import.meta.url),'utf8'),c);
+  for(const file of ['world-thirteen-content.js','world-thirteen.js'])vm.runInContext(readFileSync(new URL('../'+file,import.meta.url),'utf8'),c);
   vm.runInContext('const stages=window.QUIZ_STAGES;'+extract('  const storyStages = [','  const storyStageKey=')+'\nconfigureStoryContent();globalThis.catalog=stages;globalThis.worlds=storyWorlds;globalThis.story=storyStages;',c);return c;
 }
 function bossContext(kind='garel',dmg=4){
