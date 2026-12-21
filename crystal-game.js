@@ -1374,7 +1374,7 @@
   function recoverAfterBattle(battle,clear,previousLevel=stats().level){
     if(!selectedCharacter||battle.localBossSkipped||(battle.storyCharacterId&&battle.storyCharacterId!==selectedCharacter.id))return;
     const stage=stages[selectedStage],chapter=stage?.storyChapter||1;
-    const finalStage=chapter===16?24:chapter===15?44:chapter===14?44:chapter===13?40:chapter<=3?7:chapter<=7?20:30;
+    const finalStage=chapter===16?44:chapter===15?44:chapter===14?44:chapter===13?40:chapter<=3?7:chapter<=7?20:30;
     const finalBossCleared=clear&&battle.story&&!battle.hiddenKind&&stage?.storyNumber===finalStage;
     if(!finalBossCleared&&stats().level<=previousLevel)return;
     const {hpMax,mpMax}=storyVitals(),vitals={hp:hpMax,mp:mpMax,hpMax,mpMax};
@@ -2431,7 +2431,10 @@
 
   function worldTwelveMonsterStyle(){
     const root=`assets/monsters/world-${run.worldThirteen?13:12}/${run.worldTwelveEnemy}/${run.worldTwelveEnemy}-sd-`;
-    return `--world-twelve-idle:url('${deployedAssetUrl(root+'idle-strip.png')}');--world-twelve-attack:url('${deployedAssetUrl(root+'attack-strip.png')}');--world-twelve-hit:url('${deployedAssetUrl(root+'hit-strip.png')}');`;
+    // Visible idle pixels in each 448×384 cell match the player's 99.4375px standing silhouette.
+    const windPassIdleHeights={'pass-sentry':330,'lift-automaton':312,'wind-wisp':302};
+    const windPassSize=run.worldThirteen?`--wind-pass-enemy-height:${99.4375*384/windPassIdleHeights[run.worldTwelveEnemy]}px;`:'';
+    return `${windPassSize}--world-twelve-idle:url('${deployedAssetUrl(root+'idle-strip.png')}');--world-twelve-attack:url('${deployedAssetUrl(root+'attack-strip.png')}');--world-twelve-hit:url('${deployedAssetUrl(root+'hit-strip.png')}');`;
   }
   function worldTwelveMonsterMarkup(){
     if(!run.worldTwelveEnemy)return '';

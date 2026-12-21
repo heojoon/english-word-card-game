@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-21",
+  "tool": "ImageGen (built-in)",
+  "model": "not exposed",
+  "userApproved": false,
+  "prompt": "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\n\nUse case: stylized-concept.\nAsset type: Wordoria Crystal Quest story world map, second map panel of World 13 Wind Pass, stages 25–44.\nScene: Beyond the Wind Pass bell terrace, a golden route passes beneath a stone arch with a crystal wind vane near the top, then descends among grassy pale limestone ledges, old stone aqueduct arches, a cascade, and a narrow turquoise stream. It ends at a grand old stone sluice gate with twin wind vanes near the very bottom. Retain sunny, breezy wind-pass continuity with purple pennants, blue glass fins and golden roadways. Image 1 is authoritative style. Image 2 is the previous story panel, geographic and landmark continuity only; extend the journey below those bells with new scenery.\nComposition: tall vertical 1:3 portrait, target 724x2172 or 1024x3072. One continuous broad golden stone trail from the starting gate near the top to the final northern aqueduct gate at the bottom, no branches or crossings. The path winds horizontally back and forth and always advances down the image. Place exactly twenty distinct violet-blue crystals with circular gold-rimmed pedestals on that trail. Target stage centers (x%,y% from top-left): 25 (24,7), 26 (44,11), 27 (64,15), 28 (77,20), 29 (62,24), 30 (43,28), 31 (24,32), 32 (25,36), 33 (46,40), 34 (65,44), 35 (77,48), 36 (63,52), 37 (44,56), 38 (26,61), 39 (23,66), 40 (44,71), 41 (65,76), 42 (75,81), 43 (61,86), 44 (50,94). Visible pastel bright platforms, exactly 20 of them, enough room to overlay 44px touch buttons, no extra crystals with gold platforms. Last platform on the plaza of the sluice gate, unobscured. Widespread atmosphere and soft cloud layers outside the actual road.\n\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+  "styleReference": "assets/story/chapter-1-library-map.webp",
+  "geographyReference": "assets/story/chapter-13-wind-pass-map.webp",
+  "original": "assets/story/source/world-13/03-north-aqueduct-original.png",
+  "runtime": "assets/story/chapter-13-north-aqueduct-map.webp",
+  "targetDimensions": {
+    "width": 724,
+    "height": 2172
+  },
+  "actualDimensions": {
+    "width": 724,
+    "height": 2172
+  },
+  "waypoints": [
+    {
+      "stage": 25,
+      "x": 174,
+      "y": 319,
+      "xPercent": 24.033,
+      "yPercent": 14.687
+    },
+    {
+      "stage": 26,
+      "x": 301,
+      "y": 385,
+      "xPercent": 41.575,
+      "yPercent": 17.726
+    },
+    {
+      "stage": 27,
+      "x": 464,
+      "y": 425,
+      "xPercent": 64.088,
+      "yPercent": 19.567
+    },
+    {
+      "stage": 28,
+      "x": 588,
+      "y": 495,
+      "xPercent": 81.215,
+      "yPercent": 22.79
+    },
+    {
+      "stage": 29,
+      "x": 454,
+      "y": 577,
+      "xPercent": 62.707,
+      "yPercent": 26.565
+    },
+    {
+      "stage": 30,
+      "x": 306,
+      "y": 640,
+      "xPercent": 42.265,
+      "yPercent": 29.466
+    },
+    {
+      "stage": 31,
+      "x": 157,
+      "y": 715,
+      "xPercent": 21.685,
+      "yPercent": 32.919
+    },
+    {
+      "stage": 32,
+      "x": 158,
+      "y": 815,
+      "xPercent": 21.823,
+      "yPercent": 37.523
+    },
+    {
+      "stage": 33,
+      "x": 321,
+      "y": 860,
+      "xPercent": 44.337,
+      "yPercent": 39.595
+    },
+    {
+      "stage": 34,
+      "x": 472,
+      "y": 932,
+      "xPercent": 65.193,
+      "yPercent": 42.91
+    },
+    {
+      "stage": 35,
+      "x": 606,
+      "y": 1014,
+      "xPercent": 83.702,
+      "yPercent": 46.685
+    },
+    {
+      "stage": 36,
+      "x": 456,
+      "y": 1092,
+      "xPercent": 62.983,
+      "yPercent": 50.276
+    },
+    {
+      "stage": 37,
+      "x": 304,
+      "y": 1149,
+      "xPercent": 41.989,
+      "yPercent": 52.901
+    },
+    {
+      "stage": 38,
+      "x": 149,
+      "y": 1214,
+      "xPercent": 20.58,
+      "yPercent": 55.893
+    },
+    {
+      "stage": 39,
+      "x": 120,
+      "y": 1317,
+      "xPercent": 16.575,
+      "yPercent": 60.635
+    },
+    {
+      "stage": 40,
+      "x": 305,
+      "y": 1385,
+      "xPercent": 42.127,
+      "yPercent": 63.766
+    },
+    {
+      "stage": 41,
+      "x": 473,
+      "y": 1458,
+      "xPercent": 65.331,
+      "yPercent": 67.127
+    },
+    {
+      "stage": 42,
+      "x": 590,
+      "y": 1543,
+      "xPercent": 81.492,
+      "yPercent": 71.041
+    },
+    {
+      "stage": 43,
+      "x": 436,
+      "y": 1625,
+      "xPercent": 60.221,
+      "yPercent": 74.816
+    },
+    {
+      "stage": 44,
+      "x": 378,
+      "y": 1990,
+      "xPercent": 52.21,
+      "yPercent": 91.621
+    }
+  ],
+  "review": "Twenty gold pedestal crystals counted and centers measured from the original image. Mobile browser verified alignment of all twenty stage buttons on the runtime map and entry into stage 44."
+}

@@ -15,17 +15,26 @@ const {WORDORIA_WORLD_THIRTEEN:world,WORDORIA_WORLD_TWELVE_BOSS:combat,
   WORDORIA_WORLD_ELEVEN_CONTENT:{levels:pools}}=sandbox.window;
 const shuffle=items=>items.slice().reverse();
 
-test('Wind Pass has sequential, shared progression and 24 ordered map positions',()=>{
+test('Wind Pass has sequential, shared progression and 44 ordered map positions across two panels',()=>{
   const map=world.world();
   assert.equal(map.name,'바람의 고개');
   assert.equal(map.unlockAfter,15);
-  assert.equal(map.positions.length,24);
-  assert.ok(existsSync(new URL(map.art,root)));
+  assert.equal(world.stages.length,44);
+  assert.equal(map.parts.length,2);
+  const [first,second]=map.parts;
+  assert.equal(first.positions.length,24);
+  assert.equal(second.positions.length,20);
+  for(const part of map.parts){
+    assert.ok(existsSync(new URL(part.art,root)));
+    for(const [index,position] of part.positions.entries()){
+      if(index)assert.ok(parseFloat(position[1])>parseFloat(part.positions[index-1][1]));
+    }
+  }
   for(const [index,entry] of world.stages.entries()){
     const n=index+1;
     assert.equal(entry.key,`story-ch13-${n}`);
     assert.equal(entry.prerequisite,index?`story-ch13-${index}`:'story-ch12-44');
-    if(index)assert.ok(parseFloat(map.positions[index][1])>parseFloat(map.positions[index-1][1]));
+    assert.equal(entry.part,n<=24?1:2);
     const elementary=world.stage(n,'elementary',pools),middle=world.stage(n,'middle',pools);
     assert.equal(elementary.recordName,`스토리 13장 ${n} · 바람의 고개`);
     assert.equal(elementary.recordName,middle.recordName);
@@ -35,7 +44,18 @@ test('Wind Pass has sequential, shared progression and 24 ordered map positions'
     assert.equal(middle.questionType,n%2?'A':'C');
     assert.equal(elementary.worldTwelveBonus,[8,20].includes(n));
     assert.equal(Boolean(middle.worldThirteenBoss),[12,24].includes(n));
-    assert.ok(elementary.words.length>=20&&middle.words.length>=30);
+    assert.equal(elementary.words.length,20);
+    assert.equal(middle.words.length,30);
+    for(const [level,stage,added] of [['elementary',elementary,4],['middle',middle,6]]){
+      assert.equal(stage.questionCount*stage.questionTimeMs,180000);
+      assert.equal(new Set(stage.words.map(row=>row[0].toLowerCase())).size,stage.questionCount);
+      assert.equal(new Set(stage.words.map(row=>row[2])).size,stage.questionCount);
+      const baseline=new Set(pools[level][index].words.map(row=>row[0].toLowerCase()));
+      assert.ok(stage.words.slice(0,added).every(row=>row[2]));
+      assert.ok(stage.words.slice(0,added).filter(row=>!baseline.has(row[0])).length>=added/2);
+      if(stage.questionType==='C')assert.ok(stage.words.every(row=>/[a-z]/i.test(row[0].slice(1,-1))));
+    }
+
   }
 });
 
