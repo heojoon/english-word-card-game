@@ -21,7 +21,7 @@ values
   ('mage_arcane_necromancer_skin', '비전 네크로맨서', 'avatar', 400, '◆', '해골 지팡이와 보랏빛 영혼불을 두른 남성 마법사 전용 스킨입니다. 전용 주문 공격과 피격/쓰러짐 애니메이션이 적용됩니다.', false, 'skin', 'legendary', 5, null, 0, 'assets/avatars/skins/mage-male-arcane-necromancer-profile-v2.webp'),
   ('warrior_golden_radiance_skin', '황금빛 광휘의 검사', 'avatar', 400, '◆', '황금 결정과 성광 대검을 든 남성 전사 전용 스킨입니다. 전용 대검 공격과 피격/쓰러짐 애니메이션이 적용됩니다.', false, 'skin', 'legendary', 5, null, 0, 'assets/avatars/skins/warrior-male-golden-radiance.webp'),
   ('warrior_female_golden_radiance_skin', 'Female Golden Radiance Warrior', 'avatar', 400, '*', 'A female warrior skin with silver-white armor, a crimson cape, and a greatsword. Includes dedicated battle animations.', false, 'skin', 'legendary', 5, null, 0, 'assets/avatars/skins/warrior-female-golden-radiance.png'),
-  ('wish', '소원권 1회', 'gift', 200, '🎫', '보호자 승인 후 사용할 수 있는 현실 선물입니다.', true, null, 'special', 2, null, 0, '')
+  ('wish', '소원권 1회', 'gift', 300, '🎫', '보호자 승인 후 사용할 수 있는 현실 선물입니다.', true, null, 'special', 2, null, 0, '')
 on conflict (code) do update
 set name = excluded.name,
     category = excluded.category,
