@@ -1,0 +1,51 @@
+/* Direction 01 / Crystal Quest. Keep the learning prompt clearer than the scenery. */
+body[data-screen="kingdom"] { --kingdom-ink: #24214c; --kingdom-violet: #5751d8; --kingdom-mint: #60d9cf; --kingdom-surface: #f7f7ff; }
+body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
+.kingdom-summary { background: linear-gradient(145deg,#fff,var(--kingdom-surface)); border: 1px solid #e3e0f8; box-shadow: 0 8px 28px #5751d80e; }
+.kingdom-summary > .row > b { font-size: 22px; overflow-wrap: anywhere; }
+.kingdom-summary > .row > span { color: var(--kingdom-violet); white-space: nowrap; font-weight: 800; }
+.kingdom-roster { display: grid; gap: 10px; margin: 16px 0; }
+.kingdom-member { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; text-align: left; color: inherit; background: #fff; border: 1px solid #dedbee; border-radius: 18px; min-height: 88px; }
+.kingdom-member.selected { border: 2px solid var(--kingdom-violet); background: #eeecff; }
+.kingdom-member:focus-visible { outline: 3px solid var(--kingdom-mint); outline-offset: 3px; }
+.kingdom-member .portrait { position: relative; width: 64px; height: 72px; flex: 0 0 64px; inset: auto; overflow: hidden; }
+.kingdom-member .portrait > img { position: static; width: 100%; height: 100%; object-fit: contain; }
+.kingdom-member .portrait .portrait-pet { display: none; }
+.kingdom-member > span { display: grid; gap: 4px; min-width: 0; }
+.kingdom-member b { overflow-wrap: anywhere; }
+.kingdom-member small { font-size: 12px; color: #5e5975; }
+.kingdom-member > strong { margin-left: auto; flex: 0 0 auto; font-size: 12px; color: var(--kingdom-violet); }
+.kingdom-targets .section-heading,.kingdom-battle-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kingdom-target h3 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+.kingdom-target .row > b { font-size: 13px; color: var(--kingdom-violet); white-space: nowrap; }
+.kingdom-target-team { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.kingdom-target-team span { background: #eeecff; border-radius: 12px; font-size: 12px; padding: 7px 10px; }
+.kingdom-target .primary,.kingdom-result .primary { width: 100%; }
+.home-kingdom { width: 100%; margin: 0 0 18px; }
+.kingdom-history { list-style: none; margin: 0; padding: 0; }
+.kingdom-history li { display: grid; gap: 5px; padding: 12px 0; border-bottom: 1px solid #e9e6f5; }
+.kingdom-history li:last-child { border: 0; }
+.kingdom-history small { font-size: 11px; color: #74718a; }
+.kingdom-loot { display: block; font-size: 44px; color: var(--kingdom-violet); margin: 20px 0; }
+.kingdom-result { text-align: center; }
+.kingdom-battle-heading h1 { font-size: 22px; margin: 4px 0 12px; overflow-wrap: anywhere; }
+#kingdom-clock { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--kingdom-violet); font-size: 22px; }
+.kingdom-battle { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 4px; border-radius: 24px; background: linear-gradient(160deg,#ece9ff,#f7f7ff 60%,#e5f9f6); padding: 12px 6px; min-height: 160px; }
+.kingdom-side { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.kingdom-versus { align-self: center; text-align: center; font-size: 12px; font-weight: 900; color: var(--kingdom-violet); }
+.kingdom-fighter { position: relative; width: calc(50% - 3px); max-width: 90px; text-align: center; min-width: 58px; }
+.kingdom-fighter > b { display: block; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kingdom-fighter small { display: block; font-size: 9px; white-space: nowrap; }
+.kingdom-fighter progress { width: 100%; height: 7px; accent-color: var(--kingdom-mint); }
+.kingdom-sprite-arena.arena { position: relative; min-height: 0; height: 100px; width: 100%; margin: 0; padding: 0; overflow: visible; border: 0; background: none; box-shadow: none; isolation: isolate; }
+.kingdom-sprite-arena .battle-hero { left: 50%; bottom: 0; top: auto; margin-left: -74px; transform: scale(.57); transform-origin: center bottom; }
+.kingdom-sprite-arena.hit .battle-hero { animation: none; }
+.kingdom-enemies .kingdom-sprite-arena { transform: scaleX(-1); }
+.kingdom-fighter.down { opacity: .5; }
+.kingdom-fighter.down .battle-sprite { animation-play-state: paused !important; background-position: 100% 0 !important; }
+.kingdom-feedback { min-height: 24px; text-align: center; color: var(--kingdom-violet); font-size: 14px; font-weight: 800; }
+.kingdom-skills { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.kingdom-skills .secondary { flex: 1 1 100px; min-height: 44px; padding: 10px 6px; font-size: 11px; }
+body[data-screen="kingdom"] .answers button { min-height: 52px; overflow-wrap: anywhere; }
+body[data-screen="kingdom"] .question-card h1 { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .kingdom-sprite-arena * { animation-duration: .2s !important; animation-delay: 0s !important; } }
