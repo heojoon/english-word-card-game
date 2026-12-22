@@ -4,6 +4,31 @@
   const DAILY_LIMIT = 3;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const labels = {warrior:'전사',mage:'마법사',pugilist:'권투사',ranger:'궁수',sniper:'스나이퍼',bard:'은유시인'};
+  const ORE_INTERVAL_MS = 10000;
+  // Existing transparent runtime assets only. Legacy attack sheets contribute their ready cell.
+  const PLAZA_SPRITES = Object.freeze({
+    warrior: {male:['warrior/char_warrior_male_sd_attack_strip.png',6,1,192,192],female:['warrior/char_warrior_female_babypink_sd_attack_strip.png',6,1,192,192]},
+    mage: {male:['mage/char_mage_male_sd_cast_full_strip.png',6,1,384,384],female:['mage/char_mage_female_sd_cast_full_strip.png',6,1,384,384]},
+    pugilist: {male:['pugilist/char_pugilist_male_sd_idle.png',1,1,192,192],female:['fighter/char_fighter_female_sd_idle.png',1,1,320,320]},
+    ranger: {male:['ranger/char_ranger_male_sd_idle.png',1,1,320,320],female:['ranger/char_ranger_female_sd_idle.png',1,1,320,320]},
+    sniper: {female:['sniper/char_sniper_female_sd_idle_strip.png',2,2,512,320]},
+    bard: {male:['bard/char_bard_male_sd_idle_strip.png',2,2,320,320],female:['bard/char_bard_female_sd_idle_strip.png',2,2,320,320]}
+  });
+  function plazaRoute(id, index = 0) {
+    let seed = Array.from(String(id)).reduce((n,ch)=>(Math.imul(n,31)+ch.charCodeAt(0))>>>0,7919+index*101);
+    const next = () => { seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; };
+    const points = Array.from({length:4},()=>({x:Math.round(8+next()*84),y:Math.round(12+next()*76)}));
+    return {points,duration:26+Math.round(next()*14),delay:-Math.round(next()*24)};
+  }
+  function projectOre(ore, receivedAt, now = Date.now()) {
+    const serverNow = Date.parse(ore?.server_now), accrued = Date.parse(ore?.accrued_at);
+    let balance = 0n;
+    try { balance = BigInt(ore?.balance ?? 0); } catch {}
+    if (!Number.isFinite(serverNow) || !Number.isFinite(accrued) || !Number.isFinite(receivedAt)) return {balance:String(balance),pending:0,remaining:10,progress:0};
+    const elapsed = Math.max(0,serverNow + Math.max(0,now-receivedAt) - accrued);
+    const pending = Math.floor(elapsed/ORE_INTERVAL_MS), remainder = elapsed%ORE_INTERVAL_MS;
+    return {balance:String(balance+BigInt(pending)),pending,remaining:Math.max(1,Math.ceil((ORE_INTERVAL_MS-remainder)/1000)),progress:remainder/ORE_INTERVAL_MS};
+  }
   function loot(score, available = 300) {
     if (!Number.isFinite(score) || !Number.isFinite(available) || available < 10) return 0;
     return Math.min(300, Math.floor(available), 10 + Math.floor(290 * Math.max(0, Math.min(100, score)) / 100));
@@ -11,6 +36,7 @@
   function create(host) {
     let status = null, error = '', busy = false, draft = [], name = '', editing = false;
     let battle = null, feedback = null, clock = 0, requestVersion = 0, clockOffset = 0;
+    let oreClock = 0, oreReceivedAt = 0, oreBusy = false, oreRetryAt = 0;
     const call = (name, args = {}) => host.rpc(name, args);
     const active = () => battle?.state === 'active';
     const remaining = () => Math.max(0, Math.ceil((Date.parse(battle?.expires_at) - Date.now() - clockOffset) / 1000));
@@ -20,6 +46,37 @@
       catch { return text || '왕국에 연결하지 못했어요. 다시 시도해 주세요.'; }
     };
     function stopClock() { clearInterval(clock); clock = 0; }
+    function stopOreClock() { clearInterval(oreClock); oreClock = 0; }
+    function acceptOre(ore) {
+      if (!status || !ore?.established) return;
+      status.ore = ore; oreReceivedAt = Date.now(); oreRetryAt = 0;
+    }
+    function paintOre() {
+      if (!status?.ore?.established) return;
+      const projection = projectOre(status.ore,oreReceivedAt);
+      const value = document.getElementById('kingdom-ore-value');
+      const next = document.getElementById('kingdom-ore-next');
+      const progress = document.getElementById('kingdom-ore-progress');
+      if (value) value.textContent = BigInt(projection.balance).toLocaleString('ko-KR');
+      if (next) next.textContent = `다음 광석까지 ${projection.remaining}초`;
+      if (progress) progress.value = projection.progress;
+    }
+    async function syncOre() {
+      if (oreBusy || !host.account() || Date.now()<oreRetryAt) return;
+      oreBusy = true;
+      try { acceptOre(await call('kingdom_collect_ore')); paintOre(); }
+      catch { oreRetryAt = Date.now()+15000; }
+      finally { oreBusy = false; }
+    }
+    function startOreClock() {
+      if (oreClock || !status?.ore?.established) return;
+      oreClock = setInterval(()=>{
+        if (!document.getElementById('kingdom-plaza')) { stopOreClock(); return; }
+        if (document.hidden) return;
+        paintOre();
+        if (projectOre(status.ore,oreReceivedAt).pending>0) void syncOre();
+      },1000);
+    }
     function startClock() {
       stopClock();
       if (!active()) return;
@@ -43,6 +100,7 @@
         const next = await call('kingdom_status');
         if (version !== requestVersion) return;
         status = next;
+        acceptOre(next.ore);
         if (!editing) { draft = next.kingdom?.character_ids?.slice() || []; name = next.kingdom?.name || ''; }
         accept(next.battle);
         if (!next.battle) { battle = null; stopClock(); }
@@ -54,6 +112,26 @@
       const chosen = draft.includes(c.id);
       return `<${select?'button':'div'} class="kingdom-member ${chosen&&select?'selected':''}" ${select?`type="button" data-action="kingdom-toggle" data-id="${esc(c.id)}" aria-pressed="${chosen}" ${busy?'disabled':''}`:''}>
         ${host.portrait(c)}<span><b>${esc(c.name)}</b><small>${esc(labels[c.class] || c.class)} · LV.${Number(c.level)||1}</small><small>HP ${c.hp ?? c.hp_max ?? '—'}/${c.hp_max ?? '—'} · MP ${c.mp ?? c.mp_max ?? '—'}/${c.mp_max ?? '—'}</small></span>${select?`<strong>${chosen?`선택 ${draft.indexOf(c.id)+1}`:'＋'}</strong>`:''}</${select?'button':'div'}>`;
+    }
+    function plazaMarkup(kingdom) {
+      const team = kingdom.team || [];
+      const ore = projectOre(status.ore,oreReceivedAt);
+      startOreClock();
+      const oreIcon = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 27 10 13 22 6 33 16 35 29 20 35Z" fill="#8b88a5"/><path d="m10 13 12-7 2 15-17 6Z" fill="#c9c4dd"/><path d="m24 21 9-5 2 13-15 6Z" fill="#6e688b"/><path d="m22 6 11 10-9 5Z" fill="#e1ddee"/><path d="m16 18 7-4 5 7-6 7-7-3Z" fill="#60d9cf"/><path d="m23 14 5 7-6 7 1-14Z" fill="#5751d8"/></svg>';
+      return `<section class="kingdom-ore-bar" aria-label="광석 생산"><span class="kingdom-ore-icon">${oreIcon}</span><div><span>보유 광석</span><strong id="kingdom-ore-value">${BigInt(ore.balance).toLocaleString('ko-KR')}</strong></div><div class="kingdom-ore-production"><b>10초마다 +1</b><small id="kingdom-ore-next">${status.ore?.established?`다음 광석까지 ${ore.remaining}초`:'생산 정보를 연결하는 중…'}</small><progress id="kingdom-ore-progress" max="1" value="${ore.progress}" aria-label="다음 광석 생산 진행"></progress></div></section>
+        <section id="kingdom-plaza" class="kingdom-plaza" data-plaza-theme="crystal" role="group" aria-label="${esc(kingdom.name)} 광장 · 수비대 ${team.length}명">
+          <div class="kingdom-plaza-background" data-plaza-layer="background" aria-hidden="true"><i class="plaza-hill plaza-hill-left"></i><i class="plaza-hill plaza-hill-right"></i><div class="plaza-palace"><i></i><b></b><i></i></div><div class="plaza-garden plaza-garden-left"></div><div class="plaza-garden plaza-garden-right"></div><div class="plaza-ground"></div><div class="plaza-ring"></div></div>
+          <div class="kingdom-plaza-decoration" data-plaza-layer="decorations" aria-hidden="true"></div>
+          <div class="kingdom-plaza-title"><span>OUR LITTLE KINGDOM</span><h2>${esc(kingdom.name)}</h2><small>모험가들이 쉬어 가는 우리들의 광장</small></div>
+          <div class="kingdom-plaza-walkable" data-plaza-layer="characters">${team.map((c,index)=>{
+            const spec = PLAZA_SPRITES[c.class]?.[c.avatar_variant||'male'];
+            if (!spec) return `<span class="plaza-missing">${esc(c.name)} · SD 준비 중</span>`;
+            const route = plazaRoute(c.id,index);
+            const variables = route.points.map((p,i)=>`--x${i}:${p.x}%;--y${i}:${p.y}%;--face${i}:${route.points[(i+1)%4].x<p.x?-1:1}`).join(';');
+            return `<div class="kingdom-plaza-actor" data-character-id="${esc(c.id)}" style="${variables};--route-duration:${route.duration}s;--route-delay:${route.delay}s;z-index:${index+2}"><span class="plaza-character-shadow" aria-hidden="true"></span><span class="plaza-character-facing"><span class="plaza-character-body"><span class="plaza-character-art ${spec[2]>1?'has-idle-strip':''}" role="img" aria-label="${esc(labels[c.class])} ${c.avatar_variant==='female'?'여성':'남성'} ${esc(c.name)} SD 캐릭터" style="background-image:url('assets/characters/${spec[0]}');background-size:${spec[1]*100}% 100%;width:${104*spec[3]/spec[4]}px;margin-left:${-52*spec[3]/spec[4]}px"></span></span></span><span class="plaza-character-name">${esc(c.name)}</span></div>`;
+          }).join('')}</div>
+          <div class="kingdom-plaza-foreground" data-plaza-layer="foreground" aria-hidden="true"></div><span class="kingdom-plaza-decoration-hint">광장 꾸미기 · 준비 중</span>
+        </section><div class="kingdom-exchange-preview" aria-label="광석 교환 준비 중"><span>모은 광석으로 더 큰 모험을 준비하세요.</span><div><button type="button" disabled>광석 → 크리스탈 · 준비 중</button><button type="button" disabled>크리스탈로 광석 구매 · 준비 중</button></div></div>`;
     }
     function fighter(c, side, index) {
       const reacting = feedback?.phase === 'impact' && (feedback.correct ? side === 'defender' : side === 'attacker') && feedback.target === index;
@@ -73,7 +151,8 @@
       if (!status) return `${heading}<div class="panel" role="status">${error?esc(error):'왕국 정보를 불러오는 중…'}</div><button class="secondary" data-action="kingdom-refresh" ${busy?'disabled':''}>다시 불러오기</button>`;
       const kingdom = status.kingdom;
       const form = !kingdom || editing;
-      return `${heading}${error?`<p class="notice" role="alert">${esc(error)}</p>`:''}<section class="panel kingdom-summary"><div class="row"><b>${esc(kingdom?.name || '새로운 왕국')}</b><span>◆ ${Number(status.balance)||0}</span></div><p>오늘 남은 침략 <strong>${status.remaining}/${DAILY_LIMIT}회</strong> · 한국시간 자정 초기화</p>${kingdom?.shield_until&&Date.parse(kingdom.shield_until)>Date.now()?`<p>보호막 · ${esc(new Date(kingdom.shield_until).toLocaleString('ko-KR'))}까지</p>`:''}${form?`<label class="form-label" for="kingdom-name">왕국 이름</label><input id="kingdom-name" class="field" maxlength="20" value="${esc(name)}" placeholder="예: 별빛 왕국" ${busy?'disabled':''}><h2>수비대 편성 · ${draft.length}/3</h2><p class="small">선택한 순서대로 앞에서부터 배치해요. 같은 팀으로 침략합니다.</p><div class="kingdom-roster">${status.roster.map(c=>member(c,true)).join('')}</div><div class="actions"><button class="primary" data-action="kingdom-save" ${busy||!draft.length?'disabled':''}>${kingdom?'편성 저장':'왕국 세우기'}</button>${kingdom?'<button class="secondary" data-action="kingdom-cancel">취소</button>':''}</div>`:`<div class="kingdom-roster">${(kingdom.team || []).map(c=>member(c)).join('')}</div><button class="secondary" data-action="kingdom-edit" ${busy?'disabled':''}>팀과 왕국 이름 변경</button>`}</section>${kingdom&&!form?`<section class="kingdom-targets"><div class="section-heading"><h2>침략할 왕국</h2><button class="text-btn" data-action="kingdom-refresh" ${busy?'disabled':''}>새로고침</button></div><p class="small">승리 시 ◆ 10~300 · 같은 왕국은 하루 1회</p>${status.targets.length?status.targets.map(t=>`<article class="panel kingdom-target"><div class="row"><h3>${esc(t.name)}</h3><b>최대 ◆ ${t.available}</b></div><p>수비 전투력 ${t.power}</p><div class="kingdom-target-team">${t.team.map(c=>`<span>${esc(c.name)} · ${esc(labels[c.class]||c.class)}</span>`).join('')}</div><button class="primary" data-action="kingdom-start" data-id="${esc(t.id)}" ${busy||status.remaining<=0?'disabled':''}>침략하기 · 1회 사용</button></article>`).join(''):'<div class="panel empty-state">지금 침략할 수 있는 왕국이 없어요. 다른 모험가가 수비대를 등록하면 이곳에서 만날 수 있어요.</div>'}</section>`:''}<section class="panel"><h2>공격 · 수비 기록</h2>${status.history.length?`<ul class="kingdom-history">${status.history.map(h=>`<li><span>${h.attacking?'공격':'수비'} · ${esc(h.opponent)}</span><b>${h.state==='won'?(h.attacking?'승리':'패배'):(h.attacking?'패배':'방어 성공')} · ${h.attacking?'+':'−'}◆ ${h.loot}</b><small>${esc(new Date(h.created_at).toLocaleString('ko-KR'))}</small></li>`).join('')}</ul>`:'<p class="small">아직 전투 기록이 없어요.</p>'}</section><p class="notice">승리하면 참가자 HP·MP 모두 회복, 패배하면 입장 당시의 절반으로 감소해요. 수비 패배 후 보호막 3시간 · 하루 약탈 피해 최대 600개.</p>`;
+      const plaza = kingdom && !form ? plazaMarkup(kingdom) : '';
+      return `${heading}${error?`<p class="notice" role="alert">${esc(error)}</p>`:''}${plaza}<section class="panel kingdom-summary"><div class="row"><b>${esc(kingdom?.name || '새로운 왕국')}</b><span>◆ ${Number(status.balance)||0}</span></div><p>오늘 남은 침략 <strong>${status.remaining}/${DAILY_LIMIT}회</strong> · 한국시간 자정 초기화</p>${kingdom?.shield_until&&Date.parse(kingdom.shield_until)>Date.now()?`<p>보호막 · ${esc(new Date(kingdom.shield_until).toLocaleString('ko-KR'))}까지</p>`:''}${form?`<label class="form-label" for="kingdom-name">왕국 이름</label><input id="kingdom-name" class="field" maxlength="20" value="${esc(name)}" placeholder="예: 별빛 왕국" ${busy?'disabled':''}><h2>수비대 편성 · ${draft.length}/3</h2><p class="small">선택한 순서대로 앞에서부터 배치해요. 같은 팀으로 침략합니다.</p><div class="kingdom-roster">${status.roster.map(c=>member(c,true)).join('')}</div><div class="actions"><button class="primary" data-action="kingdom-save" ${busy||!draft.length?'disabled':''}>${kingdom?'편성 저장':'왕국 세우기'}</button>${kingdom?'<button class="secondary" data-action="kingdom-cancel">취소</button>':''}</div>`:`<div class="kingdom-roster">${(kingdom.team || []).map(c=>member(c)).join('')}</div><button class="secondary" data-action="kingdom-edit" ${busy?'disabled':''}>팀과 왕국 이름 변경</button>`}</section>${kingdom&&!form?`<section class="kingdom-targets"><div class="section-heading"><h2>침략할 왕국</h2><button class="text-btn" data-action="kingdom-refresh" ${busy?'disabled':''}>새로고침</button></div><p class="small">승리 시 ◆ 10~300 · 같은 왕국은 하루 1회</p>${status.targets.length?status.targets.map(t=>`<article class="panel kingdom-target"><div class="row"><h3>${esc(t.name)}</h3><b>최대 ◆ ${t.available}</b></div><p>수비 전투력 ${t.power}</p><div class="kingdom-target-team">${t.team.map(c=>`<span>${esc(c.name)} · ${esc(labels[c.class]||c.class)}</span>`).join('')}</div><button class="primary" data-action="kingdom-start" data-id="${esc(t.id)}" ${busy||status.remaining<=0?'disabled':''}>침략하기 · 1회 사용</button></article>`).join(''):'<div class="panel empty-state">지금 침략할 수 있는 왕국이 없어요. 다른 모험가가 수비대를 등록하면 이곳에서 만날 수 있어요.</div>'}</section>`:''}<section class="panel"><h2>공격 · 수비 기록</h2>${status.history.length?`<ul class="kingdom-history">${status.history.map(h=>`<li><span>${h.attacking?'공격':'수비'} · ${esc(h.opponent)}</span><b>${h.state==='won'?(h.attacking?'승리':'패배'):(h.attacking?'패배':'방어 성공')} · ${h.attacking?'+':'−'}◆ ${h.loot}</b><small>${esc(new Date(h.created_at).toLocaleString('ko-KR'))}</small></li>`).join('')}</ul>`:'<p class="small">아직 전투 기록이 없어요.</p>'}</section><p class="notice">승리하면 참가자 HP·MP 모두 회복, 패배하면 입장 당시의 절반으로 감소해요. 수비 패배 후 보호막 3시간 · 하루 약탈 피해 최대 600개.</p>`;
     }
     async function act(action, data = {}) {
       if (busy || !host.account()) return;
@@ -108,9 +187,9 @@
       finally { busy = false; host.render(); }
       if (action === 'save' && !error) await load();
     }
-    return {render,load,act,active,dispose:stopClock};
+    return {render,load,act,active,dispose:()=>{stopClock();stopOreClock();}};
   }
-  const api = Object.freeze({create,loot,DAILY_LIMIT});
+  const api = Object.freeze({create,loot,DAILY_LIMIT,PLAZA_SPRITES,plazaRoute,projectOre,ORE_INTERVAL_MS});
   root.WORDORIA_KINGDOM = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
