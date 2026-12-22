@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-22",
+  "tool": "ImageGen (built-in)",
+  "model": "not exposed",
+  "userApproved": false,
+  "prompt": "STYLE LOCK — Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\n\nUse case: stylized-concept.\nAsset type: Wordoria Crystal Quest story world map transition panel.\nImage 1 is STYLE authority; image 2 and 3 are LAYOUT references.\nCreate a seamless connecting mountain road panel between the bottom bell terrace of image 2 and the first crystal in image 3. Portrait 724x1000. NO waypoint crystals or circular pedestals in this connector: existing 44 waypoints remain in their original files. The route starts at x=66%, y=0 at the front stairs of a cream stone bell terrace, descends on a broad winding golden stone bridge, and ends at x=24%, y=100% on the grassy ledge leading to the next road. The upper edge shows the lower foreground stairs and green cliff base of image 2, the lower edge a grassy path continuing into image 3. Show a single fully continuous road all the way from top edge to bottom edge. A suspended pale stone bridge across airy blue clouds, golden road surface, subtle violet pennants, warm sunlight, matching painterly stone and foliage. No duplicate temple or gate. Keep path unclipped except at the entrance and exit edge. Do not copy full maps: this is only the bridge between them.\n\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+  "styleReference": "assets/story/chapter-1-library-map.webp",
+  "layoutReferences": [
+    "assets/story/chapter-13-wind-pass-map.webp",
+    "assets/story/chapter-13-north-aqueduct-map.webp"
+  ],
+  "original": "assets/story/source/world-13/04-wind-pass-bridge-original.png",
+  "runtime": "assets/story/chapter-13-wind-pass-bridge.webp",
+  "targetDimensions": {
+    "width": 724,
+    "height": 1000
+  },
+  "actualDimensions": {
+    "width": 1067,
+    "height": 1474
+  },
+  "waypoints": [],
+  "connection": {
+    "fromStage": 24,
+    "toStage": 25,
+    "entrance": {
+      "xPercent": 66,
+      "yPercent": 0
+    },
+    "exit": {
+      "xPercent": 24,
+      "yPercent": 100
+    },
+    "nextPanelCropTopPercent": 12.5
+  },
+  "review": {
+    "image": "Continuous painterly stone bridge inspected; no extra waypoint pedestals. Original stage maps and their 44 waypoint centers preserved.",
+    "browser": "Chrome at 390x844 and 320x740: all 44 stage nodes, bosses at 22/44, continuous panel bounds, images loaded, no horizontal overflow or page errors. Source crystal centers preserved through 12.5% crop."
+  }
+}

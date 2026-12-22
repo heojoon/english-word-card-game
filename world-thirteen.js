@@ -22,8 +22,12 @@
     bran:{id:'click',skills:{periodic:'저울 방패',threshold:'반송 강타'},description:'저울 방패 · 주기적으로 받는 피해 감소. HP 50%에서 반송 강타!'},
     selka:{id:'rasel',skills:{periodic:'돌풍 재배열',threshold:'바람종 충격파'},description:'돌풍 재배열 · 남은 카드 또는 보기를 재배열. HP 50%에서 바람종 충격파!'},
   };
-  const bossAt={12:'bran',24:'selka'};
+  const bossAt={22:'bran',44:'selka'};
   const bonusStages=[8,20];
+  // Keep every stage key in place while moving the two encounters and their names.
+  for(const [from,to] of [[12,22],[24,44]]){
+    [stageNames[from-1],stageNames[to-1]]=[stageNames[to-1],stageNames[from-1]];
+  }
   const challenge={
     elementary:[
       ['breeze','산들바람'],['valley','골짜기'],['trail','오솔길'],['shelter','대피소'],
@@ -60,7 +64,8 @@
   function world(){
     const parts=maps.map((map,index)=>({...map,number:index+1,
       positions:map.positions.map(center=>center.map(coordinate=>coordinate+'%'))}));
-    return {...parts[0],number:16,displayNumber:'13',unlockAfter:15,name,region:'WIND PASS',parts};
+    return {...parts[0],number:16,displayNumber:'13',unlockAfter:15,name,region:'WIND PASS',parts,
+      connector:{art:'assets/story/chapter-13-wind-pass-bridge.webp',width:1067,height:1474}};
   }
   function stage(number,level,pools){
     const entry=stages[number-1];

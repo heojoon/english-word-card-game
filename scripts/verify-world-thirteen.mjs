@@ -24,6 +24,14 @@ test('Wind Pass has sequential, shared progression and 44 ordered map positions 
   const [first,second]=map.parts;
   assert.equal(first.positions.length,24);
   assert.equal(second.positions.length,20);
+  assert.ok(existsSync(new URL(map.connector.art,root)));
+  assert.equal(second.cropTop,12.5);
+  const original=JSON.parse(readFileSync(new URL(second.art+'.generation.json',root),'utf8'));
+  original.waypoints.forEach((point,index)=>{
+    assert.equal(parseFloat(second.positions[index][0]),point.xPercent);
+    const restored=parseFloat(second.positions[index][1])*(1-second.cropTop/100)+second.cropTop;
+    assert.ok(Math.abs(restored-point.yPercent)<0.000001,'cropping preserves each crystal center');
+  });
   for(const part of map.parts){
     assert.ok(existsSync(new URL(part.art,root)));
     for(const [index,position] of part.positions.entries()){
@@ -43,7 +51,7 @@ test('Wind Pass has sequential, shared progression and 44 ordered map positions 
     assert.equal(elementary.questionType,n%2?'A':'B');
     assert.equal(middle.questionType,n%2?'A':'C');
     assert.equal(elementary.worldTwelveBonus,[8,20].includes(n));
-    assert.equal(Boolean(middle.worldThirteenBoss),[12,24].includes(n));
+    assert.equal(Boolean(middle.worldThirteenBoss),[22,44].includes(n));
     assert.equal(elementary.words.length,20);
     assert.equal(middle.words.length,30);
     for(const [level,stage,added] of [['elementary',elementary,4],['middle',middle,6]]){
@@ -59,8 +67,20 @@ test('Wind Pass has sequential, shared progression and 44 ordered map positions 
   }
 });
 
+test('moved bosses have their encounter names and ordinary stages regain enemies',()=>{
+  assert.equal(world.stages[21].worldThirteenBoss.id,'click');
+  assert.equal(world.stages[43].worldThirteenBoss.id,'rasel');
+  assert.equal(world.stages[21].name,'검문 자동병기 철컥');
+  assert.equal(world.stages[43].name,'중계감독 라셀');
+  for(const n of [12,24]){
+    assert.equal(world.stages[n-1].kind,'ordinary');
+    assert.ok(world.stages[n-1].enemy);
+    assert.equal(world.stage(n,'middle',pools).worldTwelveBoss,undefined);
+  }
+});
+
 test('both boss decks apply damage at contact and hold the last knockdown frame',()=>{
-  for(const number of [12,24])for(const level of ['elementary','middle']){
+  for(const number of [22,44])for(const level of ['elementary','middle']){
     const stage=world.stage(number,level,pools);
     const battle={...combat.reset(stage.worldTwelveBoss,level,5,stage.worldThirteenBoss.skills),
       elapsed:0,hp:3,correct:0,index:0,deck:combat.deck(stage.words,shuffle,stage.questionCount)};
