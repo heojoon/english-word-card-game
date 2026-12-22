@@ -25,14 +25,16 @@ test('Wind Pass has sequential, shared progression and 44 ordered map positions 
   assert.equal(first.positions.length,24);
   assert.equal(second.positions.length,20);
   assert.ok(existsSync(new URL(map.connector.art,root)));
+  assert.equal(first.cropBottom,2.5);
   assert.equal(second.cropTop,12.5);
-  const original=JSON.parse(readFileSync(new URL(second.art+'.generation.json',root),'utf8'));
-  original.waypoints.forEach((point,index)=>{
-    assert.equal(parseFloat(second.positions[index][0]),point.xPercent);
-    const restored=parseFloat(second.positions[index][1])*(1-second.cropTop/100)+second.cropTop;
-    assert.ok(Math.abs(restored-point.yPercent)<0.000001,'cropping preserves each crystal center');
-  });
   for(const part of map.parts){
+    const {waypoints}=JSON.parse(readFileSync(new URL(part.art+'.generation.json',root),'utf8'));
+    const visibleHeight=(100-part.cropTop-part.cropBottom)/100;
+    waypoints.forEach((point,index)=>{
+      assert.equal(parseFloat(part.positions[index][0]),point.xPercent);
+      const restored=parseFloat(part.positions[index][1])*visibleHeight+part.cropTop;
+      assert.ok(Math.abs(restored-point.yPercent)<0.000001,'cropping preserves each crystal center');
+    });
     assert.ok(existsSync(new URL(part.art,root)));
     for(const [index,position] of part.positions.entries()){
       if(index)assert.ok(parseFloat(position[1])>parseFloat(part.positions[index-1][1]));

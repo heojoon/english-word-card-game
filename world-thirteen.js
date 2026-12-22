@@ -65,7 +65,7 @@
     const parts=maps.map((map,index)=>({...map,number:index+1,
       positions:map.positions.map(center=>center.map(coordinate=>coordinate+'%'))}));
     return {...parts[0],number:16,displayNumber:'13',unlockAfter:15,name,region:'WIND PASS',parts,
-      connector:{art:'assets/story/chapter-13-wind-pass-bridge.webp',width:1067,height:1474}};
+      connector:{art:'assets/story/chapter-13-wind-pass-short-bridge.webp',width:724,height:144}};
   }
   function stage(number,level,pools){
     const entry=stages[number-1];

@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-22",
+  "tool": "ImageGen (built-in)",
+  "model": "not exposed",
+  "userApproved": false,
+  "prompt": "STYLE LOCK ? Crystal Quest Painterly World Map.\nUse the attached chapter-1-library-map.webp as the authoritative STYLE reference. Match its rendering, color relationships, material treatment, detail density and atmospheric depth, not its specific library building or geography.\nCreate a finely hand-painted premium fantasy mobile RPG world map. Use soft controlled painterly brush texture, delicate colored edges without black outlines, dimensional cream stone, naturally layered cliffs, nuanced lush foliage, tiny flowers and climbing ivy. Use warm sunlight, cool teal-violet shadows, golden paths, turquoise water where appropriate, blue atmospheric distance and softly billowing white clouds. Violet-blue crystals have translucent faceted surfaces, white highlights and restrained magical glow; gold is a restrained waypoint accent.\nUse an elevated three-quarter map view, clear destination architecture, readable winding routes, crisp nearby terrain and softer lower-contrast distant scenery. Keep navigation landmarks distinct at portrait mobile size. The image must look like another region painted by the same artist as the style reference. Preserve the region's own subject and geography rather than copying the reference's buildings.\n\nUse case: stylized-concept.\nAsset type: Wordoria Crystal Quest story world map transition panel.\nImage 1 is the authoritative style. Image 2 is the current Wind Pass connecting bridge and layout reference. Replace the many winding spans with one very short diagonal golden stone footbridge over blue clouds, with the same cream stone railings and grassy ledges. This image inserts between existing portrait map panels and must read in a very shallow horizontal crop. Render a wide landscape with the working artwork confined to a thin horizontal band of height 20% of image width, centered vertically. Within that band ONLY, the road starts on its top edge at x=67% of image width, extends southwest crossing the narrow gap, then meets the grassy ledge exiting the band's bottom edge at x=24% of image width. Continue the path straight/vertically just beyond both band edges so the shallow crop has a clean connection. Fill the full horizontal width with natural blue sky, cream rock, white clouds and a little foliage. Single span, no hairpin turns, compact elevation, no waypoint crystals or platforms; existing stages 24 and 25 are outside the panel. No visible band borders, reference lines or frames. Intended runtime canvas after cropping is approximately 724 x 145 pixels.\n\nAvoid coarse low-poly geometry, chunky toy-like 3D rendering, plastic surfaces, flat oversaturated green terrain, black cartoon outlines, pixel art, gritty photorealism, muddy dark palettes, excessive bloom and repetitive noisy detail. No characters, monsters, text, letters, numbers, UI, labels, logos, watermark, frames or black side borders. Do not obscure the route or waypoint crystals with foliage, clouds or effects. Do not introduce buildings or narrative elements unrelated to the requested world.",
+  "styleReference": "assets/story/chapter-1-library-map.webp",
+  "layoutReferences": [
+    "assets/story/chapter-13-wind-pass-bridge.webp"
+  ],
+  "original": "assets/story/source/world-13/05-wind-pass-short-bridge-original.png",
+  "runtime": "assets/story/chapter-13-wind-pass-short-bridge.webp",
+  "targetDimensions": {
+    "width": 724,
+    "height": 145
+  },
+  "actualDimensions": {
+    "width": 724,
+    "height": 144
+  },
+  "originalDimensions": {
+    "width": 2172,
+    "height": 724
+  },
+  "waypoints": [],
+  "connection": {
+    "fromStage": 24,
+    "toStage": 25,
+    "previousPanelCropBottomPercent": 2.5,
+    "nextPanelCropTopPercent": 12.5,
+    "entrance": {
+      "xPercent": 72,
+      "yPercent": 0
+    },
+    "exit": {
+      "xPercent": 26,
+      "yPercent": 100
+    }
+  },
+  "review": {
+    "image": "Single continuous bridge with no additional waypoints.",
+    "browser": "Chrome at 390x844 and 320x740: all 44 stage buttons stay aligned with the crystal waypoints in top-to-bottom order. Stage 24 to 25 center distance is about 189 px and 157 px respectively (previous layout about 598 px and 502 px). No clipping of the stage 24 label, horizontal overflow or page errors."
+  }
+}
