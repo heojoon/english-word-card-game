@@ -1,38 +1,8 @@
 name: Android build
 
+# APK builds run only when the user explicitly requests a manual run.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'android/**'
-      - 'mobile/**'
-      - 'scripts/**'
-      - 'content/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'capacitor.config.json'
-      - 'index.html'
-      - 'playable-preview.html'
-      - 'map-creator.html'
-      - 'map-creator.css'
-      - 'map-creator.js'
-      - 'map-creator-entry.js'
-      - 'crystal-game.js'
-      - 'crystal-game.css'
-      - 'mole-fever.js'
-      - 'mole-fever.css'
-      - 'native-bridge.js'
-      - 'playable-preview.css'
-      - 'playable-preview.js'
-      - 'stages.js'
-      - 'stage6.js'
-      - 'stage7.js'
-      - 'stage8.js'
-      - 'remote-content.js'
-      - 'avatar-art.js'
-      - 'assets/**'
-      - '.github/workflows/android.yml'
 
 jobs:
   debug-apk:

@@ -141,6 +141,8 @@ Apply these rules whenever changing AI OCR, uploads, creator maps, or generated 
 
 ## Build and deployment
 
+- User preference (2026-12-22): do not build APKs during development or deployment. Keep automatic Android/APK builds disabled. Run an APK build only if the user explicitly requests one again.
+
 Use the following process whenever the user asks to deploy this repository. Do not spend time rediscovering the deployment mechanism unless these instructions or the repository configuration have changed.
 
 1. Run `npm run build` and resolve any build failure before deployment.
@@ -153,8 +155,8 @@ Use the following process whenever the user asks to deploy this repository. Do n
 4. Push the deployment commit to `origin/main` with `git push origin main`.
 5. GitHub Pages automatically deploys from the repository root of the `main` branch using the legacy branch-based Pages workflow. The production URL is `https://heojoon.github.io/english-word-card-game/`.
 6. Verify the `pages build and deployment` run for the pushed commit with `gh run list` and `gh run watch <run-id> --exit-status`. Do not report deployment as complete until this workflow succeeds.
-7. A push to `main` also starts `.github/workflows/android.yml` when one of its configured paths changes. This produces the `wordoria-debug-apk` artifact; report its status separately from the GitHub Pages deployment.
-8. Report the outcome of each applicable deployment target separately: database migrations, Edge Functions and secrets, GitHub Pages, and Android build. Any failed or skipped required target means the overall deployment is not complete.
+7. `.github/workflows/android.yml` is manual-only. Do not trigger it or run local APK builds as part of deployment.
+8. Report the outcome of each applicable deployment target separately: database migrations, Edge Functions and secrets, and GitHub Pages. Android/APK builds are excluded unless the user explicitly requests one. Any failed or skipped required target means the overall deployment is not complete.
 
 Use the project-specific Supabase commands and function names documented in `README.md`. Discover current CLI flags with `supabase <group> <command> --help` rather than relying on remembered syntax.
 
