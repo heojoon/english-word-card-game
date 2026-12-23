@@ -77,6 +77,8 @@ body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
 .kingdom-fighter small { display: block; font-size: 9px; white-space: nowrap; }
 .kingdom-fighter progress { width: 100%; height: 7px; accent-color: var(--kingdom-mint); }
 .kingdom-sprite-arena.arena { position: relative; min-height: 0; height: 100px; width: 100%; margin: 0; padding: 0; overflow: visible; border: 0; background: none; box-shadow: none; isolation: isolate; }
+.kingdom-sprite-arena.arena::before,
+.kingdom-sprite-arena.arena::after { content: none; }
 .kingdom-sprite-arena { --sd-height: 56.68px; --sd-ground: 5px; }
 .arena.kingdom-sprite-arena .battle-hero,
 .arena.plaza-character-body .battle-hero { left: 50%; bottom: var(--battle-ground-bottom); translate: -50%; animation: none !important; }

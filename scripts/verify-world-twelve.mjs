@@ -35,7 +35,19 @@ test('ordinary and bonus question types follow both learning versions',()=>{
 test('map is top to bottom and every battle asset exists',()=>{
   const map=world.world();assert.equal(map.positions.length,44);
   assert.deepEqual(Array.from(map.parts,p=>p.positions.length),[24,20]);
-  for(const part of map.parts)for(let n=1;n<part.positions.length;n++)assert.ok(parseFloat(part.positions[n][1])>parseFloat(part.positions[n-1][1]));
+  for(const part of map.parts){
+    assert.ok(existsSync(new URL('../'+part.art,import.meta.url)));
+    for(let n=1;n<part.positions.length;n++)assert.ok(parseFloat(part.positions[n][1])>parseFloat(part.positions[n-1][1]));
+  }
+  assert.deepEqual(Array.from(world.stages.filter(stage=>stage.worldTwelveBoss),stage=>[stage.number,stage.worldTwelveBoss]),[[12,'bran'],[24,'selka'],[44,'hexaron']]);
+  const metadata=JSON.parse(readFileSync(new URL('../assets/story/chapter-12-six-pillars-extension-map.png.generation.json',import.meta.url),'utf8'));
+  assert.equal(metadata.stageCount,20);
+  assert.equal(metadata.waypointCentersPx.length,20);
+  map.parts[1].positions.forEach((position,index)=>position.forEach((coordinate,axis)=>{
+    const actualPercent=metadata.waypointCentersPx[index][axis]/metadata.actualDimensions[axis]*100;
+    assert.ok(Math.abs(parseFloat(coordinate)-actualPercent)<.01);
+  }));
+  assert.match(readFileSync(new URL('../world-twelve.css',import.meta.url),'utf8'),/\.story-world-map-15\{aspect-ratio:1\/3/);
   for(const id of ['depot-sentry','pulley-automaton','resonance-wisp'])for(const action of ['idle','attack','hit']){
     const root=new URL(`../assets/monsters/world-12/${id}/`,import.meta.url);
     const manifest=JSON.parse(readFileSync(new URL(`${id}-sd-${action}-strip.json`,root)));

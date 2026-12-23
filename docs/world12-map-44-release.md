@@ -22,7 +22,7 @@ CLI `migration list --linked --project-ref ...`와 `db push --linked --project-r
 
 ## 검증
 
-- `scripts/verify-world-twelve-map.mjs`: 44단계·학습 수준별 88개 어휘 풀·공통 기록 키·생성 번들 동기화·보스/보너스 위치·이전 게스트 보스 재보상 억제.
+- `scripts/verify-world-twelve.mjs`: 44단계·학습 수준별 어휘·공통 기록 키·보스 배치·지도 좌표를 검증한다.
 - `scripts/verify-game.mjs`: 지도 선택/이동·진행 복구·기존 전투 회복 회귀 검사.
 - 로컬 Chromium 데모: 320/390/768px 뷰포트에서 지도 비율·원본 크기·44개 버튼과 22/44 선택 확인. 지도 관련 로딩 오류 없음. favicon.ico 404는 기존 항목.
 - `npm run build`로 생성 번들 및 Android용 dist를 동기화한다.
