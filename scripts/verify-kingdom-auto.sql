@@ -23,10 +23,11 @@ begin
     insert into public.game_characters(id,owner_user_id,player,name,class,avatar_variant,accent)
       values(heroes[i],owners[i],'Siege test','Hero '||i,'warrior','male','violet');
     perform set_config('request.jwt.claim.sub',owners[i]::text,true);
-    kingdom_ids:=array_append(kingdom_ids,public.kingdom_save('Siege fixture '||i,array[heroes[i]]));
+    kingdom_ids:=array_append(kingdom_ids,public.kingdom_save('Siege fixture '||i,array[heroes[i]],i));
   end loop;
   assert (select count(*) from public.kingdoms where id=any(kingdom_ids) and plaza_id between 1 and 4)=4,'plaza defaults';
   assert not has_function_privilege('anon','public.kingdom_start_mode(uuid,text)','EXECUTE'),'guest RPC access';
+  assert not has_function_privilege('authenticated','public.kingdom_start_mode_internal(uuid,text)','EXECUTE'),'internal start is private';
   insert into public.story_character_vitals(character_id,hp,mp) values(heroes[2],1,0);
   update public.kingdoms set ore_balance=1000,ore_accrued_at=clock_timestamp() where id=any(kingdom_ids);
   perform set_config('request.jwt.claim.sub',owners[1]::text,true);
@@ -46,8 +47,12 @@ begin
   result:=public.kingdom_start_mode(kingdom_ids[2],'real');
   battle_id:=(result->>'id')::uuid;
   assert result->>'mode'='real' and result->>'state'='active','real battle starts';
+  assert result @> '{"attacker_name":"Siege fixture 1","defender_name":"Siege fixture 2","attacker_flag_id":1,"defender_flag_id":2}','real battle labels';
   assert (select ore_balance from public.kingdoms where id=kingdom_ids[1])=0,'attacker charge';
-  assert public.kingdom_start_mode(kingdom_ids[2],'real')->>'id'=battle_id::text,'start retry';
+  update public.kingdom_battles set expires_at=clock_timestamp()+interval '1 minute' where id=battle_id;
+  result:=public.kingdom_start_mode(kingdom_ids[3],'real');
+  assert result->>'id'=battle_id::text and result->>'defender_flag_id'='2','start retry uses the stored defender';
+  assert public.kingdom_status()->'battle' @> '{"attacker_flag_id":1,"defender_flag_id":2}','resumed battle labels';
   update public.kingdom_battles set expires_at=clock_timestamp()-interval '1 millisecond' where id=battle_id;
   result:=public.kingdom_action(battle_id,0,'resume');
   assert result->>'state'='won' and (result->>'defender_recovered')::boolean,'win and defense recovery';
@@ -59,6 +64,7 @@ begin
   update public.profiles set role='admin' where user_id=owners[1];
   result:=public.kingdom_start_mode(kingdom_ids[2],'test');
   assert result->>'mode'='test' and result->>'id' is null,'admin test despite protection';
+  assert result @> '{"attacker_name":"Siege fixture 1","defender_name":"Siege fixture 2","attacker_flag_id":1,"defender_flag_id":2}','test battle labels';
   insert into public.kingdom_battles(attacker_id,defender_id,defender_kingdom_id,defender_name,state,attacker,entry_team,defender,deck,question,reserved)
     select owners[1],owners[i],kingdom_ids[i],'Siege fixture','lost',team,team,team,'[]','{}',10
     from generate_series(3,4) i;

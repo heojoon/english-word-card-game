@@ -182,7 +182,7 @@ test('direct navigation clears boss events and effects while preserving current 
   s.activeSkills={clear:()=>cleared++};s.petEffects={clear:()=>cleared++};
   const node={focus(){},scrollTo(){}};
   const c=vm.createContext({page:'battle',run:s,guestMode:false,kingdom:{active:()=>false},window:{WORDORIA_WORLD_TEN_BOSS:boss,scrollTo(){}},persistStoryBattleVitals:()=>persisted++,clearInterval(){},clearTimeout(){},timerId:1,nextTimer:2,cancelSpeech(){},render(){},$:()=>node});
-  vm.runInContext(extract('  function go(','  function navigate('),c);c.go('home');
+  vm.runInContext(extract('  function focusScreen(','  function navigate('),c);c.go('home');
   assert.equal(s.done,true);assert.equal(persisted,1);assert.equal(cleared,2);assert.equal(s.hp,8);assert.equal(s.mp,1);
   assert.equal(boss.advance(s,10000).length,0);assert.equal(s.trainingAction,null);assert.equal(s.skillQueue.length,0);
 });

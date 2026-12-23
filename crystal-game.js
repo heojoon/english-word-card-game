@@ -342,7 +342,15 @@
     return `<div class="portrait"><img src="${imagePath(c)}" alt="${esc(characterDef(c).label)} ${variantOf(c)==='female'?'여성':'남성'} 캐릭터">${pet?.art_path?`<img class="portrait-pet" src="${esc(deployedAssetUrl(pet.art_path))}" alt="동행 펫 ${esc(pet.name)}">`:''}</div>`;
   }
   function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2400);}
-  function modal(html,{closable=true}={}){if(page==='battle'&&run&&!run.done)pause();$('dialog-content').innerHTML=html;document.querySelector('.dialog-close').hidden=!closable;if(!$('dialog').open)$('dialog').showModal();}
+  function modal(html,{closable=true,labelledBy}={}){
+    if(page==='battle'&&run&&!run.done)pause();
+    const dialog=$('dialog');
+    $('dialog-content').innerHTML=html;
+    document.querySelector('.dialog-close').hidden=!closable;
+    if(labelledBy)dialog.setAttribute('aria-labelledby',labelledBy);
+    else dialog.removeAttribute('aria-labelledby');
+    if(!dialog.open)dialog.showModal();
+  }
   function closeDialog(){if($('dialog').open)$('dialog').close();}
   function title(kicker,name,desc){return `<div class="page-title"><div class="eyebrow">${kicker}</div><h1>${name}</h1><p>${desc}</p></div>`;}
   function unique(values){const seen=new Set();return values.map(v=>String(v).trim()).filter(v=>{const k=v.toLocaleLowerCase();if(!v||seen.has(k))return false;seen.add(k);return true;});}
@@ -1191,11 +1199,14 @@
     if(!stage)stage=storyStages.find(available);
     if(stage){selectedStoryStage=stage.key;selectedStoryWorld=stage.chapter||1;}
   }
+  function focusScreen(){
+    $('screen').focus({preventScroll:true});$('screen').scrollTo({top:0,behavior:'instant'});window.scrollTo({top:0,behavior:'instant'});
+  }
   function go(target){
     if(kingdom.active()&&target!=='kingdom'){toast('진행 중인 침략을 완료하거나 포기한 뒤 이동해 주세요.');return;}
     if(page==='battle'&&target!=='battle'&&(run?.worldTwelveBoss||run?.worldTwelveEnemy)&&!run.done){persistStoryBattleVitals();if(run.worldTwelveBoss)window.WORDORIA_WORLD_TWELVE_BOSS.clear(run);run.activeSkills?.clear();run.petEffects?.clear();run.done=true;clearInterval(timerId);clearTimeout(nextTimer);cancelSpeech();}
     if(page==='battle'&&target!=='battle'&&run?.worldTenBoss&&!run.done){persistStoryBattleVitals();window.WORDORIA_WORLD_TEN_BOSS.clear(run);run.activeSkills?.clear();run.petEffects?.clear();run.done=true;clearInterval(timerId);clearTimeout(nextTimer);cancelSpeech();}
-    if(page==='battle'&&target!=='battle'&&run?.sealKnight&&!run.done){persistStoryBattleVitals();window.WORDORIA_SEAL_KNIGHT.clear(run);run.activeSkills?.clear();run.petEffects?.clear();run.done=true;clearInterval(timerId);clearTimeout(nextTimer);}if(target==='story')restoreLastStoryStage();if(target==='story'&&beginWorldFourPotionEvent())target='storyPotionEvent';if(target==='story'){storyStageArmedKey=null;storyMapMoveUntil=0;}if(guestMode&&!selectedCharacter)target='characters';if(target==='characters'){characterArmedId=null;characterPreviewId=selectedCharacter?.id||null;}page=target;render();if(target==='kingdom')void kingdom.load();$('screen').focus({preventScroll:true});$('screen').scrollTo({top:0,behavior:'instant'});window.scrollTo({top:0,behavior:'instant'});if(target==='story')requestAnimationFrame(()=>{if(page==='story')$('screen').querySelector('.story-map-node.selected')?.scrollIntoView({block:'center',behavior:'instant'});});}
+    if(page==='battle'&&target!=='battle'&&run?.sealKnight&&!run.done){persistStoryBattleVitals();window.WORDORIA_SEAL_KNIGHT.clear(run);run.activeSkills?.clear();run.petEffects?.clear();run.done=true;clearInterval(timerId);clearTimeout(nextTimer);}if(target==='story')restoreLastStoryStage();if(target==='story'&&beginWorldFourPotionEvent())target='storyPotionEvent';if(target==='story'){storyStageArmedKey=null;storyMapMoveUntil=0;}if(guestMode&&!selectedCharacter)target='characters';if(target==='characters'){characterArmedId=null;characterPreviewId=selectedCharacter?.id||null;}page=target;render();if(target==='kingdom')void kingdom.load({enter:true});focusScreen();if(target==='story')requestAnimationFrame(()=>{if(page==='story')$('screen').querySelector('.story-map-node.selected')?.scrollIntoView({block:'center',behavior:'instant'});});}
   function navigate(target){if(page==='battle'&&run&&!run.done){pause();modal(`<div class="eyebrow">PAUSED</div><h2>이번 도전을 마칠까요?</h2><p>지금까지 맞힌 문제의 보상과 기록은 저장됩니다.</p><div class="actions"><button class="secondary" data-action="resume">계속하기</button><button class="primary" data-action="leave" data-page="${target}">저장하고 이동</button></div>`);return;}go(target);}
   function profileBar(){if(accountMode||guestMode)return '';return `<div class="profile-switch">${players.map(name=>`<button class="profile-chip ${name===player?'active':''}" data-action="player" data-player="${esc(name)}">${esc(name)}</button>`).join('')}<button class="profile-chip add" data-action="add-player">＋ 유저</button></div>`;}
   function classStatsMarkup(d){return `<div class="class-stat-grid" aria-label="${esc(d.label)} 기본 능력치">${Object.entries({hp:'체력',mp:'정신',atk:'공격',luk:'행운'}).map(([key,label])=>`<span><small>${label}</small><i>${'<b></b>'.repeat(d.stats[key])}</i></span>`).join('')}</div>`;}
@@ -1268,7 +1279,13 @@
     const rows=(hallOfFameRows||[]).filter(row=>row.category===key);
     const status=hallOfFameError?'기록을 불러오지 못했어요. 새로고침으로 다시 시도해 주세요.':hallOfFameRows===null?'모험가들의 기록을 불러오는 중…':'';
     return `<section class="panel hall-of-fame" aria-labelledby="hall-of-fame-title">
-      <header class="hall-of-fame-header"><div><span class="eyebrow">우리들의 모험 기록</span><h2 id="hall-of-fame-title">명예의 전당</h2></div><button class="hall-of-fame-refresh" data-action="refresh-hall-of-fame" ${hallOfFameLoading?'disabled':''} aria-label="명예의 전당 새로고침">↻</button></header>
+      <header class="hall-of-fame-header">
+        <div><span class="eyebrow">우리들의 모험 기록</span><h2 id="hall-of-fame-title">명예의 전당</h2></div>
+        <div class="hall-of-fame-actions">
+          <button type="button" class="hall-of-fame-info" data-action="hall-of-fame-awards" aria-label="명예의 전당 주간 보상 안내" aria-haspopup="dialog"><span aria-hidden="true">ⓘ</span></button>
+          <button type="button" class="hall-of-fame-refresh" data-action="refresh-hall-of-fame" ${hallOfFameLoading?'disabled':''} aria-label="명예의 전당 새로고침">↻</button>
+        </div>
+      </header>
       <div class="hall-of-fame-tabs" role="group" aria-label="순위 부문">${categories.map(([id,label])=>`<button data-action="hall-of-fame-category" data-value="${id}" aria-pressed="${id===key}">${label}${id==='survival'?'<small>이번 주</small>':''}</button>`).join('')}</div>
       <div class="hall-of-fame-caption"><h3>${headline}</h3><p>${rule}</p></div>
       <div class="hall-of-fame-status" role="status">${status}</div>
@@ -1282,8 +1299,16 @@
         </li>`;
       }).join('')}</ol>
       <p class="hall-of-fame-note">캐릭터별 TOP 3 · 동점은 누적 정답 수순${localMode?' · 체험 기록 제외':''}</p>
-      <aside class="hall-weekly-rewards" aria-label="명예의 전당 주간 보상"><span class="eyebrow">WEEKLY CRYSTAL AWARDS</span><strong>매주 일요일 밤 12시, 영광의 선물</strong><div class="hall-reward-places"><span>1위 <b>◆ 300</b></span><span>2위 <b>◆ 200</b></span><span>3위 <b>◆ 100</b></span></div><p>서바이벌 1위는 <b>+200</b> 추가 · 총 <b>500 크리스털</b></p><small>한국시간 월요일 0시 집계 · 각 부문별 지급<br>보상 공지에서 ‘받기’를 눌러 수령해요.</small></aside>
     </section>`;
+  }
+  function showHallOfFameAwards(){
+    modal(`<div class="hall-weekly-rewards">
+      <span class="eyebrow" lang="en">WEEKLY CRYSTAL AWARDS</span>
+      <h2 id="hall-of-fame-awards-title">명예의 전당 주간 보상</h2>
+      <div class="hall-reward-places"><span>1위 <b>◆ 300</b></span><span>2위 <b>◆ 200</b></span><span>3위 <b>◆ 100</b></span></div>
+      <p>서바이벌 1위는 <b>+200</b> 추가 · 총 <b>500 크리스털</b></p>
+      <p>매주 월요일 0시(한국시간)에 집계해 각 부문별로 지급해요.<br>보상 공지에서 ‘받기’를 눌러 수령해요.</p>
+    </div>`,{labelledBy:'hall-of-fame-awards-title'});
   }
   async function loadHallOfFame(force=false){
     if(hallOfFameLoading||(!force&&Date.now()-hallOfFameLoadedAt<60000))return;
@@ -1296,6 +1321,7 @@
   }
   const kingdom=window.WORDORIA_KINGDOM.create({
     account:()=>accountMode,rpc:async(name,args)=>{if((name==='kingdom_start_mode'&&args?.p_mode==='real')||name==='kingdom_status')await flushStoryVitals();return rpc(name,args);},toast,reducedMotion,
+    focus:()=>{if(page==='kingdom')focusScreen();},
     render:()=>{if(page==='kingdom')render();},
     feedback:correct=>document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:correct?'success':'error'}})),
     audio:id=>emitAudio(id,'sfx'),
@@ -4547,6 +4573,7 @@
     if(action==='notice-inbox'){await loadLoginNotices();return;}
     if(action==='notice-claim'||action==='notice-dismiss'){await finishNotice(action==='notice-claim');return;}
     if(action==='notice-create-character'){noticeCreatingCharacter=true;activeNotice=null;closeDialog();showNewCharacter();return;}
+    if(action==='hall-of-fame-awards'){showHallOfFameAwards();return;}
     if(action==='local-boss-skip'){skipLocalBossBattle();return;}
     if(action==='select-character'&&performance.now()<suppressCharacterClickUntil)return;
     if(action==='select-bgm'){await selectLobbyMusic(b.dataset.track);}else if(action==='mute-bgm'){const sound=window.wordoriaSound;if(sound){void sound.unlock();sound.setBGMMuted(!sound.settings.bgmMuted);}refreshMusicLibrary('[data-action="mute-bgm"]');}else if(action==='toggle-bgm'){const sound=window.wordoriaSound;if(!['battle','result'].includes(page)){if(sound)await sound.ready;modal(musicLibraryMarkup());}else{if(sound){await sound.ready;sound.setBGMMuted(!sound.settings.bgmMuted);}syncBGMButtons();}}else if(action==='nav')navigate(b.dataset.page);else if(action==='home')navigate('home');else if(action==='close'){closeDialog();if(page==='battle'&&run?.paused)resume();}
@@ -4586,7 +4613,7 @@
   window.addEventListener('pagehide',()=>{if(!run?.done)persistStoryBattleVitals();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&!run?.done)persistStoryBattleVitals();if(document.hidden&&page==='battle'&&run&&!run.done&&!run.paused&&!run.feedbackPending){pause();modal(`<h2>모험을 잠시 멈췄어요</h2><p>다시 준비되면 계속할 수 있어요.</p>${pauseActionsMarkup()}`);}});
   document.addEventListener('wordoria:native-pause',()=>{if(page==='battle'&&run&&!run.done&&!run.paused&&!run.feedbackPending){pause();modal(`<h2>모험을 잠시 멈췄어요</h2><p>앱으로 돌아오면 계속할 수 있어요.</p>${pauseActionsMarkup()}`);}});
-  document.addEventListener('wordoria:native-back',()=>{if(activeNotice){void finishNotice();return;}if($('dialog').open){const closeButton=document.querySelector('[data-action=close]');if(!closeButton.hidden)closeButton.click();return;}if(page==='battle'&&run&&!run.done){document.querySelector('[data-action=pause]')?.click();return;}if(page!=='home'){go('home');return;}document.dispatchEvent(new CustomEvent('wordoria:exit'));});
+  document.addEventListener('wordoria:native-back',()=>{if(activeNotice){void finishNotice();return;}if($('dialog').open){const closeButton=document.querySelector('[data-action=close]');if(!closeButton.hidden)closeButton.click();return;}if(page==='battle'&&run&&!run.done){document.querySelector('[data-action=pause]')?.click();return;}if(page==='kingdom'&&kingdom.back())return;if(page!=='home'){go('home');return;}document.dispatchEvent(new CustomEvent('wordoria:exit'));});
 
   document.addEventListener('input',event=>{if(event.target.id!=='music-volume')return;window.wordoriaSound?.setBGMVolume(Number(event.target.value)/100);if($('music-volume-value'))$('music-volume-value').textContent=event.target.value+'%';});
   window.wordoriaSound?.ready.then(()=>{syncBGMButtons();syncBGM(page);});

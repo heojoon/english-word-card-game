@@ -1136,7 +1136,9 @@ dialog .potion-purchase-actions>button{width:100%;min-height:46px;margin:0;white
 .hall-of-fame-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hall-of-fame-header h2{margin:4px 0 0;font-size:23px;letter-spacing:-.06em;color:var(--ink)}
 .hall-of-fame-header .eyebrow{color:var(--muted);font-size:10px;letter-spacing:.04em}
-.hall-of-fame-refresh{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--violet);font-size:25px;cursor:pointer}
+.hall-of-fame-actions{display:flex;gap:8px}
+.hall-of-fame-info,.hall-of-fame-refresh{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--violet);font-size:25px;line-height:1;cursor:pointer}
+.hall-of-fame-info{font-size:22px}
 .hall-of-fame-refresh:disabled{opacity:.45}
 .hall-of-fame-tabs{display:flex;gap:4px;padding:4px;margin:18px 0;background:#ebe8f8;border-radius:15px}
 .hall-of-fame-tabs button{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;min-height:44px;padding:8px 4px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
@@ -1183,15 +1185,13 @@ dialog .potion-purchase-actions>button{width:100%;min-height:46px;margin:0;white
 
 .hall-of-fame-story-clear{margin:4px 0 0;font-size:10px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .hall-of-fame-story-clear b{display:block;color:var(--violet);font-size:12px;font-variant-numeric:tabular-nums}
-.hall-weekly-rewards{margin-top:16px;padding:16px 12px;border:1px solid #ded9f6;border-radius:18px;text-align:center;background:linear-gradient(145deg,var(--surface),#efecff);color:var(--ink)}
-.hall-weekly-rewards>.eyebrow{font-size:9px;letter-spacing:.12em}
-.hall-weekly-rewards>strong{display:block;margin:6px 0 12px;font-size:14px}
+.hall-weekly-rewards{text-align:center}
+.hall-weekly-rewards>.eyebrow{color:var(--violet)}
 .hall-reward-places{display:flex;justify-content:center;gap:8px}
 .hall-reward-places>span{flex:1;max-width:100px;padding:8px 3px;border:1px solid #ded9f6;border-radius:12px;background:#ffffffc9;font-size:11px}
 .hall-reward-places b{display:block;margin-top:4px;color:var(--violet);font-size:14px}
 .hall-reward-places>span:first-child{border-color:#efcf82;background:#fff5d9}
-.hall-weekly-rewards p{margin:10px 0 7px;font-size:11px;line-height:1.6}
-.hall-weekly-rewards>small{font-size:10px;line-height:1.7;color:var(--muted)}
+.hall-weekly-rewards p{margin-top:12px}
 .hall-award-banner{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:18px;padding:22px 10px;border:1px solid #dcd5f8;border-radius:22px;background:radial-gradient(ellipse at 50% 15%,#fff1c9,transparent 70%),linear-gradient(145deg,var(--surface),#eae5ff);text-align:center;color:var(--ink)}
 .hall-award-banner .eyebrow{font-size:9px;letter-spacing:.12em}
 .hall-award-medal{display:grid;place-items:center;width:68px;height:68px;border:2px solid #efcf82;border-radius:50%;background:linear-gradient(145deg,#fff9e6,#ffdf8d);color:#805614;font-size:40px;box-shadow:0 5px 18px #5751d81a}

@@ -152,10 +152,46 @@ test('a founded kingdom opens the plaza with separate layers and disabled future
   const s=setup();s.status.kingdom={id:'kingdom',name:'Our <kingdom>',character_ids:['hero'],team:[s.member]};
   s.status.ore={established:true,balance:'42',server_now:new Date().toISOString(),accrued_at:new Date().toISOString()};
   await s.ui.load();const markup=s.ui.render();
-  assert.match(markup,/id="kingdom-plaza"/);assert.ok(markup.indexOf('id="kingdom-plaza"')<markup.indexOf('kingdom-summary'));
+  assert.match(markup,/id="kingdom-plaza"/);
+  assert.match(markup,/광장 꾸미기 · 준비 중<\/span>\s*<\/section><div class="kingdom-plaza-menu" role="navigation"/);
   for(const layer of ['background','decorations','characters','foreground'])assert.ok(markup.includes(`data-plaza-layer="${layer}"`));
   assert.match(markup,/Our &lt;kingdom&gt;/);assert.match(markup,/광석 → 크리스탈 · 준비 중/);
   assert.equal(s.timers.size,1);s.ui.dispose();assert.equal(s.timers.size,0);
+});
+test('the plaza icons open separate siege pages and return to the plaza',async()=>{
+  const s=setup();
+  s.status.kingdom={name:'Crystal Team',character_ids:['hero']};
+  s.status.targets=[{id:'enemy',name:'Enemy Kingdom',team:[s.member],power:1200}];
+  s.status.history=[{attacking:false,opponent:'Previous Opponent',state:'lost',loot:0,created_at:new Date().toISOString()}];
+  await s.ui.load();
+  const plaza=s.ui.render();
+  assert.deepEqual([...plaza.matchAll(/data-action="kingdom-page" data-page="([^"]+)"/g)].map(m=>m[1]),['team','targets','history']);
+  assert.equal((plaza.match(/class="kingdom-menu-icon"/g)||[]).length,3);
+  assert.doesNotMatch(plaza,/kingdom-roster|kingdom-targets|kingdom-history/);
+
+  await s.ui.act('page',{page:'team'});
+  assert.match(s.ui.render(),/<h1 id="kingdom-section-title">전투 배치 멤버<\/h1>.*kingdom-roster/s);
+  assert.doesNotMatch(s.ui.render(),/kingdom-plaza"|kingdom-targets|kingdom-history/);
+  await s.ui.act('edit');
+  assert.match(s.ui.render(),/편성 저장/);
+  await s.ui.act('cancel');
+  assert.match(s.ui.render(),/kingdom-edit/);
+  await s.ui.act('back');
+  assert.match(s.ui.render(),/id="kingdom-plaza"/);
+
+  await s.ui.act('page',{page:'targets'});
+  assert.match(s.ui.render(),/<h1 id="kingdom-section-title">침략할 왕국<\/h1>.*Enemy Kingdom/s);
+  assert.doesNotMatch(s.ui.render(),/kingdom-plaza"|kingdom-roster|kingdom-history/);
+  await s.ui.act('refresh');
+  assert.match(s.ui.render(),/class="kingdom-targets"/);
+  assert.equal(s.ui.back(),true);
+  assert.match(s.ui.render(),/id="kingdom-plaza"/);
+
+  await s.ui.act('page',{page:'history'});
+  assert.match(s.ui.render(),/<h1 id="kingdom-section-title">공격·수비 기록<\/h1>.*Previous Opponent/s);
+  assert.doesNotMatch(s.ui.render(),/kingdom-plaza"|kingdom-roster|kingdom-targets/);
+  await s.ui.load({enter:true});
+  assert.match(s.ui.render(),/id="kingdom-plaza"/);
 });
 test('ore sync updates counters without replacing the roaming plaza, and stops when hidden from the page',async()=>{
   const s=setup();s.status.kingdom={id:'kingdom',name:'Our kingdom',character_ids:['hero'],team:[s.member]};
@@ -167,7 +203,29 @@ test('ore sync updates counters without replacing the roaming plaza, and stops w
   const tick=[...s.timers.values()][0];tick();await Promise.resolve();await Promise.resolve();await Promise.resolve();
   assert.equal(s.calls.at(-1).name,'kingdom_collect_ore');assert.equal(nodes['kingdom-ore-value'].textContent,'1');
   assert.equal(s.renderCount(),renders,'production must not restart plaza animation');
-  delete nodes['kingdom-plaza'];tick();assert.equal(s.timers.size,0);
+  delete nodes['kingdom-ore-value'];tick();assert.equal(s.timers.size,0);
+});
+test('ore production enables invasion on the target page without the plaza',async()=>{
+  const s=setup();
+  const now=s.time();
+  s.status.kingdom={name:'Crystal Team',character_ids:['hero']};
+  s.status.targets=[{id:'enemy',name:'Enemy Kingdom',team:[s.member],power:1200}];
+  s.status.ore={established:true,balance:'999',server_now:new Date(now).toISOString(),accrued_at:new Date(now).toISOString()};
+  await s.ui.load();
+  await s.ui.act('page',{page:'targets'});
+  assert.match(s.ui.render(),/data-real-eligible disabled/);
+  const value={},warning={hidden:false},start={disabled:true};
+  s.document.getElementById=id=>({'kingdom-ore-value':value,'kingdom-ore-warning':warning})[id];
+  s.document.querySelectorAll=()=>[start];
+  s.response({established:true,balance:'1000',server_now:new Date(now+10000).toISOString(),accrued_at:new Date(now+10000).toISOString()});
+  s.setTime(now+10000);
+  [...s.timers.values()][0]();
+  assert.equal(value.textContent,'1,000');
+  assert.equal(warning.hidden,true);
+  assert.equal(start.disabled,false);
+  assert.equal(s.calls.at(-1).name,'kingdom_collect_ore');
+  await Promise.resolve();
+  s.ui.dispose();
 });
 test('deployed characters use current roster vitals and their displayed powers sum beside the team name',async()=>{
   const s=setup();
@@ -178,6 +236,7 @@ test('deployed characters use current roster vitals and their displayed powers s
   s.status.kingdom={name:'Crystal Team',character_ids:['first','second','third'],
     power:3,team:[first,second,third].map(c=>({...c,hp:c.hp_max,mp:c.mp_max,power:1}))};
   await s.ui.load();
+  await s.ui.act('page',{page:'team'});
   const summary=s.ui.render().split('class="panel kingdom-summary"')[1].split('</section>')[0];
   assert.match(summary,/<b>Crystal Team<\/b><span class="kingdom-team-power">팀 전투력 <strong>6,400<\/strong>/);
   assert.match(summary,/<b>First<\/b>.*?HP 0\/4 · MP 0\/1.*?전투력 1,000.*?<b>Second<\/b>.*?HP 2\/4 · MP 1\/1.*?전투력 2,000.*?<b>Third<\/b>.*?HP 3\/4 · MP 1\/1.*?전투력 3,400/s);
@@ -203,6 +262,25 @@ test('automatic replay moves only the indicated turn and applies vitals on conta
   assert.equal(frame(2680).event.slot,1);
   assert.equal(a.hp,4);
   assert.equal(s.api.autoFrame(battle,200,true).teams[1][0].hp,2);
+});
+test('automatic siege shows each kingdom banner without a countdown or placement instructions',async()=>{
+  const s=setup();
+  const start=s.time();
+  const battle={id:'banners',mode:'real',state:'active',started_at:new Date(start).toISOString(),
+    expires_at:new Date(start+2200).toISOString(),attacker:[s.member],defender:[s.member],
+    attacker_name:'<Crystal>',attacker_flag_id:2,defender_name:'Moon & Mint',defender_flag_id:10,
+    events:[{at:1100,side:1,slot:0,target_side:2,target:0,skill:'slash',damage:4,mp:0,hp:0}]};
+  s.status.battle=battle;
+  await s.ui.load();
+  const markup=s.ui.render();
+  const sides=[...markup.matchAll(/class="kingdom-team-banner">(.*?)<\/div>/g)].map(match=>match[1]);
+  assert.equal(sides.length,2);
+  assert.match(sides[0],/data-color="violet".*data-emblem="star".*<strong>&lt;Crystal&gt;<\/strong>/);
+  assert.match(sides[1],/data-color="mint".*data-emblem="crown".*<strong>Moon &amp; Mint<\/strong>/);
+  assert.doesNotMatch(markup,/kingdom-clock|role="timer"|공격대|수비대|배치 순서/);
+  s.setTime(start+1100);
+  assert.match(s.ui.render(),/class="kingdom-feedback" role="status">.*연속 베기/);
+  s.ui.dispose();
 });
 test('siege audio follows the actor, victim and landing once per replay phase',async()=>{
   const s=setup();
@@ -277,6 +355,8 @@ test('an administrator can test at the limit without sending a settlement or syn
   await s.ui.load();
   let markup=s.ui.render();
   assert.match(markup,/plaza-3\.png/);
+  await s.ui.act('page',{page:'targets'});
+  markup=s.ui.render();
   assert.match(markup,/data-mode="test"/);
   assert.doesNotMatch(markup,/data-mode="real"/);
   const active={mode:'test',state:'active',server_now:started,started_at:started,
