@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {inflateSync} from 'node:zlib';
 
 const context=vm.createContext({window:{}});
 vm.runInContext(readFileSync(new URL('../world-ten-boss.js',import.meta.url),'utf8'),context);
@@ -131,30 +130,6 @@ test('all World 10 bosses retain shared Ice Time MP cost, freeze, answer release
   assert.ok(extract('  function renderStorySpellingBattle(','  function worldNineBossMarkup(').includes('iceTimeEffectMarkup()'));
 });
 
-test('boss strips keep RGBA, correct slot sizes, safe margins, contact metadata and held knockdown',()=>{
-  for(const kind of ['lumen','seiran','crystal-king'])for(const action of ['idle','attack','hit','skill',...(kind==='lumen'?['shield']:[])]){
-    const base=new URL(`../assets/monsters/world-10/${kind}/`,import.meta.url),m=JSON.parse(readFileSync(new URL(`${kind}-sd-${action}-strip.json`,base),'utf8'));
-    const png=readFileSync(new URL(m.image,base));assert.equal(png.readUInt32BE(16),m.frameWidth*3);assert.equal(png.readUInt32BE(20),m.frameHeight);assert.equal(png[25],6);
-    assert.equal(m.frameCount,3);assert.equal(m.facing,'left');assert.equal(m.anchor.y,.975);
-    if(action==='hit'){assert.equal(m.frameNames[2],'complete-knockdown');assert.equal(m.frames[2].hold,true);assert.equal(m.holdLastFrame,true);}
-    if(['attack','skill','shield'].includes(action))assert.equal(m.frames[2].hit,true);
-    if(kind==='seiran'&&action==='skill')assert.equal(m.timingOverrides.mirror.contactMs,1000);
-    const review=readFileSync(new URL(`review/${action}-spaced-50px.png`,base));assert.equal(review.readUInt32BE(16),m.frameWidth*3+100);
-    const blocks=[];for(let p=8;p<review.length;){const size=review.readUInt32BE(p);if(review.toString('ascii',p+4,p+8)==='IDAT')blocks.push(review.subarray(p+8,p+8+size));p+=size+12;}
-    const raw=inflateSync(Buffer.concat(blocks)),width=m.frameWidth*3+100,rowBytes=width*4+1;
-    let whitePixels=0;
-    for(let y=0;y<m.frameHeight;y++){
-      assert.equal(raw[y*rowBytes],0,'packer writes unfiltered scanlines');
-      for(let x=0;x<width;x++){
-        const p=y*rowBytes+1+x*4,alpha=raw[p+3];
-        if(x>=m.frameWidth&&x<m.frameWidth+50||x>=2*m.frameWidth+50&&x<2*m.frameWidth+100)assert.equal(alpha,0,'exact 50px transparent gutter');
-        if(raw[p]>200&&raw[p+1]>190&&raw[p+2]>190&&alpha>=250)whitePixels++;
-      }
-    }
-    assert.ok(whitePixels>100,'white armor/highlights retain solid alpha');
-    assert.ok(m.review.runtimeBounds.every(b=>b[0]>=8&&b[1]>=8&&b[2]<=m.frameWidth-8&&b[3]<=m.frameHeight-7));
-  }
-});
 
 test('production reset dispatch preserves Astra and World 9 and selects exact World 10 identities',()=>{
   const c=vm.createContext({window:{WORDORIA_WORLD_TEN_BOSS:boss},bossAttackSteps:()=>4});

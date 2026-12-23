@@ -7,7 +7,7 @@ const gameSource=readFileSync(new URL('../crystal-game.js',import.meta.url),'utf
 const appearanceSource=gameSource.slice(gameSource.indexOf('  function sdHeroClasses('),gameSource.indexOf('  function hallOfFameMarkup('));
 const equipmentSource=gameSource.slice(gameSource.indexOf('  const slotFor ='),gameSource.indexOf('  function portrait('));
 function setup(account=true){
-  const calls=[],timers=new Map(),sync=[],toasts=[];let id=0,renders=0,now=Date.now();
+  const calls=[],timers=new Map(),sync=[],toasts=[],audio=[];let id=0,renders=0,now=Date.now();
   class TestDate extends Date { static now(){return now;} }
   const context=vm.createContext({console,Date:TestDate,document:{getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[]},
     setInterval:fn=>{timers.set(++id,fn);return id;},clearInterval:id=>timers.delete(id),
@@ -20,8 +20,8 @@ function setup(account=true){
   const status={balance:1000,remaining:3,kingdom:null,roster:[member],targets:[],history:[],battle:null};
   let response=status;
   const host={account:()=>account,rpc:async(name,args)=>{calls.push({name,args});return typeof response==='function'?response(name,args):response;},
-    render(){renders++;},sync:data=>sync.push(data),toast:t=>toasts.push(t),portrait:()=>'',sprite:context.kingdomHeroMarkup,reducedMotion:()=>true};
-  return {api:context.WORDORIA_KINGDOM,ui:context.WORDORIA_KINGDOM.create(host),calls,timers,sync,toasts,member,status,characters:context.characters,
+    render(){renders++;},sync:data=>sync.push(data),toast:t=>toasts.push(t),portrait:()=>'',sprite:context.kingdomHeroMarkup,reducedMotion:()=>true,audio:id=>audio.push(id)};
+  return {api:context.WORDORIA_KINGDOM,ui:context.WORDORIA_KINGDOM.create(host),calls,timers,sync,toasts,audio,member,status,characters:context.characters,
     response:value=>{response=value;},document:context.document,renderCount:()=>renders,time:()=>now,setTime:value=>{now=value;}};
 }
 test('loot spans 10–300, increases with margin and never exceeds available crystals',()=>{
@@ -203,6 +203,69 @@ test('automatic replay moves only the indicated turn and applies vitals on conta
   assert.equal(frame(2680).event.slot,1);
   assert.equal(a.hp,4);
   assert.equal(s.api.autoFrame(battle,200,true).teams[1][0].hp,2);
+});
+test('siege audio follows the actor, victim and landing once per replay phase',async()=>{
+  const s=setup();
+  const origin=s.time();
+  const victim={...s.member,id:'enemy',class:'sniper',avatar_variant:'female'};
+  const battle={id:'siege',state:'active',started_at:new Date(origin).toISOString(),
+    expires_at:new Date(origin+30000).toISOString(),attacker:[s.member],defender:[victim],events:[
+      {at:0,side:2,slot:0,target_side:1,target:0,damage:0,skill:'frozen',mp:1,hp:4},
+      {at:1100,side:1,slot:0,target_side:2,target:0,damage:4,skill:'slash',mp:0,hp:0}
+    ]};
+  s.response(battle);
+  await s.ui.act('start',{id:'enemy-kingdom'});
+  const tick=ms=>{
+    s.setTime(origin+ms);
+    for(const callback of s.timers.values()) callback();
+  };
+  tick(0); tick(200);
+  assert.deepEqual(s.audio,[]);
+  tick(1100); tick(1250);
+  assert.deepEqual(s.audio,['SIEGE_ATTACK_WARRIOR']);
+  tick(1300);
+  assert.deepEqual(s.audio,['SIEGE_ATTACK_WARRIOR','SIEGE_HIT_SNIPER_FEMALE']);
+  assert.match(s.ui.render(),/kingdom-fighter down hurt/);
+  tick(1380); tick(1390);
+  assert.deepEqual(s.audio,['SIEGE_ATTACK_WARRIOR','SIEGE_HIT_SNIPER_FEMALE','SIEGE_FALL']);
+  assert.doesNotMatch(s.ui.render(),/kingdom-fighter down hurt/);
+  s.response({...s.status,battle});
+  await s.ui.load();
+  tick(1390);
+  assert.equal(s.audio.length,3);
+  s.ui.dispose();
+});
+test('each siege attack and voice has a distinct packaged WAV',()=>{
+  const {events}=JSON.parse(readFileSync(new URL('../assets/audio/config/audio-manifest.json',import.meta.url)));
+  const jobs=['WARRIOR','MAGE','PUGILIST','RANGER','SNIPER','BARD'];
+  const ids=['SIEGE_FALL',...jobs.flatMap(job=>[
+    `SIEGE_ATTACK_${job}`,`SIEGE_HIT_${job}_MALE`,`SIEGE_HIT_${job}_FEMALE`
+  ])];
+  const paths=ids.map(id=>events[id].sources[0]);
+  assert.equal(new Set(paths).size,ids.length);
+  for(const path of paths){
+    const wav=readFileSync(new URL('../'+path,import.meta.url));
+    assert.equal(wav.toString('ascii',0,4),'RIFF');
+    assert.equal(wav.toString('ascii',8,12),'WAVE');
+    assert.ok(wav.length>44);
+  }
+});
+test('a final quiz answer shows the defender fall before displaying the result',async()=>{
+  const s=setup();
+  const secondAttacker={...s.member,id:'second'};
+  const defender={...s.member,id:'enemy',class:'ranger',avatar_variant:'male'};
+  const battle={id:'quiz',state:'active',turn:1,expires_at:new Date(s.time()+30000).toISOString(),
+    attacker:[s.member,secondAttacker],defender:[defender],defender_name:'Enemy'};
+  s.response(battle);
+  await s.ui.act('start',{id:'enemy-kingdom'});
+  s.response({...battle,state:'won',feedback:{correct:true,damage:4,target:0}});
+  const answer=s.ui.act('answer',{index:0});
+  for(let step=0;step<10 && s.audio.length<3;step++) await Promise.resolve();
+  assert.deepEqual(s.audio,['SIEGE_ATTACK_WARRIOR','SIEGE_HIT_RANGER_MALE','SIEGE_FALL']);
+  assert.match(s.ui.render(),/kingdom-fighter down/);
+  assert.doesNotMatch(s.ui.render(),/kingdom-result/);
+  await answer;
+  assert.match(s.ui.render(),/kingdom-result/);
 });
 test('an administrator can test at the limit without sending a settlement or syncing results',async()=>{
   const s=setup();

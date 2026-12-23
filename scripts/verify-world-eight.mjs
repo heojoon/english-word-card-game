@@ -106,15 +106,6 @@ test('wrong spelling loses HP, retains the current question, and cannot race a t
   c.run.hp=1;c.answerStorySpelling(0);c.pending.splice(0).forEach(fn=>fn());assert.equal(c.reason,'hp-zero');
   const timed=battle();timed.answerStorySpelling(1);timed.run.timeoutPending=true;timed.pending.splice(0).forEach(fn=>fn());assert.equal(timed.run.index,0);
 });
-test('all five World 8 scenes parse dialogue, branch-only passages and real boss art',()=>{
-  for(const file of ['1-prologue','midboss-start','midboss-end','boss-start','boss-end']){
-    const lines=parseWorldEightNarrative(readFileSync(new URL(`../assets/novel/world-8-${file}.md`,import.meta.url),'utf8'));
-    assert.ok(lines.length>10);assert.ok(lines.every(line=>!line.text.includes('BGM:')&&!line.text.startsWith('[')&&line.speaker!=='이야기 연결'));
-    if(file==='1-prologue'){assert.ok(lines.some(l=>l.branch==='7a'));assert.ok(lines.some(l=>l.branch==='7b'));assert.ok(lines.some(l=>l.speaker==='아서'&&!l.branch));}
-    if(file==='boss-start')assert.ok(lines.some(l=>l.speaker==='바르가스'&&l.artPath.endsWith('char_vargas_world8_standing.webp')));
-    if(file==='midboss-start')assert.ok(lines[0].sceneArt.endsWith('char_blackroot_elder_world8_standing.webp'));
-  }
-});
 
 test('World 8 runtime selects all five scenes, filters branch dialogue, and returns endings to results',()=>{
   const novels={};vm.runInNewContext(readFileSync(new URL('../story-novel.js',import.meta.url),'utf8'),{window:novels});

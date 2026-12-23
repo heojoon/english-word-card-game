@@ -4,6 +4,7 @@
   const DAILY_LIMIT = 3;
   const INVASION_ORE = 1000n;
   const AUTO_LIMIT_MS = 30000;
+  const knockdownDelay = reduced => reduced ? 80 : 160;
   const AUTO_SKILLS = {
     attack:'기본 공격', slash:'연속 베기', ice:'아이스 타임', frozen:'빙결 · 행동 불가',
     fist:'폭렬권', fire:'파이어 애로우', snipe:'데드아이즈', aria:'치유의 아리아'
@@ -23,6 +24,18 @@
   }
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const labels = {warrior:'전사',mage:'마법사',pugilist:'권투사',ranger:'궁수',sniper:'스나이퍼',bard:'은유시인'};
+  const FALL_AUDIO = 'SIEGE_FALL';
+  function siegeCue(action, character, variant) {
+    const job = character?.class;
+    if (!Object.hasOwn(labels, job)) return null;
+    const prefix = `SIEGE_${action}_${job.toUpperCase()}`;
+    return action === 'HIT' ? `${prefix}_${variant === 'female' ? 'FEMALE' : 'MALE'}` : prefix;
+  }
+  const siegeAudio = [FALL_AUDIO, ...Object.keys(labels).flatMap(job => [
+    siegeCue('ATTACK', {class:job}),
+    siegeCue('HIT', {class:job}, 'male'),
+    siegeCue('HIT', {class:job}, 'female')
+  ])];
   const flagColors = [
     ['violet','수정빛'], ['mint','물결빛'], ['blue','달빛'], ['rose','장밋빛'], ['gold','새벽빛']
   ];
@@ -76,12 +89,16 @@
       event = turn;
       phase = age<contact?'windup':age<contact+360?'impact':'';
     }
-    return {teams,event,phase};
+    const landed = phase==='impact' && event.damage>0 && event.hp<=0 &&
+      elapsed-event.at>=contact+knockdownDelay(reduced);
+    return {teams,event,phase,landed};
   }
   function create(host) {
     let status = null, error = '', busy = false, draft = [], name = '', flagId = 0, editing = false;
     let battle = null, feedback = null, clock = 0, requestVersion = 0, clockOffset = 0;
     let frameKey = '', autoRetryAt = 0;
+    let audioBattle = '', audioPrepared = false;
+    const playedAudio = new Set();
     let oreClock = 0, oreReceivedAt = 0, oreBusy = false, oreRetryAt = 0;
     const call = (name, args = {}) => host.rpc(name, args);
     const readFlag = () => Number(document.querySelector('input[name="kingdom-flag"]:checked')?.value ?? flagId);
@@ -95,6 +112,34 @@
       catch { return text || '왕국에 연결하지 못했어요. 다시 시도해 주세요.'; }
     };
     function stopClock() { clearInterval(clock); clock = 0; }
+    function prepareAudio() {
+      if (audioPrepared) return;
+      audioPrepared = true;
+      host.preloadAudio?.(siegeAudio);
+    }
+    function playAudio(id) {
+      if (id && !document.hidden) host.audio?.(id);
+    }
+    function fighterCue(action, character) {
+      playAudio(siegeCue(action, character, host.variant?.(character) ?? character?.avatar_variant));
+    }
+    function playAutoCue(event, phase, landed, teams) {
+      if (!phase) return;
+      const cue = `${event.at}/${landed ? 'landed' : phase}`;
+      if (playedAudio.has(cue)) return;
+      playedAudio.add(cue);
+      if (phase==='windup' && event.skill!=='frozen') {
+        fighterCue('ATTACK', teams[event.side-1][event.slot]);
+      } else if (phase==='impact' && event.damage>0) {
+        const contactCue = `${event.at}/impact`;
+        if (!landed || !playedAudio.has(contactCue)) {
+          playedAudio.add(contactCue);
+          fighterCue('HIT', teams[event.target_side-1][event.target]);
+          host.feedback?.(event.side===1);
+        }
+        if (landed) playAudio(FALL_AUDIO);
+      }
+    }
     function stopOreClock() { clearInterval(oreClock); oreClock = 0; }
     function acceptOre(ore) {
       if (!status || !ore?.established) return;
@@ -139,11 +184,11 @@
         frameKey = '';
         clock = setInterval(() => {
           const time = elapsed();
-          const {event,phase} = autoFrame(battle,time,host.reducedMotion());
-          const key = `${event?.at ?? -1}/${phase}`;
+          const {teams,event,phase,landed} = autoFrame(battle,time,host.reducedMotion());
+          const key = `${event?.at ?? -1}/${phase}/${landed}`;
           if (key!==frameKey) {
             frameKey = key;
-            if (phase==='impact' && event?.damage) host.feedback?.(event.side===1);
+            playAutoCue(event,phase,landed,teams);
             host.render();
           }
           const el = document.getElementById('kingdom-clock');
@@ -171,6 +216,14 @@
       if (!next) return;
       if (next.server_now) clockOffset = Date.parse(next.server_now) - Date.now();
       battle = next;
+      if (active()) {
+        prepareAudio();
+        const identity = next.id || next.started_at;
+        if (audioBattle !== identity) {
+          audioBattle = identity;
+          playedAudio.clear();
+        }
+      }
       startClock();
     }
     async function load() {
@@ -215,10 +268,12 @@
         </section><div class="kingdom-exchange-preview" aria-label="광석 교환 준비 중"><span>모은 광석으로 더 큰 모험을 준비하세요.</span><div><button type="button" disabled>광석 → 크리스탈 · 준비 중</button><button type="button" disabled>크리스탈로 광석 구매 · 준비 중</button></div></div>`;
     }
     function fighter(c, side, index) {
-      const reacting = feedback?.phase === 'impact' && (feedback.correct ? side === 'defender' : side === 'attacker') && feedback.target === index;
+      const target = feedback && (feedback.correct ? side === 'defender' : side === 'attacker') && feedback.target === index;
+      const reacting = target && feedback.phase === 'impact' && feedback.damage > 0;
+      const hp = target && feedback.phase !== 'attack' ? feedback.targetHp : c.hp;
       const attacking = feedback?.phase === 'attack' && c.hp > 0 && (feedback.correct ? side === 'attacker' : side === 'defender');
       // Reuse the exact class/variant sprite selectors already shipped by the game.
-      return `<div class="kingdom-fighter ${c.hp<=0?'down':''} ${reacting?'hurt':''} ${attacking?'hit':''}"><div class="arena kingdom-sprite-arena ${attacking?'hit':''} ${reacting||c.hp<=0?'wrong':''}">${host.sprite(c)}</div><b>${esc(c.name)}</b><small>HP ${c.hp}/${c.hp_max} · MP ${c.mp}/${c.mp_max}</small><progress aria-label="${esc(c.name)} HP" max="${c.hp_max}" value="${c.hp}"></progress></div>`;
+      return `<div class="kingdom-fighter ${hp<=0?'down':''} ${reacting?'hurt':''} ${attacking?'hit':''}"><div class="arena kingdom-sprite-arena ${attacking?'hit':''} ${reacting||hp<=0?'wrong':''}">${host.sprite(c)}</div><b>${esc(c.name)}</b><small>HP ${hp}/${c.hp_max} · MP ${c.mp}/${c.mp_max}</small><progress aria-label="${esc(c.name)} HP" max="${c.hp_max}" value="${hp}"></progress></div>`;
     }
     function battleMarkup() {
       if (isAuto()) return autoBattleMarkup();
@@ -226,14 +281,14 @@
       if (done) return `<section class="panel kingdom-result"><div class="eyebrow">KINGDOM INVASION</div><h1>${battle.state==='won'?'침략 성공!':'침략 실패'}</h1><p>${esc(battle.defender_name)} 공략 결과</p><strong class="kingdom-loot">◆ ${battle.loot || 0}</strong><p>승리 점수 ${battle.score || 0}점 · 정답 ${battle.correct}/${battle.answered}</p><p>${battle.state==='won'?'참가 캐릭터의 HP·MP가 모두 회복되었어요.':'참가 캐릭터의 HP·MP가 입장 당시의 절반이 되었어요.'}</p><div class="kingdom-roster">${battle.attacker.map(c=>member(c)).join('')}</div><button class="primary" data-action="kingdom-result" ${busy?'disabled':''}>내 왕국으로</button></section>`;
       return `<div class="kingdom-battle-heading"><div><div class="eyebrow">KINGDOM INVASION</div><h1>${esc(battle.defender_name)}</h1></div><strong id="kingdom-clock" role="timer">${remaining()}초</strong></div><section class="kingdom-battle" aria-label="왕국 전투" style="${siegeImage(battle)}"><div class="kingdom-side">${battle.attacker.map((c,i)=>fighter(c,'attacker',i)).join('')}</div><span class="kingdom-versus">VS</span><div class="kingdom-side kingdom-enemies">${battle.defender.map((c,i)=>fighter(c,'defender',i)).join('')}</div></section><p class="kingdom-feedback" role="status">${feedback?(feedback.correct?`정답! 수비대에 ${feedback.damage} 피해`:`오답 · 아군이 ${feedback.damage} 피해`):'정답을 맞혀 수비대를 공격하세요.'}</p>${battle.charged?`<p class="kingdom-feedback">집중 공격 준비 · 다음 정답 피해 ×2</p>`:''}<div class="kingdom-skills">${battle.attacker.map((c,i)=>`<button class="secondary" data-action="kingdom-skill" data-index="${i}" ${busy||battle.charged||c.hp<=0||c.mp<1?'disabled':''}>${esc(c.name)} · 집중 공격 MP 1</button>`).join('')}</div><section class="question-card"><small>영어에 맞는 뜻을 골라 주세요 · 정답 ${battle.correct}회</small><h1>${esc(battle.question?.prompt || '')}</h1></section><div class="answers">${(battle.question?.choices || []).map((choice,i)=>`<button class="answer" data-action="kingdom-answer" data-index="${i}" ${busy||feedback?'disabled':''}><span>${i+1}</span>${esc(choice)}</button>`).join('')}</div><button class="text-btn" data-action="kingdom-forfeit" ${busy?'disabled':''}>침략 포기 · 실패 처리</button>`;
     }
-    function autoFighter(c, side, index, event, phase) {
+    function autoFighter(c, side, index, event, phase, landed) {
       const isActor = event?.side===side && event.slot===index;
       const impacted = phase==='impact' && event?.target_side===side && event.target===index;
       const attacking = phase==='windup' && isActor && event.skill!=='frozen';
       const hit = impacted && event.damage>0;
       const knockedOut = c.hp<=0;
       const impact = hit || knockedOut;
-      return `<div class="kingdom-fighter ${knockedOut?'down':''} ${isActor&&phase?'is-acting':''}" data-slot="${index+1}">
+      return `<div class="kingdom-fighter ${knockedOut?'down':''} ${hit&&!landed?'hurt':''} ${isActor&&phase?'is-acting':''}" data-slot="${index+1}">
         <div class="arena kingdom-sprite-arena ${impact?'wrong':attacking?'hit':''}">${host.sprite(c)}${impacted&&event.healing?`<span class="kingdom-hit-number healed">+${event.healing}</span>`:hit?`<span class="kingdom-hit-number">−${event.damage}</span>`:''}</div>
         <b>${esc(c.name)}</b><small>${knockedOut?'쓰러짐':`HP ${c.hp}/${c.hp_max} · MP ${c.mp}/${c.mp_max}`}</small>
         <progress aria-label="${esc(c.name)} HP" max="${c.hp_max}" value="${c.hp}"></progress></div>`;
@@ -248,12 +303,12 @@
           <div class="kingdom-roster">${battle.attacker.map(c=>member(c)).join('')}</div><button class="primary" data-action="kingdom-result" ${busy?'disabled':''}>내 왕국으로</button></section>`;
       }
       const time = elapsed();
-      const {teams,event,phase} = autoFrame(battle,time,host.reducedMotion());
+      const {teams,event,phase,landed} = autoFrame(battle,time,host.reducedMotion());
       const announce = event && phase ? `${esc(teams[event.side-1][event.slot].name)} · ${esc(AUTO_SKILLS[event.skill])}` : '배치 순서대로 번갈아 공격해요.';
       return `<div class="kingdom-battle-heading"><div><div class="eyebrow">${practice?'테스트 침략':'자동 침략'}</div><h1>${esc(battle.defender_name)}</h1></div><strong id="kingdom-clock" role="timer">${Math.max(0,Math.ceil((AUTO_LIMIT_MS-time)/1000))}초</strong></div>
         <div class="kingdom-auto-labels"><span>공격대</span><span>수비대</span></div>
         <section class="kingdom-battle kingdom-battle-auto" aria-label="자동 왕국 전투" data-skill="${phase?esc(event?.skill):''}" style="${siegeImage(battle)}">
-          <div class="kingdom-side">${teams[0].map((c,i)=>autoFighter(c,1,i,event,phase)).join('')}</div><span class="kingdom-versus" aria-hidden="true">VS</span><div class="kingdom-side kingdom-enemies">${teams[1].map((c,i)=>autoFighter(c,2,i,event,phase)).join('')}</div>
+          <div class="kingdom-side">${teams[0].map((c,i)=>autoFighter(c,1,i,event,phase,landed)).join('')}</div><span class="kingdom-versus" aria-hidden="true">VS</span><div class="kingdom-side kingdom-enemies">${teams[1].map((c,i)=>autoFighter(c,2,i,event,phase,landed)).join('')}</div>
         </section><p class="kingdom-feedback" role="status">${announce}</p>`;
     }
     function targetsMarkup() {
@@ -309,18 +364,34 @@
       try {
         if (action === 'save') { await call('kingdom_save',{p_name:name,p_character_ids:draft,p_flag_id:flagId || null}); editing = false; }
         if (action === 'start') {
+          prepareAudio();
           autoRetryAt = 0;
           accept(await call('kingdom_start_mode',{p_target_id:data.id,p_mode:data.mode||'real'}));
         }
         if (['answer','skill','forfeit','resume'].includes(action)) {
           const next = await call('kingdom_action',{p_battle_id:battle.id,p_turn:battle.turn,p_action:action,p_index:Number(data.index ?? 0)});
           if (action === 'answer' && next.feedback) {
-            feedback = {...next.feedback,phase:'attack'}; host.render();
-            await new Promise(resolve=>setTimeout(resolve,host.reducedMotion()?120:640));
+            stopClock();
+            const {correct,damage,target} = next.feedback;
+            const reduced = host.reducedMotion();
+            const attacking = correct ? battle.attacker : battle.defender;
+            const victim = (correct ? battle.defender : battle.attacker)[target];
+            const targetHp = Math.max(0,(victim?.hp ?? 0)-damage);
+            feedback = {...next.feedback,targetHp,phase:'attack'}; host.render();
+            const attackCues = new Set(attacking.filter(actor=>actor.hp>0).map(actor=>siegeCue('ATTACK',actor)));
+            for (const cue of attackCues) playAudio(cue);
+            await new Promise(resolve=>setTimeout(resolve,reduced?120:640));
+            feedback.phase = 'impact'; host.render();
+            if (damage>0) fighterCue('HIT', victim);
+            host.feedback?.(correct);
+            if (victim && victim.hp>0 && targetHp===0) {
+              await new Promise(resolve=>setTimeout(resolve,knockdownDelay(reduced)));
+              feedback.phase = 'landed'; host.render();
+              playAudio(FALL_AUDIO);
+            }
+            await new Promise(resolve=>setTimeout(resolve,reduced?160:900));
+            feedback = null;
             accept(next); host.sync(next);
-            feedback = {...next.feedback,phase:'impact'}; host.render();
-            host.feedback?.(next.feedback.correct);
-            await new Promise(resolve=>setTimeout(resolve,host.reducedMotion()?160:900)); feedback = null;
           } else { accept(next); host.sync(next); }
         }
       } catch (err) { error = message(err); }

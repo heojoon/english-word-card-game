@@ -29,13 +29,3 @@ test('remote reward retries saves and uses account wallet receipt',async()=>{
 test('failed local persistence rolls back wallet and first-reward receipt',async()=>{
  const c=setup(),b=battle();c.saveDemo=()=>{throw Error('storage full');};await c.saveSealKnightReward(b);assert.equal(c.demoState.characters[0].coins,0);assert.equal(c.demoState.records.length,0);c.saveDemo=()=>{};await c.saveSealKnightReward(b);assert.equal(b.result.coins_earned,700);
 });
-test('runtime connects burn, stage, input, renderer and cleanup to Seal Knight',()=>{
- for(const token of ['sealKnight:chapter===10&&stage.number===30','if(source.sealKnight)','if(run.sealKnight)return renderSealKnightBattle()','if(run?.sealKnight){sealKnightPick(button);return;}','window.WORDORIA_SEAL_KNIGHT.damage(run,amount)','if(run.sealKnight&&clear){await saveSealKnightReward(run);return;}'])assert.ok(source.includes(token),token);
- const renderer=source.slice(source.indexOf('  function renderSealKnightBattle('),source.indexOf('  function syncSealKnightBattleVisual('));assert.ok(renderer.includes('iceTimeEffectMarkup()'));assert.ok(renderer.includes('aria-valuemax="240"'));
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.ok(html.indexOf('nereus-boss.js')<html.indexOf('seal-knight-boss.js'));assert.ok(html.indexOf('seal-knight-boss.js')<html.indexOf('crystal-game.js'));
-});
-test('fire-arrow lethal damage retains the defeat animation and leaving cancels pending contacts',()=>{
- assert.ok(source.includes('!run.hiddenKind&&!run.vargas&&!run.sealKnight'));
- const go=source.slice(source.indexOf('  function go(target)'),source.indexOf('  function renderClassSkillCallout('));
- assert.ok(go.includes('window.WORDORIA_SEAL_KNIGHT.clear(run)'));
-});

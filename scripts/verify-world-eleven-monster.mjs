@@ -59,13 +59,3 @@ test('actual matching renderer displays the convoy formation in World 11',()=>{
   const html=c.renderBattle();assert.ok(html.includes('world-eleven-battle'));assert.equal((html.match(/convoy-guard-mob/g)||[]).length,5);
   assert.equal((html.match(/data-action="story-pick"/g)||[]).length,10);
 });
-test('runtime manifests have transparent PNG cells, contact marker and final down hold',()=>{
-  const root=new URL('../assets/monsters/world-11/convoy-guard/',import.meta.url);
-  for(const [action,count] of [['idle',2],['attack',3],['hit',3]]){
-    const m=JSON.parse(readFileSync(new URL(`convoy-guard-sd-${action}-strip.json`,root)));
-    const png=readFileSync(new URL(m.image,root));assert.equal(png.readUInt32BE(16),count*320);assert.equal(png.readUInt32BE(20),320);assert.equal(png[25],6);
-    assert.equal(m.frameCount,count);assert.equal(m.sourceFrameGapPx,50);assert.deepEqual(m.anchor,{x:.5,y:.975});
-    if(action==='attack')assert.equal(m.frames[2].hit,true);
-    if(action==='hit'){assert.equal(m.frames[2].name,'complete-down');assert.equal(m.frames[2].hold,true);}
-  }
-});

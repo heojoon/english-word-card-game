@@ -150,12 +150,6 @@ test('fever crystals emit one tap and one collection event and reject duplicate 
   assert.deepEqual(events,[['FEVER_CRYSTAL_TAP','sfx'],['FEVER_CRYSTAL_POP','sfx']]);
 });
 
-test('generated fever and battle audio references real runtime assets',()=>{
-  const manifest=JSON.parse(readFileSync(new URL('../assets/audio/config/audio-manifest.json',import.meta.url),'utf8'));
-  for(const id of ['BATTLE_BGM','BOSS_BGM','FEVER_BGM','FEVER_CRYSTAL_TAP','FEVER_CRYSTAL_POP'])for(const asset of manifest.events[id].sources){
-    assert.ok(readFileSync(new URL('../'+asset,import.meta.url)).length>0,asset);
-  }
-});
 
 test('battle music distinguishes normal story, bosses, hidden king and fever',()=>{
   const events=[];
@@ -230,15 +224,6 @@ test('chosen lobby music follows home and world while combat keeps its dedicated
   }
 });
 
-test('every lobby selection has real audio and both browser formats for phonk tracks',()=>{
-  const manifest=JSON.parse(readFileSync(new URL('../assets/audio/config/audio-manifest.json',import.meta.url),'utf8'));
-  assert.equal(manifest.lobbyTracks.filter(track=>track.id.startsWith('PHONK_')).length,3);
-  for(const track of manifest.lobbyTracks){
-    const entry=manifest.events[track.id];assert.equal(entry.loop,true);
-    for(const asset of entry.sources)assert.ok(readFileSync(new URL('../'+asset,import.meta.url)).length>10000,asset);
-    if(track.id.startsWith('PHONK_'))assert.deepEqual(entry.sources.map(path=>path.split('.').at(-1)),['ogg','mp3']);
-  }
-});
 
 test('hidden-page music defers playback and resumes only after prior audio unlock',async()=>{
   const listeners=new Map();

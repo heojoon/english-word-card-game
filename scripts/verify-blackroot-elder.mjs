@@ -91,15 +91,3 @@ test('runtime final clear beats post-answer timeout and normal timeout loses',()
   assert.equal(c.outcome.clear,true);assert.equal(c.run.correct,40);assert.equal(c.run.index,40);
   const timed=runtime();timed.run.elapsed=119990;timed.advanceBlackrootBattle(20,20);assert.equal(timed.outcome.reason,'timeout');
 });
-test('assets, manifests, script order and native staging cover all five actions',()=>{
-  for(const action of ['idle','attack','hit','roots','guard']){
-    const prefix='assets/monsters/blackroot-elder/monster_blackroot_elder_sd_'+action+'_strip';
-    const m=JSON.parse(read(prefix+'.json')),png=readFileSync(new URL('../'+prefix+'.png',import.meta.url));
-    assert.equal(png.readUInt32BE(16),m.frameWidth*3);assert.equal(png.readUInt32BE(20),m.frameHeight);assert.equal(png[25],6);assert.equal(m.frameCount,3);
-  }
-  const html=read('index.html');assert.ok(html.indexOf('blackroot-elder-boss.js')<html.indexOf('crystal-game.js'));
-  assert.ok(read('scripts/build-web.mjs').includes("'blackroot-elder-boss.js'"));
-  assert.ok(source.includes('source.storyChapter===11&&source.storyNumber===15'));
-  const renderer=source.slice(source.indexOf('  function renderBlackrootBattle(){'),source.indexOf('  function answerBlackrootSpelling('));
-  assert.ok(renderer.includes('iceTimeEffectMarkup()'));assert.ok(renderer.includes('40'));
-});

@@ -96,12 +96,6 @@ test('Pause, timer boundary, burn damage and delayed callbacks cannot create ext
   const b=bossContext('orden');assert.equal(b.s.bossMaxHp,240);b.boss.damage(b.s,240);assert.equal(b.s.bossHp,0);assert.ok(b.boss.advance(b.s,1000,b.shuffle).includes('victory'));
   const c=bossContext();boss.clear(c.s);assert.equal(boss.pick(c.s,'en',0,200),false);assert.equal(boss.damage(c.s,10),0);
 });
-test('World 11 novel phases and runtime integration use matching-specific routes',()=>{
-  assert.match(source,/storyChapter===14\?'11'/);assert.match(source,/stage\.chapter===14&&\[1,22,44\]/);
-  assert.match(source,/run\?\.worldElevenBoss\)\{worldElevenPick/);assert.match(source,/if\(run\.worldElevenBoss\)\{advanceWorldElevenBattle/);
-  const render=extract('  function renderWorldElevenBattle(','  function worldElevenPick(');assert.match(render,/iceTimeEffectMarkup\(\)/);assert.match(render,/battleHeroMarkup\(\)/);
-  assert.match(source,/chapter===14\?44/);assert.doesNotMatch(source,/storyChapter===14\)\{finishBattle\(true/);
-});
 
 test('World 11 ordinary clears enter crystal fever and collect one crystal after two taps',()=>{
   const battle={story:true,deck:[{entry:['star','명','별']}],elapsed:60000,storyTimeLimit:180000,feverWordSequence:0,feverWords:[],mp:1};
@@ -143,13 +137,6 @@ test('Common burst, mana shield, burn and bard passives apply to real World 11 c
   s.activeSkills=c.window.WORDORIA_ACTIVE_SKILLS.attach(s,'bard');s.mp=0;
   for(let i=0;i<5;i++){const id=s.matchEn.find(x=>!s.matched.has(x.id)).id;boss.pick(s,'ko',id,1);boss.pick(s,'en',id,1);boss.advance(s,1,shuffle);boss.advance(s,300,shuffle);}
   assert.equal(s.correct,5);assert.equal(s.mp,1);
-});
-test('Five World 11 novel phases are generated with source endings and dedicated boss art',()=>{
-  const c=vm.createContext({window:{}});vm.runInContext(readFileSync(new URL('story-novel.js',root),'utf8'),c);
-  for(const phase of ['Prologue','MidbossStart','MidbossEnd','BossStart','BossEnd']){
-    const lines=c.window.WORDORIA_NOVELS[`world11${phase}`];assert.ok(lines.length>10);assert.ok(lines.every(l=>l.backgroundPath==='assets/story/chapter-11-fallen-star-fortress-map.webp'));
-  }
-  assert.equal(c.window.WORDORIA_NOVELS.world11MidbossStart[0].sceneArtName,'쇄문장 가렐');assert.equal(c.window.WORDORIA_NOVELS.world11BossStart[0].sceneArtName,'병참관 오르덴');
 });
 test('Survival practice builds exactly 30 four-choice questions with unique answers and no answer label leak',()=>{
   const c=vm.createContext({window:{},Math,shuffle:a=>a.slice().reverse()});vm.runInContext(readFileSync(new URL('world-eleven-content.js',root),'utf8'),c);

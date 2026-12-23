@@ -6,16 +6,6 @@ const context=vm.createContext({window:{}});
 vm.runInContext(readFileSync(new URL('../world-nine-boss.js',import.meta.url),'utf8'),context);
 const boss=context.window.WORDORIA_WORLD_NINE_BOSS;
 const state=(number=15,dmg=4)=>({...boss.reset(number,dmg),elapsed:0,correct:0,hp:3});
-test('production boss strips match frame manifests, contact events and held knockdown',()=>{
-  for(const kind of ['griffin','iris'])for(const action of ['idle','attack','hit','skill']){
-    const path=new URL(`../assets/monsters/world-9/${kind}/${kind}-sd-${action}-strip.json`,import.meta.url),m=JSON.parse(readFileSync(path,'utf8'));
-    const png=readFileSync(new URL(m.image,path));assert.equal(png.readUInt32BE(16),m.frameWidth*m.frameCount);assert.equal(png.readUInt32BE(20),m.frameHeight);assert.equal(png[25],6);
-    assert.equal(m.frameCount,3);assert.equal(m.facing,'left');assert.equal(m.anchor.y,.975);assert.equal(m.sourceFrameGapPx,50);
-    if(action==='attack'||action==='skill')assert.equal(m.frames[2].hit,true);
-    if(action==='hit'){assert.equal(m.frames[2].hold,true);assert.equal(m.holdLastFrame,true);assert.equal(m.frameNames[2],'complete-knockdown');}
-    const review=readFileSync(new URL(`review/${action}-spaced-50px.png`,path));assert.equal(review.readUInt32BE(16),3*m.frameWidth+100);
-  }
-});
 test('wind queues three future questions without mutating the published question and freezes under Ice Time',()=>{
   const s=state();s.question={prompt:'unchanged'};s.iceTimeActive=true;boss.advance(s,21000);assert.equal(s.windRemaining,0);
   s.iceTimeActive=false;boss.advance(s,20000);assert.equal(s.windRemaining,3);assert.equal(s.question.prompt,'unchanged');

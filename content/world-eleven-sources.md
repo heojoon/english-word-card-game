@@ -31,7 +31,6 @@ CEFR 등급을 한국 학년과 일대일 대응시키지 않았다. 국내 공�
 ```bash
 node scripts/generate-world-eleven-content.mjs
 node scripts/generate-world-eleven-content.mjs --check
-node scripts/verify-world-eleven-content.mjs
 ```
 
-생성기는 저장된 원본과 배정으로 항상 동일한 `world-eleven-content.js`를 출력한다. `--check`는 파일을 수정하지 않고 최신 여부만 검사한다. 검증기는 각 수준의 44×30, 빈 값과 중복 정답, 출처 ID와 PDF 페이지, 원본/런타임의 완전 일치, 모든 편집 항목의 실제 배정을 확인한다. 이 검사는 교사 수업 검토나 사용자 외형 승인을 대체하지 않는다.
+생성기는 각 수준의 44×30, 빈 값과 중복 정답, 출처 ID와 PDF 페이지, 모든 편집 항목의 실제 배정을 검증하고 저장된 원본과 배정으로 항상 동일한 `world-eleven-content.js`를 출력한다. `--check`는 파일을 수정하지 않고 원본과 런타임의 일치 여부도 확인한다. 이 검사는 교사 수업 검토나 사용자 외형 승인을 대체하지 않는다.

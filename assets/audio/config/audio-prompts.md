@@ -26,6 +26,21 @@ Sound description: A gentle try-again cue with descending soft marimba, muted st
 
 ## SFX
 
+### Siege combat
+
+Sound generation uses dry, centered, non-looping one-shots for a child-friendly crystal-fantasy game. Keep each cue isolated and free of music, ambience, or dialogue.
+
+| Class | Attack sound | Wordless hit reaction |
+| --- | --- | --- |
+| Mage | Bright crystalline rising chime and soft magical flick | Soft, rounded breath |
+| Pugilist | Glove whoosh and compact padded thud | Forceful, clipped grunt |
+| Warrior | Silver sword swish with a clean metallic ring | Firm, low braced grunt |
+| Ranger | Wooden bowstring pluck and light arrow flutter | Light, breathy gasp |
+| Sniper | Mechanical clack and low, stylized crystal-bolt pop | Tight, dry restrained grunt |
+| Bard | Short fantasy harp pluck with a silver sparkle | Open, melodic gasp |
+
+Produce separate adult male and female wordless reactions for every class. The shared knockdown cue is a soft, rounded landing thud with a short cloth and leather rustle. Runtime files are cropped from the source reels, leveled, and exported as 24 kHz mono WAVs. Play the attack cue at windup, the victim's reaction at contact, and the landing cue as the final knockdown frame appears.
+
 ### Light punch attack
 
 Sound description: A fast airy fist whoosh with a small magical violet sparkle at release, no body impact. Style: stylized child-friendly fantasy combat. Duration: 0.35 seconds. Intensity: medium-light. Audio quality: mono-compatible, 48 kHz, dry, crisp, no clipping. Loop: no. Generate three subtly different takes.

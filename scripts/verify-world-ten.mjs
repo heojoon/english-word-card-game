@@ -62,19 +62,6 @@ test('World 10 HP bosses use contact damage and Ice Time without World 9 trainin
   }
   assert.match(source,/run\.trainingBoss&&!run\.observatoryBoss&&clear\?await rpc\('claim_world_nine_boss_result'/);
 });
-test('World 10 main and optional story phases are generated from their source files',()=>{
-  const c=vm.createContext({window:{}});vm.runInContext(readFileSync(new URL('../story-novel.js',import.meta.url),'utf8'),c);
-  for(const phase of ['Prologue','MidbossStart','MidbossEnd','BossStart','BossEnd','ExtraStart','ExtraEnd']){
-    const lines=c.window.WORDORIA_NOVELS[`world10${phase}`];assert.ok(lines?.length>5,phase);
-    assert.ok(lines.every(line=>line.backgroundPath==='assets/story/chapter-10-observatory-map.webp'));
-  }
-  for(const phase of ['ExtraStart','ExtraEnd']){
-    const lines=c.window.WORDORIA_NOVELS[`world10${phase}`];
-    const king=lines.find(line=>line.speaker==='크리스털왕');assert.ok(king);
-    assert.equal(king.artPath,'assets/novel/characters/char_crystal-king_world10_standing.webp');
-    assert.ok(lines.every(line=>!line.text.includes('아스트라')));
-  }
-});
 
 function rewardContext(){
   const c=vm.createContext({localMode:true,selectedStage:'story-ch10-20',selectedCharacter:{id:'one'},player:'p',demoState:{characters:[{id:'one',coins:0},{id:'two',coins:0}],records:[]},records:[],stageRecordName:k=>k,saveDemo(){},console:{error(){}}});

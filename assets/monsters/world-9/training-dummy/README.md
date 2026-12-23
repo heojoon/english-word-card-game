@@ -11,7 +11,7 @@
 - `animation-contract.json`: 동작·접촉·앵커·적용 범위. `review-validation.json`: 실제 원본 추출 위치와 배율.
 
 재조립: `python scripts/assemble-world-nine-training-dummy.py`.
-회귀 검증: `node --test scripts/verify-world-nine-monster.mjs`.
+회귀 검증: `node --test scripts/verify-story-monsters.mjs`.
 
 생성 원본은 요청한 1540px·50px 간격 대신 1254px 시트를 반환했다. 분리된 8개 실루엣을 개별 추출하고 공통 배율로 정규화했으며, 검수 시트에서 정확한 간격을 재구성했다. 원본을 수정하거나 흰 수련복의 알파를 지우지 않았다.
 

@@ -10,5 +10,5 @@
 - 서로 다른 원본 해상도는 첫 번째 서 있는 자세 높이를 기준으로 보정한다. 한 동작 안에서는 같은 배율을 사용하고 다운 자세를 별도로 키우지 않는다. 흰색 장갑과 렌즈를 색상으로 제거하지 않는다.
 
 재조립: `python scripts/assemble-world-ten-scout.py`.
-회귀 검증: `node --test scripts/verify-world-ten-monster.mjs`.
+회귀 검증: `node --test scripts/verify-story-monsters.mjs`.
 전투는 기존 Type C 문제·시간·보상, 접촉 피해·오답 재시도·일시정지·아이스 타임·모션 감소를 공유한다. 브라우저 검수는 요청 시 실행하며 기술 검수를 사용자 미술 승인으로 표시하지 않는다.

@@ -9,6 +9,158 @@
     "lobbyTrack": "PHONK_CRYSTAL_BGM"
   },
   "events": {
+    "SIEGE_ATTACK_MAGE": {
+      "category": "sfx",
+      "volume": 0.56,
+      "pitchVariation": 0.03,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_attack_mage_01.wav"
+      ]
+    },
+    "SIEGE_ATTACK_PUGILIST": {
+      "category": "sfx",
+      "volume": 0.56,
+      "pitchVariation": 0.03,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_attack_pugilist_01.wav"
+      ]
+    },
+    "SIEGE_ATTACK_WARRIOR": {
+      "category": "sfx",
+      "volume": 0.56,
+      "pitchVariation": 0.03,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_attack_warrior_01.wav"
+      ]
+    },
+    "SIEGE_ATTACK_RANGER": {
+      "category": "sfx",
+      "volume": 0.56,
+      "pitchVariation": 0.03,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_attack_ranger_01.wav"
+      ]
+    },
+    "SIEGE_ATTACK_SNIPER": {
+      "category": "sfx",
+      "volume": 0.56,
+      "pitchVariation": 0.03,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_attack_sniper_01.wav"
+      ]
+    },
+    "SIEGE_ATTACK_BARD": {
+      "category": "sfx",
+      "volume": 0.56,
+      "pitchVariation": 0.03,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_attack_bard_01.wav"
+      ]
+    },
+    "SIEGE_HIT_MAGE_MALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_mage_male_01.wav"
+      ]
+    },
+    "SIEGE_HIT_PUGILIST_MALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_pugilist_male_01.wav"
+      ]
+    },
+    "SIEGE_HIT_WARRIOR_MALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_warrior_male_01.wav"
+      ]
+    },
+    "SIEGE_HIT_RANGER_MALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_ranger_male_01.wav"
+      ]
+    },
+    "SIEGE_HIT_SNIPER_MALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_sniper_male_01.wav"
+      ]
+    },
+    "SIEGE_HIT_BARD_MALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_bard_male_01.wav"
+      ]
+    },
+    "SIEGE_HIT_MAGE_FEMALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_mage_female_01.wav"
+      ]
+    },
+    "SIEGE_HIT_PUGILIST_FEMALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_pugilist_female_01.wav"
+      ]
+    },
+    "SIEGE_HIT_WARRIOR_FEMALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_warrior_female_01.wav"
+      ]
+    },
+    "SIEGE_HIT_RANGER_FEMALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_ranger_female_01.wav"
+      ]
+    },
+    "SIEGE_HIT_SNIPER_FEMALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_sniper_female_01.wav"
+      ]
+    },
+    "SIEGE_HIT_BARD_FEMALE": {
+      "category": "sfx",
+      "volume": 0.64,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_hit_bard_female_01.wav"
+      ]
+    },
+    "SIEGE_FALL": {
+      "category": "sfx",
+      "volume": 0.48,
+      "pitchVariation": 0.02,
+      "sources": [
+        "assets/audio/sfx/siege/sfx_siege_fall_01.wav"
+      ]
+    },
     "FEVER_BGM": {
       "category": "bgm",
       "volume": 0.48,

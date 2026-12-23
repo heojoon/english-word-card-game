@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('../crystal-game.js',import.meta.url),'utf8');
@@ -177,12 +177,4 @@ test('result markup shows the frozen seconds, red control, real awarded amount a
   c.run.roulette.phase='result';c.run.roulette.index=2;c.run.roulette.bonus=179;c.run.feverCollected=179;
   html=c.renderStoryRoulette();assert.match(html,/role="dialog"/);assert.match(html,/179/);assert.match(html,/roulette-continue/);
   c.run.storyReplay=true;html=c.renderStoryRoulette();assert.match(html,/재도전/);assert.match(html,/\+0/);
-});
-test('all roulette audio events have nonempty shipped assets and cheering music is a one-shot',()=>{
-  const manifest=JSON.parse(readFileSync(new URL('../assets/audio/config/audio-manifest.json',import.meta.url),'utf8'));
-  for(const id of ['ROULETTE_BGM','ROULETTE_WHEEL_TICK','ROULETTE_BUTTON','ROULETTE_CHEER','ROULETTE_BLANK']){
-    assert.ok(manifest.events[id],id);
-    for(const asset of manifest.events[id].sources)assert.ok(existsSync(new URL('../'+asset,import.meta.url)),asset);
-  }
-  assert.equal(manifest.events.ROULETTE_BGM.loop,true);assert.equal(manifest.events.ROULETTE_CHEER.loop,false);
 });

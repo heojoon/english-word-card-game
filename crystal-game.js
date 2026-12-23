@@ -1297,7 +1297,10 @@
   const kingdom=window.WORDORIA_KINGDOM.create({
     account:()=>accountMode,rpc:async(name,args)=>{if((name==='kingdom_start_mode'&&args?.p_mode==='real')||name==='kingdom_status')await flushStoryVitals();return rpc(name,args);},toast,reducedMotion,
     render:()=>{if(page==='kingdom')render();},
-    feedback:correct=>{if(correct)emitAudio('FEVER_CRYSTAL_POP','sfx');document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:correct?'success':'error'}}));},
+    feedback:correct=>document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:correct?'success':'error'}})),
+    audio:id=>emitAudio(id,'sfx'),
+    preloadAudio:ids=>window.wordoriaSound?.preloadAudio(ids),
+    variant:variantOf,
     portrait:c=>portrait(characters.find(character=>character.id===c.id)||c),
     sprite:kingdomHeroMarkup,
     sync:data=>{

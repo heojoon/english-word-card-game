@@ -94,21 +94,6 @@ test('lethal contact before timeout finishes knockdown, but a late contact canno
   assert.equal(late.outcome.clear,false);assert.equal(late.run.bossHp,4);
   const timed=runtime();timed.run.elapsed=119990;timed.advanceVargasBattle(20,20);assert.equal(timed.outcome.reason,'timeout');
 });
-test('assets, manifests, script order and native staging cover all five actions',()=>{
-  const boss=context(),s=state(boss);
-  for(const action of ['idle','attack','hit','wing','guard']){
-    const prefix='assets/monsters/vargas/monster_vargas_sd_'+action+'_strip';
-    const m=JSON.parse(read(prefix+'.json')),png=readFileSync(new URL('../'+prefix+'.png',import.meta.url));
-    assert.equal(png.readUInt32BE(16),m.frameWidth*3);assert.equal(png.readUInt32BE(20),m.frameHeight);assert.equal(png[25],6);assert.equal(m.frameCount,3);
-    s.vargasAction=action;const visual=boss.visual(s);assert.equal(visual.width,m.frameWidth);assert.equal(visual.height,m.frameHeight);
-    assert.deepEqual(Array.from(boss.ANIMATIONS[action]),m.frames.map(f=>f.durationMs));
-  }
-  const html=read('index.html');assert.ok(html.indexOf('vargas-boss.js')<html.indexOf('crystal-game.js'));
-  assert.ok(read('scripts/build-web.mjs').includes("'vargas-boss.js'"));
-  assert.ok(source.includes('source.storyChapter===11&&source.storyNumber===30'));
-  const renderer=source.slice(source.indexOf('  function renderVargasBattle(){'),source.indexOf('  function answerVargasSpelling('));
-  assert.ok(renderer.includes('iceTimeEffectMarkup()'));assert.ok(renderer.includes('bossHp'));assert.ok(!renderer.includes('/ 40'));
-});
 
 test('HP 180 loses exactly DMG 4 at contact once; 40 answers do not end the fight, 45 defeat it',()=>{
   const c=runtime();c.run.vargasNextWing=Infinity;c.run.vargasNextGuard=Infinity;

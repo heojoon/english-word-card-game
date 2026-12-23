@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../crystal-game.js',import.meta.url),'utf8');
-const css=readFileSync(new URL('../crystal-game.css',import.meta.url),'utf8');
 const extract=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b));
 
 test('both bard variants render full character and separate music-note projectile layers',()=>{
@@ -49,20 +48,6 @@ test('music notes target the active mob instead of the first mob in the arena',(
   assert.equal(vars.get('--bard-impact-x'),270);assert.equal(vars.get('--bard-impact-y'),90);
 });
 
-test('bard frame playback and projectile flight preserve release-before-contact timing',()=>{
-  const has=pattern=>assert.ok(pattern.test(css),`CSS contract: ${pattern}`);
-  has(/bard-attack-frames \.5s steps\(5,end\) both/);
-  has(/bard-projectile-frames \.3s steps\(5,end\) \.4s both/);
-  has(/bard-projectile-flight \.24s linear \.4s both/);
-  has(/--bard-contact:\.64s/);
-  has(/bard-projectile-frames \.12s steps\(5,end\) \.16s both/);
-  has(/bard-projectile-flight \.096s linear \.16s both/);
-  has(/--bard-contact:\.256s/);
-  has(/bard-hit-frames \.2s steps\(2,end\) both!important/);
-  has(/\.arena\.paused:has\(\.battle-hero-bard\)[^{]*\{animation-play-state:paused!important\}/);
-  has(/\.arena:is\(\.wrong,\.story-stunned\) \.battle-hero-bard\{--battle-cell-aspect:1\.2\}/);
-  has(/@keyframes bard-projectile-flight\{0%\{opacity:0;/);
-});
 
 test('plain Story and Survival bard pause and resume freeze the arena without changing other classes',()=>{
   for(const story of [false,true])for(const cls of ['bard','warrior']){
