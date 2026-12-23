@@ -1235,10 +1235,9 @@
     return `<section class="character-gate"><header class="character-gate-heading character-choice-heading"><div><span class="eyebrow">CHOOSE YOUR HERO</span></div>${guestMode?'':'<button class="character-add-button" data-action="open-character-create" aria-label="캐릭터 추가" title="캐릭터 추가">＋</button>'}</header>${characterSelectMarkup()}</section>`;
   }
   let hallOfFameRows=null,hallOfFameLoading=false,hallOfFameError=false,hallOfFameLoadedAt=0,hallOfFameCategory='level';
-  function hallOfFameHeroMarkup(row){
-    const heroClass=row.character_class,variant=row.avatar_variant==='female'?'female':'male';
+  function sdHeroClasses(heroClass,variant,skinCode){
     const supported=['warrior','mage','pugilist','ranger','bard'].includes(heroClass)||(heroClass==='sniper'&&variant==='female');
-    if(!supported)return '<span class="hall-of-fame-unknown" aria-label="캐릭터 외형 준비 중">◇</span>';
+    if(!supported)return '';
     const skins={
       'warrior:male':['warrior_golden_radiance_skin'],
       'warrior:female':['warrior_female_golden_radiance_skin'],
@@ -1249,8 +1248,19 @@
       'ranger:female':['ranger_violet_crystal_skin'],
       'sniper:female':['sniper_snow_crystal_skin']
     };
-    const skin=skins[`${heroClass}:${variant}`]?.includes(row.skin_code)?` battle-skin-${row.skin_code}`:'';
-    return `<span class="battle-hero battle-hero-${heroClass} battle-hero-${variant}${skin}" aria-hidden="true"><span class="battle-sprite"></span></span>`;
+    const skin=skins[`${heroClass}:${variant}`]?.includes(skinCode)?` battle-skin-${skinCode}`:'';
+    return `battle-hero battle-hero-${heroClass} battle-hero-${variant}${skin}`;
+  }
+  function hallOfFameHeroMarkup(row){
+    const classes=sdHeroClasses(row.character_class,row.avatar_variant==='female'?'female':'male',row.skin_code);
+    if(!classes)return '<span class="hall-of-fame-unknown" aria-label="캐릭터 외형 준비 중">◇</span>';
+    return `<span class="${classes}" aria-hidden="true"><span class="battle-sprite"></span></span>`;
+  }
+  function kingdomHeroMarkup(c,plaza=false){
+    const character=plaza?characters.find(candidate=>candidate.id===c.id)||c:c;
+    const skinCode=plaza?itemById(equippedMap(character).skin)?.code:undefined;
+    const classes=sdHeroClasses(character.class,character.avatar_variant||variantOf(character),skinCode);
+    return classes?`<span class="${classes}" aria-hidden="true"><span class="battle-sprite"></span></span>`:'';
   }
   function hallOfFameMarkup(){
     const categories=[['level','레벨','성장한 만큼 빛나는 영웅','캐릭터 레벨 · 전체 기간'],['story','스토리','가장 멀리 떠난 모험가','최종 클리어 스테이지 순 · 전체 기간'],['survival','서바이벌','이번 주의 도전자','주간 누적 클리어 · 월~일 · 한국시간']];
@@ -1288,8 +1298,8 @@
     account:()=>accountMode,rpc:async(name,args)=>{if((name==='kingdom_start_mode'&&args?.p_mode==='real')||name==='kingdom_status')await flushStoryVitals();return rpc(name,args);},toast,reducedMotion,
     render:()=>{if(page==='kingdom')render();},
     feedback:correct=>{if(correct)emitAudio('FEVER_CRYSTAL_POP','sfx');document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:correct?'success':'error'}}));},
-    portrait:c=>portrait(c),
-    sprite:c=>`<div class="battle-hero battle-hero-${esc(c.class)} battle-hero-${esc(c.avatar_variant||'male')}"><span class="battle-sprite" aria-hidden="true"></span></div>`,
+    portrait:c=>portrait(characters.find(character=>character.id===c.id)||c),
+    sprite:kingdomHeroMarkup,
     sync:data=>{
       if(Number.isFinite(data.balance))accountCrystals=data.balance;
       const rows=data.roster||(data.state&&data.state!=='active'?data.attacker:[]);

@@ -12,6 +12,15 @@
     const plaza = Number.isInteger(id)&&id>=1&&id<=4?id:1;
     return `--kingdom-plaza-image:url('assets/environments/kingdom/plaza-${plaza}.png')`;
   }
+  const siegeThemes = ['sunstone','ivory','amethyst','garden','alpine','autumn','copper','moonstone','rainwashed','starlight'];
+  function siegeImage(battle) {
+    // Seed the selection from the battle so that re-rendering or resuming keeps its arena.
+    const seed = String(battle.id || battle.started_at || battle.expires_at || '');
+    let hash = 0;
+    for (const char of seed) hash = (Math.imul(hash,31) + char.charCodeAt(0)) | 0;
+    const theme = siegeThemes[(hash >>> 0) % siegeThemes.length];
+    return `--kingdom-siege-image:url('assets/environments/kingdom/siege/${theme}.jpg')`;
+  }
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const labels = {warrior:'전사',mage:'마법사',pugilist:'권투사',ranger:'궁수',sniper:'스나이퍼',bard:'은유시인'};
   const flagColors = [
@@ -34,24 +43,6 @@
     </fieldset>`;
   }
   const ORE_INTERVAL_MS = 10000;
-  // Existing transparent runtime assets only. Legacy attack sheets contribute their ready cell.
-  const PLAZA_SPRITES = Object.freeze({
-    warrior: {male:['warrior/char_warrior_male_sd_attack_strip.png',6,1,192,192],female:['warrior/char_warrior_female_babypink_sd_attack_strip.png',6,1,192,192]},
-    mage: {male:['mage/char_mage_male_sd_cast_full_strip.png',6,1,384,384],female:['mage/char_mage_female_sd_cast_full_strip.png',6,1,384,384]},
-    pugilist: {male:['pugilist/char_pugilist_male_sd_idle.png',1,1,192,192],female:['fighter/char_fighter_female_sd_idle.png',1,1,320,320]},
-    ranger: {male:['ranger/char_ranger_male_sd_idle.png',1,1,320,320],female:['ranger/char_ranger_female_sd_idle.png',1,1,320,320]},
-    sniper: {female:['sniper/char_sniper_female_sd_idle_strip.png',2,2,512,320]},
-    bard: {male:['bard/char_bard_male_sd_idle_strip.png',2,2,320,320],female:['bard/char_bard_female_sd_idle_strip.png',2,2,320,320]}
-  });
-  // Hold the last cell of the matching shipped hit strip while a member has zero HP.
-  const PLAZA_KNOCKDOWNS = Object.freeze({
-    warrior: {male:['warrior/char_warrior_male_sd_knockdown_strip.png',6,0,192,192],female:['warrior/char_warrior_female_babypink_sd_knockdown_strip.png',3,0,724,724]},
-    mage: {male:['mage/char_mage_male_sd_hit_strip.png',3,0,320,320],female:['mage/char_mage_female_sd_hit_strip.png',3,0,320,320]},
-    pugilist: {male:['fighter/char_fighter_male_sd_hit_strip.png',3,0,320,320],female:['fighter/char_fighter_female_sd_hit_strip.png',3,0,320,320]},
-    ranger: {male:['ranger/char_ranger_male_sd_hit_strip.png',3,0,320,320],female:['ranger/char_ranger_female_sd_hit_strip.png',3,0,320,320]},
-    sniper: {female:['sniper/char_sniper_female_sd_hit_strip.png',3,0,512,320]},
-    bard: {male:['bard/char_bard_male_sd_hit_strip.png',3,0,384,320],female:['bard/char_bard_female_sd_hit_strip.png',3,0,384,320]}
-  });
   function plazaRoute(id, index = 0) {
     let seed = Array.from(String(id)).reduce((n,ch)=>(Math.imul(n,31)+ch.charCodeAt(0))>>>0,7919+index*101);
     const next = () => { seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; };
@@ -214,11 +205,11 @@
           <div class="kingdom-plaza-title"><h2>왕국 광장</h2></div>
           <div class="kingdom-plaza-walkable" data-plaza-layer="characters">${team.map((c,index)=>{
             const down = c.hp === 0;
-            const spec = (down?PLAZA_KNOCKDOWNS:PLAZA_SPRITES)[c.class]?.[c.avatar_variant||'male'];
-            if (!spec) return `<span class="plaza-missing">${esc(c.name)} · ${down?'쓰러짐':'SD 준비 중'}</span>`;
+            const art = host.sprite(c,true);
+            if (!art) return `<span class="plaza-missing">${esc(c.name)} · ${down?'쓰러짐':'SD 준비 중'}</span>`;
             const route = plazaRoute(c.id,index);
             const variables = route.points.map((p,i)=>`--x${i}:${p.x}%;--y${i}:${p.y}%;--face${i}:${route.points[(i+1)%4].x<p.x?-1:1}`).join(';');
-            return `<div class="kingdom-plaza-actor${down?' is-down':''}" data-character-id="${esc(c.id)}" style="${variables};--down-x:${(index+1)*100/(team.length+1)}%;--route-duration:${route.duration}s;--route-delay:${route.delay}s;z-index:${index+2}"><span class="plaza-character-shadow" aria-hidden="true"></span><span class="plaza-character-facing"><span class="plaza-character-body"><span class="plaza-character-art ${spec[2]>1?'has-idle-strip':''}" aria-hidden="true" style="background-image:url('assets/characters/${spec[0]}');background-size:${spec[1]*100}% 100%;width:${104*spec[3]/spec[4]}px;margin-left:${-52*spec[3]/spec[4]}px"></span></span></span><span class="plaza-character-name">${esc(c.name)}${down?' · 쓰러짐':''}</span></div>`;
+            return `<div class="kingdom-plaza-actor${down?' is-down':''}" data-character-id="${esc(c.id)}" style="${variables};--down-x:${(index+1)*100/(team.length+1)}%;--route-duration:${route.duration}s;--route-delay:${route.delay}s;z-index:${index+2}"><span class="plaza-character-shadow" aria-hidden="true"></span><span class="plaza-character-facing"><span class="arena plaza-character-body${down?' wrong':''}">${art}</span></span><span class="plaza-character-name">${esc(c.name)}${down?' · 쓰러짐':''}</span></div>`;
           }).join('')}</div>
           <div class="kingdom-plaza-foreground" data-plaza-layer="foreground" aria-hidden="true"></div><span class="kingdom-plaza-decoration-hint">광장 꾸미기 · 준비 중</span>
         </section><div class="kingdom-exchange-preview" aria-label="광석 교환 준비 중"><span>모은 광석으로 더 큰 모험을 준비하세요.</span><div><button type="button" disabled>광석 → 크리스탈 · 준비 중</button><button type="button" disabled>크리스탈로 광석 구매 · 준비 중</button></div></div>`;
@@ -233,7 +224,7 @@
       if (isAuto()) return autoBattleMarkup();
       const done = battle.state !== 'active';
       if (done) return `<section class="panel kingdom-result"><div class="eyebrow">KINGDOM INVASION</div><h1>${battle.state==='won'?'침략 성공!':'침략 실패'}</h1><p>${esc(battle.defender_name)} 공략 결과</p><strong class="kingdom-loot">◆ ${battle.loot || 0}</strong><p>승리 점수 ${battle.score || 0}점 · 정답 ${battle.correct}/${battle.answered}</p><p>${battle.state==='won'?'참가 캐릭터의 HP·MP가 모두 회복되었어요.':'참가 캐릭터의 HP·MP가 입장 당시의 절반이 되었어요.'}</p><div class="kingdom-roster">${battle.attacker.map(c=>member(c)).join('')}</div><button class="primary" data-action="kingdom-result" ${busy?'disabled':''}>내 왕국으로</button></section>`;
-      return `<div class="kingdom-battle-heading"><div><div class="eyebrow">KINGDOM INVASION</div><h1>${esc(battle.defender_name)}</h1></div><strong id="kingdom-clock" role="timer">${remaining()}초</strong></div><section class="kingdom-battle" aria-label="왕국 전투"><div class="kingdom-side">${battle.attacker.map((c,i)=>fighter(c,'attacker',i)).join('')}</div><span class="kingdom-versus">VS</span><div class="kingdom-side kingdom-enemies">${battle.defender.map((c,i)=>fighter(c,'defender',i)).join('')}</div></section><p class="kingdom-feedback" role="status">${feedback?(feedback.correct?`정답! 수비대에 ${feedback.damage} 피해`:`오답 · 아군이 ${feedback.damage} 피해`):'정답을 맞혀 수비대를 공격하세요.'}</p>${battle.charged?`<p class="kingdom-feedback">집중 공격 준비 · 다음 정답 피해 ×2</p>`:''}<div class="kingdom-skills">${battle.attacker.map((c,i)=>`<button class="secondary" data-action="kingdom-skill" data-index="${i}" ${busy||battle.charged||c.hp<=0||c.mp<1?'disabled':''}>${esc(c.name)} · 집중 공격 MP 1</button>`).join('')}</div><section class="question-card"><small>영어에 맞는 뜻을 골라 주세요 · 정답 ${battle.correct}회</small><h1>${esc(battle.question?.prompt || '')}</h1></section><div class="answers">${(battle.question?.choices || []).map((choice,i)=>`<button class="answer" data-action="kingdom-answer" data-index="${i}" ${busy||feedback?'disabled':''}><span>${i+1}</span>${esc(choice)}</button>`).join('')}</div><button class="text-btn" data-action="kingdom-forfeit" ${busy?'disabled':''}>침략 포기 · 실패 처리</button>`;
+      return `<div class="kingdom-battle-heading"><div><div class="eyebrow">KINGDOM INVASION</div><h1>${esc(battle.defender_name)}</h1></div><strong id="kingdom-clock" role="timer">${remaining()}초</strong></div><section class="kingdom-battle" aria-label="왕국 전투" style="${siegeImage(battle)}"><div class="kingdom-side">${battle.attacker.map((c,i)=>fighter(c,'attacker',i)).join('')}</div><span class="kingdom-versus">VS</span><div class="kingdom-side kingdom-enemies">${battle.defender.map((c,i)=>fighter(c,'defender',i)).join('')}</div></section><p class="kingdom-feedback" role="status">${feedback?(feedback.correct?`정답! 수비대에 ${feedback.damage} 피해`:`오답 · 아군이 ${feedback.damage} 피해`):'정답을 맞혀 수비대를 공격하세요.'}</p>${battle.charged?`<p class="kingdom-feedback">집중 공격 준비 · 다음 정답 피해 ×2</p>`:''}<div class="kingdom-skills">${battle.attacker.map((c,i)=>`<button class="secondary" data-action="kingdom-skill" data-index="${i}" ${busy||battle.charged||c.hp<=0||c.mp<1?'disabled':''}>${esc(c.name)} · 집중 공격 MP 1</button>`).join('')}</div><section class="question-card"><small>영어에 맞는 뜻을 골라 주세요 · 정답 ${battle.correct}회</small><h1>${esc(battle.question?.prompt || '')}</h1></section><div class="answers">${(battle.question?.choices || []).map((choice,i)=>`<button class="answer" data-action="kingdom-answer" data-index="${i}" ${busy||feedback?'disabled':''}><span>${i+1}</span>${esc(choice)}</button>`).join('')}</div><button class="text-btn" data-action="kingdom-forfeit" ${busy?'disabled':''}>침략 포기 · 실패 처리</button>`;
     }
     function autoFighter(c, side, index, event, phase) {
       const isActor = event?.side===side && event.slot===index;
@@ -241,11 +232,9 @@
       const attacking = phase==='windup' && isActor && event.skill!=='frozen';
       const hit = impacted && event.damage>0;
       const knockedOut = c.hp<=0;
-      const reaction = PLAZA_KNOCKDOWNS[c.class]?.[c.avatar_variant||'male'];
-      const impact = reaction && (hit || knockedOut);
-      const art = impact ? `<span class="kingdom-auto-reaction" aria-hidden="true" style="--reaction-image:url('assets/characters/${reaction[0]}');--reaction-width:${reaction[3]/reaction[4]*100}%;--reaction-size:${reaction[1]*100}%;--reaction-position:${knockedOut?100:100/(reaction[1]-1)}%"></span>` : host.sprite(c);
+      const impact = hit || knockedOut;
       return `<div class="kingdom-fighter ${knockedOut?'down':''} ${isActor&&phase?'is-acting':''}" data-slot="${index+1}">
-        <div class="arena kingdom-sprite-arena ${attacking?'hit':''}">${art}${impacted&&event.healing?`<span class="kingdom-hit-number healed">+${event.healing}</span>`:hit?`<span class="kingdom-hit-number">−${event.damage}</span>`:''}</div>
+        <div class="arena kingdom-sprite-arena ${impact?'wrong':attacking?'hit':''}">${host.sprite(c)}${impacted&&event.healing?`<span class="kingdom-hit-number healed">+${event.healing}</span>`:hit?`<span class="kingdom-hit-number">−${event.damage}</span>`:''}</div>
         <b>${esc(c.name)}</b><small>${knockedOut?'쓰러짐':`HP ${c.hp}/${c.hp_max} · MP ${c.mp}/${c.mp_max}`}</small>
         <progress aria-label="${esc(c.name)} HP" max="${c.hp_max}" value="${c.hp}"></progress></div>`;
     }
@@ -263,7 +252,7 @@
       const announce = event && phase ? `${esc(teams[event.side-1][event.slot].name)} · ${esc(AUTO_SKILLS[event.skill])}` : '배치 순서대로 번갈아 공격해요.';
       return `<div class="kingdom-battle-heading"><div><div class="eyebrow">${practice?'테스트 침략':'자동 침략'}</div><h1>${esc(battle.defender_name)}</h1></div><strong id="kingdom-clock" role="timer">${Math.max(0,Math.ceil((AUTO_LIMIT_MS-time)/1000))}초</strong></div>
         <div class="kingdom-auto-labels"><span>공격대</span><span>수비대</span></div>
-        <section class="kingdom-battle kingdom-battle-auto" aria-label="자동 왕국 전투" data-skill="${phase?esc(event?.skill):''}" style="${plazaImage(battle.plaza_id)}">
+        <section class="kingdom-battle kingdom-battle-auto" aria-label="자동 왕국 전투" data-skill="${phase?esc(event?.skill):''}" style="${siegeImage(battle)}">
           <div class="kingdom-side">${teams[0].map((c,i)=>autoFighter(c,1,i,event,phase)).join('')}</div><span class="kingdom-versus" aria-hidden="true">VS</span><div class="kingdom-side kingdom-enemies">${teams[1].map((c,i)=>autoFighter(c,2,i,event,phase)).join('')}</div>
         </section><p class="kingdom-feedback" role="status">${announce}</p>`;
     }
@@ -340,7 +329,7 @@
     }
     return {render,load,act,active,dispose:()=>{stopClock();stopOreClock();}};
   }
-  const api = Object.freeze({create,loot,autoFrame,DAILY_LIMIT,PLAZA_SPRITES,PLAZA_KNOCKDOWNS,plazaRoute,projectOre,ORE_INTERVAL_MS});
+  const api = Object.freeze({create,loot,autoFrame,DAILY_LIMIT,plazaRoute,projectOre,ORE_INTERVAL_MS});
   root.WORDORIA_KINGDOM = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

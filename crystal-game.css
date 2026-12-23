@@ -151,7 +151,6 @@ html.native-app body[data-screen=battle] .battle-reward-layer{top:calc(51px + en
 @keyframes ranger-hit-frames{from{background-position:0 0}to{background-position:100% 0}}
 /* Violet Crystal: exact female skin, independent character and arrow layers.
    480px character cells keep the longbow, twin tails and prone pose complete. */
-.arena .battle-hero-ranger.battle-hero-female.battle-skin-ranger_violet_crystal_skin{--battle-cell-height:129.2px;--battle-ground-bottom:12.77px;--battle-cell-aspect:1.5}
 .battle-hero-ranger.battle-hero-female.battle-skin-ranger_violet_crystal_skin .battle-sprite{background-image:url('assets/characters/ranger/violet-crystal-skin/char_ranger_female_violet_crystal_sd_attack_strip.png?v=20261011');background-size:600% 100%;background-position:0 0}
 .arena.hit .battle-hero-ranger.battle-hero-female.battle-skin-ranger_violet_crystal_skin .battle-sprite{animation:ranger-attack-frames .45s steps(5,end) .08s both}
 .arena .battle-hero-ranger.battle-hero-female.battle-skin-ranger_violet_crystal_skin .battle-projectile{left:calc(83% - var(--battle-cell-height) * .3);bottom:calc(50% - var(--battle-cell-height) * .3);width:calc(var(--battle-cell-height) * .6);height:calc(var(--battle-cell-height) * .6);background-image:url('assets/characters/ranger/violet-crystal-skin/char_ranger_female_violet_crystal_sd_projectile_strip.png?v=20261011');filter:drop-shadow(0 0 5px #b77cff)}
@@ -339,7 +338,7 @@ html.native-app body[data-screen=battle] .battle-reward-layer{top:calc(51px + en
 .story-world-map-4 .story-map-node{height:2.667%}
 .story-map-part-title{margin:20px 0 10px;font-size:18px;color:var(--ink)}
 .story-map-part-title span{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--muted)}
-.story-world-map-3 .story-map-hero{width:60px;height:60px;left:calc(var(--story-x) - 28px);top:calc(var(--story-y) - 15px)}
+.story-world-map-3 .story-map-hero{--story-map-hero-size:60px;left:calc(var(--story-x) - 28px);top:calc(var(--story-y) - 15px)}
 .story-world-map-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .story-world-map-1 .story-world-map-art{object-fit:cover;object-position:center top}
 .story-map-navigation{position:absolute;top:10px;left:10px;right:10px;z-index:7;display:flex;justify-content:space-between;gap:8px}.story-map-region{display:flex;align-items:center;gap:5px;min-height:44px;padding:6px 9px;border:1px solid #ffffff66;border-radius:999px;background:#ffffff66;color:#24214c;font-family:inherit;font-size:10px;font-weight:800;backdrop-filter:blur(2px);cursor:pointer}.story-map-region:disabled{opacity:.5;cursor:default}.story-map-region:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
@@ -351,11 +350,11 @@ html.native-app body[data-screen=battle] .battle-reward-layer{top:calc(51px + en
 .story-map-node-check{position:absolute;top:75%;right:-2px;z-index:4;display:grid;place-items:center;width:15px;height:15px;border:2px solid #fff;border-radius:50%;background:#38aa90;color:#fff;font-size:9px;font-weight:950;line-height:1;box-shadow:0 2px 6px #24214c45}
 .story-map-node.selected::before{content:'';position:absolute;inset:12% 4%;border:2px solid var(--gold);border-radius:50%;box-shadow:0 0 12px #ffcf6790;animation:story-node-pulse 1.8s ease-in-out infinite;pointer-events:none}
 .story-map-node:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.story-map-hero{position:absolute;z-index:6;left:var(--story-x);top:var(--story-y);width:75px;height:75px;transform:translate(calc(-50% + var(--map-dx,0px)),calc(-50% + var(--map-dy,0px)));pointer-events:none;transition:transform .62s cubic-bezier(.18,.8,.24,1)}
-.story-map-hero .battle-hero{position:absolute;inset:0;width:100%;height:100%;overflow:visible;border-radius:0;transform:none!important;animation:none!important}.story-map-hero .battle-sprite{width:100%!important;height:100%;margin-left:0!important;filter:drop-shadow(0 2px 2px #24214c55);animation:none!important}.story-map-hero .battle-projectile{display:none!important}.story-map-hero .battle-skin-warrior_golden_radiance_skin,.story-map-hero .battle-skin-warrior_female_golden_radiance_skin{width:160%;left:-30%}.story-map-hero .battle-skin-mage_starlight_rose_skin{width:120%;left:-10%}
+.story-map-hero{position:absolute;z-index:6;left:var(--story-x);top:var(--story-y);--story-map-hero-size:75px;width:var(--story-map-hero-size);height:var(--story-map-hero-size);transform:translate(calc(-50% + var(--map-dx,0px)),calc(-50% + var(--map-dy,0px)));pointer-events:none;transition:transform .62s cubic-bezier(.18,.8,.24,1)}
+.story-map-hero .battle-hero{--sd-height:calc(var(--story-map-hero-size) * .719297);--sd-ground:0px;left:50%;bottom:var(--battle-ground-bottom);translate:-50%;animation:none!important}.story-map-hero .battle-sprite{filter:drop-shadow(0 2px 2px #24214c55);animation:none!important}.story-map-hero .battle-projectile{display:none!important}
 @keyframes story-node-pulse{50%{box-shadow:0 0 18px #ffcf67cc}}
 @media(prefers-reduced-motion:reduce){.story-map-node.selected::before{animation:none}.story-map-hero{transition:none}}
-.story-world-map-1 .story-map-label-library{left:7%;top:29%}.story-world-map-1 .story-map-node{width:44px;height:44px;border:3px solid var(--surface);background:linear-gradient(145deg,#b7b2ff,var(--bright));box-shadow:0 3px 10px #24214c40;place-items:center}.story-world-map-1 .story-map-node.locked{background:#ffffffcf;color:var(--muted)}.story-world-map-1 .story-map-node.cleared{background:linear-gradient(145deg,#8be1c1,#37aa90)}.story-world-map-1 .story-map-node-number{position:static;background:none;border:0;box-shadow:none;color:inherit}.story-world-map-1 .story-map-node-check{top:-5px;right:-5px}.story-world-map-1 .story-map-node.selected::before{inset:-5px}.story-world-map-1 .story-map-hero{width:84px;height:84px}
+.story-world-map-1 .story-map-label-library{left:7%;top:29%}.story-world-map-1 .story-map-node{width:44px;height:44px;border:3px solid var(--surface);background:linear-gradient(145deg,#b7b2ff,var(--bright));box-shadow:0 3px 10px #24214c40;place-items:center}.story-world-map-1 .story-map-node.locked{background:#ffffffcf;color:var(--muted)}.story-world-map-1 .story-map-node.cleared{background:linear-gradient(145deg,#8be1c1,#37aa90)}.story-world-map-1 .story-map-node-number{position:static;background:none;border:0;box-shadow:none;color:inherit}.story-world-map-1 .story-map-node-check{top:-5px;right:-5px}.story-world-map-1 .story-map-node.selected::before{inset:-5px}.story-world-map-1 .story-map-hero{--story-map-hero-size:84px}
 
 /* VN layout: show only the current speaker and keep all scene taps advancing. */
 .story-vn{position:relative;min-height:calc(100dvh - 98px);display:flex;flex-direction:column;justify-content:flex-end;gap:0;padding:42px 0 12px;cursor:pointer;outline:none;user-select:none}
@@ -493,24 +492,32 @@ body[data-screen="battle"] .arena.royal-boss-arena{height:clamp(205px,30dvh,280p
 .story-ice-skill .story-action-icon{border-radius:14px;background:#24214C;overflow:hidden}
 .story-ice-skill .story-action-icon img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 
-/* Match standing silhouettes to the male Arcane Necromancer: 99.4375px tall.
-   Account for transparent padding and wide weapon cells; share scale across states. */
-.arena .battle-hero-warrior.battle-hero-male{--battle-cell-height:107.258px;--battle-ground-bottom:7.625px;--battle-cell-aspect:1}
-.arena .battle-hero-warrior.battle-hero-female{--battle-cell-height:107.258px;--battle-ground-bottom:7.625px;--battle-cell-aspect:1}
-.arena .battle-hero-warrior.battle-skin-warrior_golden_radiance_skin{--battle-cell-height:119.176px;--battle-ground-bottom:2.411px;--battle-cell-aspect:1.6}
-.arena .battle-hero-warrior.battle-hero-female.battle-skin-warrior_female_golden_radiance_skin{--battle-cell-height:134.831px;--battle-ground-bottom:-4.173px;--battle-cell-aspect:1.6}
-.arena .battle-hero-mage.battle-hero-male{--battle-cell-height:139.358px;--battle-ground-bottom:-3.988px;--battle-cell-aspect:1}
-.arena .battle-hero-mage.battle-hero-female{--battle-cell-height:128.566px;--battle-ground-bottom:-6.437px;--battle-cell-aspect:1}
-.arena .battle-hero-mage.battle-skin-mage_arcane_necromancer_skin{--battle-cell-height:148.000px;--battle-ground-bottom:3.000px;--battle-cell-aspect:1}
-.arena .battle-hero-mage.battle-hero-female.battle-skin-mage_starlight_rose_skin{--battle-cell-height:115.709px;--battle-ground-bottom:4.732px;--battle-cell-aspect:1.2}
-.arena .battle-hero-pugilist.battle-hero-male{--battle-cell-height:107.500px;--battle-ground-bottom:4.938px;--battle-cell-aspect:1}
-.arena .battle-hero-pugilist.battle-hero-female{--battle-cell-height:117.852px;--battle-ground-bottom:2.101px;--battle-cell-aspect:1}
-.arena .battle-hero-pugilist.battle-skin-pugilist_crystal_noir_skin{--battle-cell-height:107.138px;--battle-ground-bottom:4.947px;--battle-cell-aspect:1}
-.arena .battle-hero-pugilist.battle-skin-pugilist_crystal_rose_skin{--battle-cell-height:144.636px;--battle-ground-bottom:-4.127px;--battle-cell-aspect:1}
-.arena .battle-hero-ranger.battle-hero-male{--battle-cell-height:130.410px;--battle-ground-bottom:0.289px;--battle-cell-aspect:1}
-.arena .battle-hero-ranger.battle-hero-female{--battle-cell-height:134.262px;--battle-ground-bottom:-4.542px;--battle-cell-aspect:1}
-.arena .battle-hero{width:var(--battle-cell-height,148px);height:var(--battle-cell-height,148px);left:calc(2% + (148px - var(--battle-cell-height,148px))/2);bottom:var(--battle-ground-bottom,3px)}
-.arena .battle-hero .battle-sprite{width:calc(100% * var(--battle-cell-aspect,1))!important;margin-left:calc((100% - 100% * var(--battle-cell-aspect,1))/2)!important;transform:none!important}
+/* Match the visible ready pose of the base female mage. Each strip keeps its own
+   aspect ratio and transparent foot padding, with one scale across action states. */
+.battle-hero{
+  --battle-cell-height:calc(var(--sd-height,99.438px) * var(--sd-cell-ratio,1));
+  --battle-ground-bottom:calc(var(--sd-ground,16px) - var(--battle-cell-height) * var(--sd-foot-padding,0));
+  width:var(--battle-cell-height);height:var(--battle-cell-height);
+}
+.battle-hero-warrior{--sd-cell-ratio:1.078652;--sd-foot-padding:0.000000}
+.battle-skin-warrior_golden_radiance_skin{--sd-cell-ratio:1.198502;--sd-foot-padding:0.043750;--battle-cell-aspect:1.6}
+.battle-skin-warrior_female_golden_radiance_skin{--sd-cell-ratio:1.355932;--sd-foot-padding:0.087500;--battle-cell-aspect:1.6}
+.battle-hero-mage.battle-hero-male{--sd-cell-ratio:1.401460;--sd-foot-padding:0.083333}
+.battle-hero-mage.battle-hero-female{--sd-cell-ratio:1.292929;--sd-foot-padding:0.109375}
+.battle-hero-mage.battle-skin-mage_arcane_necromancer_skin{--sd-cell-ratio:1.488372;--sd-foot-padding:0.031250}
+.battle-hero-mage.battle-skin-mage_starlight_rose_skin{--sd-cell-ratio:1.159420;--sd-foot-padding:0.021875;--battle-cell-aspect:1.2}
+.battle-hero-mage.battle-skin-mage_shadow_sorceress_skin{--sd-cell-ratio:1.176471;--sd-foot-padding:0.031250;--battle-cell-aspect:1.2}
+.battle-hero-pugilist.battle-hero-male{--sd-cell-ratio:1.081081;--sd-foot-padding:0.025000}
+.battle-hero-pugilist.battle-hero-female{--sd-cell-ratio:1.180812;--sd-foot-padding:0.043750}
+.battle-hero-pugilist.battle-skin-pugilist_crystal_noir_skin{--sd-cell-ratio:1.077441;--sd-foot-padding:0.025000}
+.battle-hero-pugilist.battle-skin-pugilist_crystal_rose_skin{--sd-cell-ratio:1.454545;--sd-foot-padding:0.081250}
+.battle-hero-ranger.battle-hero-male{--sd-cell-ratio:1.311475;--sd-foot-padding:0.056250}
+.battle-hero-ranger.battle-hero-female{--sd-cell-ratio:1.344538;--sd-foot-padding:0.090625}
+.battle-hero-ranger.battle-skin-ranger_violet_crystal_skin{--sd-cell-ratio:1.300813;--sd-foot-padding:0.025000;--battle-cell-aspect:1.5}
+.battle-hero-sniper{--sd-cell-ratio:1.212121;--sd-foot-padding:0.025000;--battle-cell-aspect:1.6}
+.battle-hero-bard{--sd-cell-ratio:1.142857;--sd-foot-padding:0.025000}
+.arena .battle-hero{left:calc(2% + (148px - var(--battle-cell-height))/2);bottom:var(--battle-ground-bottom)}
+.battle-hero .battle-sprite{width:calc(100% * var(--battle-cell-aspect,1))!important;margin-left:calc((100% - 100% * var(--battle-cell-aspect,1))/2)!important;transform:none!important}
 .arena .battle-hero-mage .battle-projectile{left:calc(var(--battle-cell-height,148px) * .432432);bottom:calc(var(--battle-cell-height,148px) * .202703);width:calc(var(--battle-cell-height,148px) * .648649);height:calc(var(--battle-cell-height,148px) * .648649)}
 .arena .battle-hero-ranger .battle-projectile{left:calc(var(--battle-cell-height,148px) * .229730);bottom:calc(var(--battle-cell-height,148px) * .047297);width:calc(var(--battle-cell-height,148px) * .756757);height:calc(var(--battle-cell-height,148px) * .756757)}
 .arena .battle-hero-mage.battle-hero-female.battle-skin-mage_starlight_rose_skin .battle-projectile{left:calc(83% - var(--battle-cell-height,148px) * .270270);bottom:calc(var(--battle-cell-height,148px) * .202703);width:calc(var(--battle-cell-height,148px) * .540541);height:calc(var(--battle-cell-height,148px) * .540541)}
@@ -633,7 +640,6 @@ body:has(dialog[open]) .black-dragon-drain i{animation-play-state:paused}
 .sniper-pair-label{display:inline-block;margin-left:5px;padding:2px 5px;border-radius:6px;background:var(--sniper-pair-color);color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
 /* Female default sniper: wide rifle cells, planted firing, target-local impact.
    Contact is release frame 5 at 480ms (160ms under reduced motion). */
-.arena .battle-hero-sniper.battle-hero-female{--battle-cell-height:120.5px;--battle-ground-bottom:13px;--battle-cell-aspect:1.6}
 .battle-hero-sniper.battle-hero-female .battle-sprite{background-image:url('assets/characters/sniper/char_sniper_female_sd_idle_strip.png?v=20261012');background-size:200% 100%;background-position:0 0;animation:sniper-frames .8s steps(1,end) infinite alternate}
 .arena.hit .battle-hero-sniper,.arena.wrong .battle-hero-sniper,.arena.story-stunned .battle-hero-sniper.battle-hero-female{animation:none!important;transform:none!important}
 .arena.hit .battle-hero-sniper.battle-hero-female .battle-sprite{background-image:url('assets/characters/sniper/char_sniper_female_sd_attack_strip.png?v=20261012');background-size:600% 100%;animation:sniper-frames .6s steps(5,end) both}
@@ -1058,7 +1064,7 @@ body[data-screen="battle"] .arena.guardian-boss-arena.elliot-arena{background:#e
 
 /* Shadow Sorceress skin reuses the approved boss strips, mirrored toward the enemy.
    384x320 idle/attack cells, 448x320 knockdown cells; contact is frame 2 at 200ms. */
-.arena .battle-hero-mage.battle-hero-male.battle-skin-mage_shadow_sorceress_skin{--battle-cell-height:115.29px;--battle-ground-bottom:13.118px;--battle-cell-aspect:1.2;animation:none!important;transform:none!important}
+.arena .battle-hero-mage.battle-hero-male.battle-skin-mage_shadow_sorceress_skin{animation:none!important;transform:none!important}
 .battle-hero-mage.battle-hero-male.battle-skin-mage_shadow_sorceress_skin .battle-sprite{background-image:url('assets/monsters/shadow-sorceress/shadow-sorceress-sd-idle-strip.png');background-size:200% 100%;background-position:0 0;scale:-1 1;animation:shadow-skin-frames 1.2s steps(1,end) infinite!important}
 .arena.hit .battle-hero-mage.battle-hero-male.battle-skin-mage_shadow_sorceress_skin .battle-sprite{background-image:url('assets/monsters/shadow-sorceress/shadow-sorceress-sd-attack-strip.png');background-size:300% 100%;animation:shadow-skin-frames .4s steps(2,end) both!important}
 .arena.wrong .battle-hero-mage.battle-hero-male.battle-skin-mage_shadow_sorceress_skin,.arena.story-stunned .battle-hero-mage.battle-hero-male.battle-skin-mage_shadow_sorceress_skin{--battle-cell-aspect:1.4}
@@ -1146,10 +1152,8 @@ dialog .potion-purchase-actions>button{width:100%;min-height:46px;margin:0;white
 .hall-of-fame-place-1{--hall-size:clamp(74px,25vw,110px)}
 .hall-of-fame-stage{position:relative;height:120px;display:flex;align-items:end;justify-content:center}
 .hall-of-fame-stage:before{content:"";position:absolute;bottom:0;width:74%;height:14px;border-radius:50%;background:#5751d81a;filter:blur(3px)}
-.hall-of-fame .battle-hero{position:relative;inset:auto;flex:none;width:var(--hall-size);height:var(--hall-size);transform:none!important;animation:none!important;pointer-events:none}
-.hall-of-fame .battle-hero .battle-sprite{width:calc(100% * var(--hall-aspect,1))!important;height:100%;margin-left:calc((100% - 100% * var(--hall-aspect,1))/2)!important;transform:none!important;filter:drop-shadow(0 5px 4px #24214c24);will-change:auto}
-.hall-of-fame :is(.battle-skin-warrior_golden_radiance_skin,.battle-skin-warrior_female_golden_radiance_skin,.battle-hero-sniper){--hall-aspect:1.6}
-.hall-of-fame :is(.battle-skin-mage_starlight_rose_skin,.battle-skin-mage_shadow_sorceress_skin){--hall-aspect:1.2}
+.hall-of-fame .battle-hero{--sd-height:calc(var(--hall-size) * .773438);--sd-ground:0px;left:50%;bottom:var(--battle-ground-bottom);translate:-50%;pointer-events:none}
+.hall-of-fame .battle-hero .battle-sprite{filter:drop-shadow(0 5px 4px #24214c24);will-change:auto}
 .hall-of-fame-step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;border:1px solid #d9d5f3;border-radius:14px 14px 8px 8px;background:linear-gradient(155deg,#efedff,#e1ddf7);box-shadow:inset 0 2px 0 #ffffffb3}
 .hall-of-fame-place-1 .hall-of-fame-step{min-height:88px;border-color:#efcf82;background:linear-gradient(150deg,#fff3cf,#ffe2a0)}
 .hall-of-fame-place-3 .hall-of-fame-step{min-height:54px;background:linear-gradient(150deg,#f5eeec,#ecdfda);border-color:#e5d6d0}
@@ -1407,7 +1411,7 @@ body[data-screen="battle"] .arena.world-seven-c-battle{background-image:url('ass
 /* Bard: planted harp player, independently travelling music notes and contact feedback. */
 .battle-hero-bard{--bard-idle:url('assets/characters/bard/char_bard_male_sd_idle_strip.png');--bard-attack:url('assets/characters/bard/char_bard_male_sd_attack_strip.png');--bard-hit:url('assets/characters/bard/char_bard_male_sd_hit_strip.png')}
 .battle-hero-bard.battle-hero-female{--bard-idle:url('assets/characters/bard/char_bard_female_sd_idle_strip.png');--bard-attack:url('assets/characters/bard/char_bard_female_sd_attack_strip.png');--bard-hit:url('assets/characters/bard/char_bard_female_sd_hit_strip.png')}
-.arena .battle-hero-bard{--battle-cell-height:120.5px;--battle-ground-bottom:13px;--battle-cell-aspect:1;animation:none!important;transform:none!important;bottom:var(--battle-ground-bottom)!important}
+.arena .battle-hero-bard{animation:none!important;transform:none!important}
 .arena:is(.hit,.wrong,.story-stunned) .battle-hero-bard{animation:none!important;transform:none!important}
 .arena:is(.wrong,.story-stunned) .battle-hero-bard{--battle-cell-aspect:1.2}
 .battle-hero-bard .battle-sprite{background-image:var(--bard-idle);background-size:200% 100%;background-position:0 0;animation:bard-idle-frames .7s steps(1,end) infinite alternate}

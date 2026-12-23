@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../kingdom.js',import.meta.url),'utf8');
+const gameSource=readFileSync(new URL('../crystal-game.js',import.meta.url),'utf8');
+const appearanceSource=gameSource.slice(gameSource.indexOf('  function sdHeroClasses('),gameSource.indexOf('  function hallOfFameMarkup('));
+const equipmentSource=gameSource.slice(gameSource.indexOf('  const slotFor ='),gameSource.indexOf('  function portrait('));
 function setup(account=true){
   const calls=[],timers=new Map(),sync=[],toasts=[];let id=0,renders=0,now=Date.now();
   class TestDate extends Date { static now(){return now;} }
@@ -10,12 +13,15 @@ function setup(account=true){
     setInterval:fn=>{timers.set(++id,fn);return id;},clearInterval:id=>timers.delete(id),
     setTimeout:fn=>{fn();return ++id;},confirm:()=>true});
   vm.runInContext(source,context);
+  context.characters=[];
+  context.shopItems=[{id:1,code:'warrior_golden_radiance_skin',slot:'skin'},{id:2,code:'mage_starlight_rose_skin',slot:'skin'}];
+  vm.runInContext(appearanceSource+equipmentSource,context);
   const member={id:'hero',name:'<img onerror=alert(1)>',class:'warrior',avatar_variant:'male',hp:4,hp_max:4,mp:1,mp_max:1,power:1200};
   const status={balance:1000,remaining:3,kingdom:null,roster:[member],targets:[],history:[],battle:null};
   let response=status;
   const host={account:()=>account,rpc:async(name,args)=>{calls.push({name,args});return typeof response==='function'?response(name,args):response;},
-    render(){renders++;},sync:data=>sync.push(data),toast:t=>toasts.push(t),portrait:()=>'',sprite:()=>'',reducedMotion:()=>true};
-  return {api:context.WORDORIA_KINGDOM,ui:context.WORDORIA_KINGDOM.create(host),calls,timers,sync,toasts,member,status,
+    render(){renders++;},sync:data=>sync.push(data),toast:t=>toasts.push(t),portrait:()=>'',sprite:context.kingdomHeroMarkup,reducedMotion:()=>true};
+  return {api:context.WORDORIA_KINGDOM,ui:context.WORDORIA_KINGDOM.create(host),calls,timers,sync,toasts,member,status,characters:context.characters,
     response:value=>{response=value;},document:context.document,renderCount:()=>renders,time:()=>now,setTime:value=>{now=value;}};
 }
 test('loot spans 10–300, increases with margin and never exceeds available crystals',()=>{
@@ -41,6 +47,23 @@ test('battle restore uses the server turn and resumes without spending another i
   assert.equal(s.calls.at(-1).args.p_action,'skill');assert.equal(s.calls.at(-1).args.p_index,0);
   s.ui.dispose();assert.equal(s.timers.size,0);
 });
+test('sieges can select all ten shipped arena backgrounds and keep the same one on resume',async()=>{
+  const s=setup();
+  const backgrounds=new Set();
+  for(let i=0;i<10;i++){
+    s.status.battle={id:`battle-${i}`,turn:0,state:'active',expires_at:new Date(Date.now()+120000).toISOString(),attacker:[s.member],defender:[s.member]};
+    await s.ui.load();
+    const path=s.ui.render().match(/assets\/environments\/kingdom\/siege\/[a-z]+\.jpg/)?.[0];
+    assert.ok(path);
+    assert.equal(readFileSync(new URL('../'+path,import.meta.url)).readUInt16BE(0),0xffd8);
+    backgrounds.add(path);
+    s.status.battle={...s.status.battle,turn:1};
+    await s.ui.load();
+    assert.ok(s.ui.render().includes(path));
+  }
+  assert.equal(backgrounds.size,10);
+  s.ui.dispose();
+});
 test('busy requests cannot double-submit and ambiguous failures offer state recovery',async()=>{
   const s=setup();await s.ui.load();let resolve;
   s.response(()=>new Promise(r=>{resolve=r;}));
@@ -58,14 +81,21 @@ test('terminal server results stop the clock and synchronize winning recovery',a
   assert.equal(s.sync.at(-1).balance,1155);assert.match(s.ui.render(),/침략 성공/);assert.match(s.ui.render(),/155/);
 });
 
-test('plaza sprites match the exact gender, PNG slot dimensions and alpha format',()=>{
-  const {api}=setup();
-  assert.equal(api.PLAZA_SPRITES.sniper.male,undefined);
-  for(const variants of [...Object.values(api.PLAZA_SPRITES),...Object.values(api.PLAZA_KNOCKDOWNS)])for(const [file,slots,idle,width,height] of Object.values(variants)){
-    const png=readFileSync(new URL('../assets/characters/'+file,import.meta.url));
-    assert.equal(png.readUInt32BE(16),slots*width,file);assert.equal(png.readUInt32BE(20),height,file);
-    assert.equal(png[25],6,file+' must preserve RGBA');assert.ok(idle<=slots);
-  }
+test('plaza resolves each deployed character’s equipped skin from the account and checks its variant',async()=>{
+  const s=setup();
+  const mage={...s.member,id:'mage',class:'mage',avatar_variant:'female',hp:0};
+  const other={...s.member,id:'other',avatar_variant:'female'};
+  s.status.roster=[s.member,mage,other];
+  s.status.kingdom={name:'Crystal',character_ids:['hero','mage','other']};
+  s.characters.push({...s.member,equipped_items:{skin:1}},{...mage,equipped_item_id:2},{...other,equipped_items:{skin:1}});
+  await s.ui.load();
+  const markup=s.ui.render();
+  assert.match(markup,/data-character-id="hero"[^>]*>.*?battle-skin-warrior_golden_radiance_skin/);
+  assert.match(markup,/data-character-id="mage"[^>]*>.*?class="arena plaza-character-body wrong".*?battle-skin-mage_starlight_rose_skin/);
+  assert.match(markup,/data-character-id="other"[^>]*>.*?class="battle-hero battle-hero-warrior battle-hero-female"/);
+  s.characters[0].equipped_items={};
+  assert.doesNotMatch(s.ui.render(),/battle-skin-warrior_golden_radiance_skin/);
+  s.ui.dispose();
 });
 test('the flag picker offers 30 styles and submits the selected ID or the random option',async()=>{
   const s=setup();
@@ -90,11 +120,11 @@ test('the saved flag appears before the kingdom title and zero HP holds a knockd
   await s.ui.load();
   let markup=s.ui.render();
   assert.match(markup,/<div class="kingdom-title-line"><span class="kingdom-flag"[^>]*>.*?<\/span><h1>My &lt;kingdom&gt;<\/h1>/);
-  assert.match(markup,/class="kingdom-plaza-actor is-down"[^>]*data-character-id="hero".*?char_warrior_male_sd_knockdown_strip\.png.*?쓰러짐/s);
+  assert.match(markup,/class="kingdom-plaza-actor is-down"[^>]*data-character-id="hero".*?class="arena plaza-character-body wrong".*?battle-hero-warrior battle-hero-male.*?쓰러짐/s);
   s.status.roster=[s.member];
   await s.ui.load();
   markup=s.ui.render();
-  assert.match(markup,/class="kingdom-plaza-actor"[^>]*data-character-id="hero".*?char_warrior_male_sd_attack_strip\.png/s);
+  assert.match(markup,/class="kingdom-plaza-actor"[^>]*data-character-id="hero".*?class="arena plaza-character-body".*?battle-hero-warrior battle-hero-male/s);
   assert.doesNotMatch(markup,/is-down/);
   s.ui.dispose();
 });
@@ -196,7 +226,11 @@ test('an administrator can test at the limit without sending a settlement or syn
   assert.equal(s.calls.at(-1).args.p_mode,'test');
   markup=s.ui.render();
   assert.match(markup,/자동 왕국 전투/);
-  assert.match(markup,/plaza-4\.png/);
+  const siegePath=markup.match(/assets\/environments\/kingdom\/siege\/[a-z]+\.jpg/)?.[0];
+  assert.ok(siegePath);
+  assert.ok(readFileSync(new URL('../'+siegePath,import.meta.url)).length>0);
+  s.setTime(origin+400);
+  assert.ok(s.ui.render().includes(siegePath));
   assert.doesNotMatch(markup,/question-card/);
   s.setTime(origin+1100);
   for(const tick of [...s.timers.values()])tick();

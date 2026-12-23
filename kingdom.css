@@ -68,7 +68,8 @@ body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
 .kingdom-result { text-align: center; }
 .kingdom-battle-heading h1 { font-size: 22px; margin: 4px 0 12px; overflow-wrap: anywhere; }
 #kingdom-clock { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--kingdom-violet); font-size: 22px; }
-.kingdom-battle { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 4px; border-radius: 24px; background: linear-gradient(160deg,#ece9ff,#f7f7ff 60%,#e5f9f6); padding: 12px 6px; min-height: 160px; }
+.kingdom-battle { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 4px; border-radius: 24px; background: linear-gradient(180deg,#ece9ff18,#efecff3d 58%,#e5f9f678),var(--kingdom-siege-image,none) center 70% / cover no-repeat #ece9ff; padding: 12px 6px; min-height: 160px; }
+.kingdom-battle:not(.kingdom-battle-auto) .kingdom-fighter { background:#f7f7ffda;border-radius:14px; }
 .kingdom-side { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 6px; }
 .kingdom-versus { align-self: center; text-align: center; font-size: 12px; font-weight: 900; color: var(--kingdom-violet); }
 .kingdom-fighter { position: relative; width: calc(50% - 3px); max-width: 90px; text-align: center; min-width: 58px; }
@@ -76,35 +77,27 @@ body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
 .kingdom-fighter small { display: block; font-size: 9px; white-space: nowrap; }
 .kingdom-fighter progress { width: 100%; height: 7px; accent-color: var(--kingdom-mint); }
 .kingdom-sprite-arena.arena { position: relative; min-height: 0; height: 100px; width: 100%; margin: 0; padding: 0; overflow: visible; border: 0; background: none; box-shadow: none; isolation: isolate; }
-.kingdom-sprite-arena .battle-hero { left: 50%; bottom: 0; top: auto; margin-left: -74px; transform: scale(.57); transform-origin: center bottom; }
-.kingdom-sprite-arena.hit .battle-hero { animation: none; }
+.kingdom-sprite-arena { --sd-height: 56.68px; --sd-ground: 5px; }
+.arena.kingdom-sprite-arena .battle-hero,
+.arena.plaza-character-body .battle-hero { left: 50%; bottom: var(--battle-ground-bottom); translate: -50%; animation: none !important; }
 .kingdom-enemies .kingdom-sprite-arena { transform: scaleX(-1); }
 .kingdom-fighter.down { opacity: .5; }
-.kingdom-fighter.down .battle-sprite { animation-play-state: paused !important; background-position: 100% 0 !important; }
+.kingdom-fighter.down .arena.wrong .battle-hero .battle-sprite { animation: none !important; background-position: 100% 0 !important; }
 .kingdom-auto-labels { display: grid; grid-template-columns: 1fr 1fr; text-align: center; color: var(--kingdom-violet); font-size: 13px; font-weight: 800; margin: 10px 0 6px; }
 .kingdom-battle-auto {
   min-height: 300px;
   align-items: center;
   padding: 16px 7px;
-  background: linear-gradient(180deg,#ece9ff22,#efecff72 58%,#e5f9f6db),
-    var(--kingdom-plaza-image) center bottom / cover;
   box-shadow: inset 0 0 0 1px #e3e0f8, 0 8px 28px #5751d820;
 }
 .kingdom-battle-auto .kingdom-side { gap: 9px 5px; }
 .kingdom-battle-auto .kingdom-fighter { width: calc(50% - 3px); min-width: min(58px,100%); padding: 2px; border-radius: 14px; background: #f7f7ffda; }
 .kingdom-battle-auto .kingdom-fighter.is-acting { box-shadow: inset 0 0 0 2px #7868ef, 0 0 12px #dcd6ffb3; }
 .kingdom-battle-auto .kingdom-fighter.down { opacity: 1; background: #f7f7ffc9; }
-.kingdom-battle-auto .kingdom-sprite-arena { height: 82px; }
+.kingdom-battle-auto .kingdom-sprite-arena { height: 82px; --sd-height: 49.719px; }
 .kingdom-battle-auto .kingdom-sprite-arena.hit .battle-hero .battle-sprite { animation-delay: 0s !important; animation-duration: .45s !important; }
-.kingdom-battle-auto .kingdom-sprite-arena .battle-hero { transform: scale(.50); }
-.kingdom-auto-reaction {
-  position: absolute; left: 50%; bottom: 0; width: 72px; height: 72px;
-  transform: translateX(-50%); pointer-events: none;
-}
-.kingdom-auto-reaction::before {
-  content: ''; position: absolute; inset-block: 0; left: 50%; width: var(--reaction-width);
-  transform: translateX(-50%); background: var(--reaction-image) var(--reaction-position) 0 / var(--reaction-size) 100% no-repeat;
-}
+.kingdom-battle-auto .kingdom-fighter:not(.down) .arena.wrong .battle-sprite { animation: none !important; background-position: 50% 0; }
+.kingdom-battle-auto .kingdom-fighter:not(.down) .arena.wrong .battle-hero-warrior.battle-hero-male .battle-sprite { background-position: 20% 0; }
 .kingdom-hit-number {
   position: absolute; z-index: 9; top: 3px; right: 3px; padding: 2px 5px;
   border: 1px solid #fff; border-radius: 9px; background: #9a2548; color: #fff;
@@ -146,12 +139,19 @@ body[data-screen="kingdom"] .question-card h1 { overflow-wrap: anywhere; }
 .kingdom-plaza-actor { position:absolute;left:var(--x0);top:var(--y0);width:0;height:0;animation:plaza-roam var(--route-duration) linear var(--route-delay) infinite; }
 .plaza-character-shadow { position:absolute;left:-22px;top:-5px;width:44px;height:13px;border-radius:50%;background:#504a8d24;filter:blur(2px); }
 .plaza-character-facing { display:block;position:absolute;width:0;height:0;animation:plaza-facing var(--route-duration) step-end var(--route-delay) infinite; }
-.plaza-character-body { position:absolute;left:0;bottom:0;width:0;height:104px;animation:plaza-breathe 2.4s ease-in-out infinite; }
-.plaza-character-art { display:block;height:104px;background-repeat:no-repeat;background-position:0 0;filter:drop-shadow(0 4px 3px #4c4b6824); }
-.plaza-character-art.has-idle-strip { animation:plaza-idle-frames 1.4s steps(1,end) infinite alternate; }
+.arena.plaza-character-body { --sd-height:80.438px;--sd-ground:0px;display:block;position:absolute;left:0;bottom:0;width:0;height:0;overflow:visible;background:none;border:0;animation:plaza-breathe 2.4s ease-in-out infinite; }
+.arena.plaza-character-body::before,.arena.plaza-character-body::after,.arena.plaza-character-body>.battle-hero::before { display:none; }
+.plaza-character-body .battle-sprite { filter:drop-shadow(0 4px 3px #4c4b6824); }
+.plaza-character-body:not(.wrong) .battle-hero-pugilist.battle-hero-male:not(.battle-skin-pugilist_crystal_noir_skin) { --sd-cell-ratio:1.136095;--sd-foot-padding:.020833; }
+.plaza-character-body:not(.wrong) .battle-hero-pugilist.battle-hero-male:not(.battle-skin-pugilist_crystal_noir_skin) .battle-sprite { background-image:url('assets/characters/pugilist/char_pugilist_male_sd_idle.png');background-size:100% 100%; }
+.plaza-character-body:not(.wrong) .battle-hero-pugilist.battle-hero-female:not(.battle-skin-pugilist_crystal_rose_skin) .battle-sprite { background-image:url('assets/characters/fighter/char_fighter_female_sd_idle.png');background-size:100% 100%; }
+.plaza-character-body:not(.wrong) .battle-hero-ranger.battle-hero-male { --sd-cell-ratio:1.167883;--sd-foot-padding:.034375; }
+.plaza-character-body:not(.wrong) .battle-hero-ranger.battle-hero-male .battle-sprite { background-image:url('assets/characters/ranger/char_ranger_male_sd_idle.png');background-size:100% 100%; }
+.plaza-character-body:not(.wrong) .battle-hero-ranger.battle-hero-female:not(.battle-skin-ranger_violet_crystal_skin) { --sd-cell-ratio:1.207547;--sd-foot-padding:.040625; }
+.plaza-character-body:not(.wrong) .battle-hero-ranger.battle-hero-female:not(.battle-skin-ranger_violet_crystal_skin) .battle-sprite { background-image:url('assets/characters/ranger/char_ranger_female_sd_idle.png');background-size:100% 100%; }
 .kingdom-plaza-actor.is-down { left:var(--down-x); top:72%; animation:none; }
-.kingdom-plaza-actor.is-down :is(.plaza-character-facing,.plaza-character-body) { animation:none; }
-.kingdom-plaza-actor.is-down .plaza-character-art { background-position:100% 0; }
+.kingdom-plaza-actor.is-down :is(.plaza-character-facing,.arena.plaza-character-body) { animation:none; }
+#kingdom-plaza .plaza-character-body.wrong .battle-sprite { animation:none !important;background-position:100% 0 !important; }
 .plaza-character-name { position:absolute;top:5px;left:0;transform:translateX(-50%);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffffd9;border:1px solid #d9d6eb;border-radius:10px;padding:3px 8px;font-size:10px;font-weight:800;color:#4e486f; }
 .plaza-missing { color:#74718a;font-size:11px; }
 .kingdom-plaza-decoration-hint { position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:#6f718f;z-index:10; }
@@ -162,6 +162,5 @@ body[data-screen="kingdom"] .question-card h1 { overflow-wrap: anywhere; }
 @keyframes plaza-roam { 0%,100%{left:var(--x0);top:var(--y0)}20%,25%{left:var(--x1);top:var(--y1)}45%,50%{left:var(--x2);top:var(--y2)}70%,75%{left:var(--x3);top:var(--y3)}95%{left:var(--x0);top:var(--y0)} }
 @keyframes plaza-facing { 0%,100%{transform:scaleX(var(--face0))}25%{transform:scaleX(var(--face1))}50%{transform:scaleX(var(--face2))}75%{transform:scaleX(var(--face3))} }
 @keyframes plaza-breathe { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)} }
-@keyframes plaza-idle-frames { from{background-position:0 0}to{background-position:100% 0} }
 @media(max-width:360px) { .kingdom-ore-bar{padding:12px;gap:8px}.kingdom-ore-bar strong{font-size:22px}.kingdom-ore-production progress{width:94px} }
-@media(prefers-reduced-motion:reduce) { .kingdom-plaza-actor,.plaza-character-facing,.plaza-character-body,.plaza-character-art.has-idle-strip{animation:none}.plaza-character-facing{transform:scaleX(var(--face0))} }
+@media(prefers-reduced-motion:reduce) { .kingdom-plaza-actor,.plaza-character-facing,.arena.plaza-character-body{animation:none}.plaza-character-facing{transform:scaleX(var(--face0))} }
