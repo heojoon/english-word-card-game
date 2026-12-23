@@ -1,0 +1,17 @@
+{
+  "tool": "built-in image_gen",
+  "runtimeSize": [
+    128,
+    128
+  ],
+  "displaySize": [
+    36,
+    36
+  ],
+  "background": "transparent alpha",
+  "referenceImages": [
+    "ui_nav_dungeon_v1.webp",
+    "ui_nav_gear_v1.webp"
+  ],
+  "prompt": "Create one new square 1:1 transparent raster bottom-navigation icon for Crystal Quest, the exact same game UI icon family as the two attached style references (compass and equipment shield). The siege/kingdom glyph is a compact front three-quarter fortified castle gate with two clearly readable crenellated towers and a large arched gate, with a tiny cyan faceted crystal above the gate. Use the references’ painted enamel and polished crystal surfaces, deep indigo perimeter strokes, saturated violet/cyan blue enamel, pale silver highlights, restrained antique gold trim, bold rounded forms, minimal readable geometry. Single centered isolated icon, subject fills about 90% of a square canvas with even transparent padding, like the references. It must read at 36 pixels. Keep all the silhouette inside the canvas, especially crenellations. No text, no numerals, no background, no ground plane, no enclosing badge, no separate objects. Transparent alpha with clean antialiased edges."
+}

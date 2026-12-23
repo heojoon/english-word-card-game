@@ -1,3 +1,4 @@
+#nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 #nav>button{min-height:60px;gap:2px;padding:5px 4px;color:var(--muted)}
 #nav>button[aria-current=page]{color:var(--violet)}
 #nav .footer-menu-icon{display:block;flex:none;width:36px;height:36px;object-fit:contain;pointer-events:none;opacity:.8;filter:saturate(.8)}

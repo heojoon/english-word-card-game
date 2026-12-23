@@ -4,8 +4,9 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../kingdom.js',import.meta.url),'utf8');
 function setup(account=true){
-  const calls=[],timers=new Map(),sync=[],toasts=[];let id=0,renders=0;
-  const context=vm.createContext({console,Date,document:{getElementById:()=>null,querySelector:()=>null},
+  const calls=[],timers=new Map(),sync=[],toasts=[];let id=0,renders=0,now=Date.now();
+  class TestDate extends Date { static now(){return now;} }
+  const context=vm.createContext({console,Date:TestDate,document:{getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[]},
     setInterval:fn=>{timers.set(++id,fn);return id;},clearInterval:id=>timers.delete(id),
     setTimeout:fn=>{fn();return ++id;},confirm:()=>true});
   vm.runInContext(source,context);
@@ -15,7 +16,7 @@ function setup(account=true){
   const host={account:()=>account,rpc:async(name,args)=>{calls.push({name,args});return typeof response==='function'?response(name,args):response;},
     render(){renders++;},sync:data=>sync.push(data),toast:t=>toasts.push(t),portrait:()=>'',sprite:()=>'',reducedMotion:()=>true};
   return {api:context.WORDORIA_KINGDOM,ui:context.WORDORIA_KINGDOM.create(host),calls,timers,sync,toasts,member,status,
-    response:value=>{response=value;},document:context.document,renderCount:()=>renders};
+    response:value=>{response=value;},document:context.document,renderCount:()=>renders,time:()=>now,setTime:value=>{now=value;}};
 }
 test('loot spans 10–300, increases with margin and never exceeds available crystals',()=>{
   const {api}=setup();
@@ -44,7 +45,7 @@ test('busy requests cannot double-submit and ambiguous failures offer state reco
   const s=setup();await s.ui.load();let resolve;
   s.response(()=>new Promise(r=>{resolve=r;}));
   const pending=s.ui.act('start',{id:'target'});await s.ui.act('start',{id:'target'});
-  assert.equal(s.calls.filter(x=>x.name==='kingdom_start').length,1);
+  assert.equal(s.calls.filter(x=>x.name==='kingdom_start_mode').length,1);
   resolve({id:'battle',turn:0,state:'active',expires_at:new Date(Date.now()+120000).toISOString(),attacker:[s.member],defender:[s.member],question:{prompt:'word',choices:[]}});await pending;
   s.response(()=>{throw Error('network timeout');});await s.ui.act('answer',{index:'0'});
   assert.equal(s.ui.active(),true);assert.match(s.ui.render(),/전투 상태 다시 확인/);s.ui.dispose();
@@ -151,5 +152,57 @@ test('deployed characters use current roster vitals and their displayed powers s
   assert.match(summary,/<b>Crystal Team<\/b><span class="kingdom-team-power">팀 전투력 <strong>6,400<\/strong>/);
   assert.match(summary,/<b>First<\/b>.*?HP 0\/4 · MP 0\/1.*?전투력 1,000.*?<b>Second<\/b>.*?HP 2\/4 · MP 1\/1.*?전투력 2,000.*?<b>Third<\/b>.*?HP 3\/4 · MP 1\/1.*?전투력 3,400/s);
   assert.doesNotMatch(summary,/1,200/);
+  s.ui.dispose();
+});
+test('automatic replay moves only the indicated turn and applies vitals on contact',()=>{
+  const s=setup();
+  const a={...s.member,id:'a'};
+  const b={...s.member,id:'b'};
+  const battle={attacker:[a,b],defender:[b,a],events:[
+    {at:0,side:1,slot:0,target_side:2,target:0,skill:'slash',damage:2,mp:0,hp:2},
+    {at:1100,side:2,slot:0,target_side:1,target:0,skill:'attack',damage:1,mp:1,hp:3},
+    {at:2200,side:1,slot:1,target_side:2,target:0,skill:'fire',damage:2,mp:0,hp:0}
+  ]};
+  const frame=ms=>s.api.autoFrame(battle,ms);
+  assert.equal(frame(0).phase,'windup');
+  assert.equal(frame(479).teams[1][0].hp,4);
+  assert.equal(frame(480).phase,'impact');
+  assert.equal(frame(480).teams[1][0].hp,2);
+  assert.equal(frame(1580).teams[0][0].hp,3);
+  assert.equal(frame(2680).teams[1][0].hp,0);
+  assert.equal(frame(2680).event.slot,1);
+  assert.equal(a.hp,4);
+  assert.equal(s.api.autoFrame(battle,200,true).teams[1][0].hp,2);
+});
+test('an administrator can test at the limit without sending a settlement or syncing results',async()=>{
+  const s=setup();
+  const origin=s.time(),started=new Date(origin).toISOString();
+  const defender={...s.member,id:'enemy'};
+  s.status.kingdom={id:'kingdom',name:'Our kingdom',plaza_id:3,character_ids:['hero'],team:[s.member]};
+  s.status.is_admin=true;s.status.remaining=0;
+  s.status.test_targets=[{id:'enemy-kingdom',name:'Enemy',team:[defender],power:1200}];
+  await s.ui.load();
+  let markup=s.ui.render();
+  assert.match(markup,/plaza-3\.png/);
+  assert.match(markup,/data-mode="test"/);
+  assert.doesNotMatch(markup,/data-mode="real"/);
+  const active={mode:'test',state:'active',server_now:started,started_at:started,
+    expires_at:new Date(origin+1100).toISOString(),attacker:[s.member],defender:[defender],
+    defender_name:'Enemy',plaza_id:4,test_won:true,
+    events:[{at:0,side:1,slot:0,target_side:2,target:0,damage:4,skill:'slash',mp:0,hp:0}]};
+  s.response(active);
+  const beforeSync=s.sync.length;
+  await s.ui.act('start',{id:'enemy-kingdom',mode:'test'});
+  assert.equal(s.calls.at(-1).args.p_mode,'test');
+  markup=s.ui.render();
+  assert.match(markup,/자동 왕국 전투/);
+  assert.match(markup,/plaza-4\.png/);
+  assert.doesNotMatch(markup,/question-card/);
+  s.setTime(origin+1100);
+  for(const tick of [...s.timers.values()])tick();
+  assert.equal(s.ui.active(),false);
+  assert.match(s.ui.render(),/테스트 결과는 저장되지 않아요/);
+  assert.equal(s.sync.length,beforeSync);
+  assert.equal(s.calls.filter(c=>c.name==='kingdom_action').length,0);
   s.ui.dispose();
 });

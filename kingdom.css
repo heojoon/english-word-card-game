@@ -60,7 +60,6 @@ body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
 .kingdom-target-team { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
 .kingdom-target-team span { background: #eeecff; border-radius: 12px; font-size: 12px; padding: 7px 10px; }
 .kingdom-target .primary,.kingdom-result .primary { width: 100%; }
-.home-kingdom { width: 100%; margin: 0 0 18px; }
 .kingdom-history { list-style: none; margin: 0; padding: 0; }
 .kingdom-history li { display: grid; gap: 5px; padding: 12px 0; border-bottom: 1px solid #e9e6f5; }
 .kingdom-history li:last-child { border: 0; }
@@ -82,6 +81,44 @@ body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
 .kingdom-enemies .kingdom-sprite-arena { transform: scaleX(-1); }
 .kingdom-fighter.down { opacity: .5; }
 .kingdom-fighter.down .battle-sprite { animation-play-state: paused !important; background-position: 100% 0 !important; }
+.kingdom-auto-labels { display: grid; grid-template-columns: 1fr 1fr; text-align: center; color: var(--kingdom-violet); font-size: 13px; font-weight: 800; margin: 10px 0 6px; }
+.kingdom-battle-auto {
+  min-height: 300px;
+  align-items: center;
+  padding: 16px 7px;
+  background: linear-gradient(180deg,#ece9ff22,#efecff72 58%,#e5f9f6db),
+    var(--kingdom-plaza-image) center bottom / cover;
+  box-shadow: inset 0 0 0 1px #e3e0f8, 0 8px 28px #5751d820;
+}
+.kingdom-battle-auto .kingdom-side { gap: 9px 5px; }
+.kingdom-battle-auto .kingdom-fighter { width: calc(50% - 3px); min-width: min(58px,100%); padding: 2px; border-radius: 14px; background: #f7f7ffda; }
+.kingdom-battle-auto .kingdom-fighter.is-acting { box-shadow: inset 0 0 0 2px #7868ef, 0 0 12px #dcd6ffb3; }
+.kingdom-battle-auto .kingdom-fighter.down { opacity: 1; background: #f7f7ffc9; }
+.kingdom-battle-auto .kingdom-sprite-arena { height: 82px; }
+.kingdom-battle-auto .kingdom-sprite-arena.hit .battle-hero .battle-sprite { animation-delay: 0s !important; animation-duration: .45s !important; }
+.kingdom-battle-auto .kingdom-sprite-arena .battle-hero { transform: scale(.50); }
+.kingdom-auto-reaction {
+  position: absolute; left: 50%; bottom: 0; width: 72px; height: 72px;
+  transform: translateX(-50%); pointer-events: none;
+}
+.kingdom-auto-reaction::before {
+  content: ''; position: absolute; inset-block: 0; left: 50%; width: var(--reaction-width);
+  transform: translateX(-50%); background: var(--reaction-image) var(--reaction-position) 0 / var(--reaction-size) 100% no-repeat;
+}
+.kingdom-hit-number {
+  position: absolute; z-index: 9; top: 3px; right: 3px; padding: 2px 5px;
+  border: 1px solid #fff; border-radius: 9px; background: #9a2548; color: #fff;
+  font-weight: 900; font-size: 13px;
+}
+.kingdom-hit-number.healed { background: #166959; }
+.kingdom-enemies .kingdom-hit-number { transform: scaleX(-1); }
+.kingdom-battle-auto[data-skill="ice"] .is-acting { box-shadow: inset 0 0 0 2px #5cbddd, 0 0 12px #b7f3ff; }
+.kingdom-battle-auto[data-skill="aria"] .is-acting { box-shadow: inset 0 0 0 2px #49a891, 0 0 12px #b4f8e6; }
+.kingdom-invasion-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.kingdom-invasion-actions :is(.primary,.secondary) { flex: 1 1 auto; width: auto; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  .kingdom-battle-auto .kingdom-sprite-arena.hit .battle-hero .battle-sprite { animation-duration: .16s !important; }
+}
 .kingdom-feedback { min-height: 24px; text-align: center; color: var(--kingdom-violet); font-size: 14px; font-weight: 800; }
 .kingdom-skills { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
 .kingdom-skills .secondary { flex: 1 1 100px; min-height: 44px; padding: 10px 6px; font-size: 11px; }
@@ -99,28 +136,13 @@ body[data-screen="kingdom"] .question-card h1 { overflow-wrap: anywhere; }
 .kingdom-ore-production b { font-size:12px;color:var(--kingdom-violet); }
 .kingdom-ore-production small { font-size:10px;color:#74718a; }
 .kingdom-ore-production progress { height:5px;width:110px;accent-color:var(--kingdom-mint); }
-.kingdom-plaza { position:relative;isolation:isolate;height:430px;min-height:340px;overflow:hidden;border:1px solid #d5d7ef;border-radius:28px;background:#e4f1fa;box-shadow:0 12px 30px #5751d818; }
-.kingdom-plaza-background { position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#cce7fc,#edf0ff 35%,#d8ede5 36%,#d4e2e6 100%); }
-.plaza-hill { position:absolute;top:25%;width:75%;height:31%;border-radius:55% 60% 0 0;background:linear-gradient(150deg,#a7cfc6,#bedbd3); }
-.plaza-hill-left { left:-28%;transform:rotate(-13deg); }
-.plaza-hill-right { right:-29%;transform:rotate(16deg);background:linear-gradient(200deg,#c1ccdf,#a8cfcf); }
-.plaza-palace { position:absolute;top:23%;left:50%;width:128px;height:105px;transform:translateX(-50%);border:2px solid #c3c9ea;border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(100deg,#fafaff,#dce3f6);box-shadow:inset -9px 0 0 #cbd1ee; }
-.plaza-palace::before { content:'';position:absolute;left:34px;bottom:0;width:57px;height:64px;border-radius:30px 30px 0 0;background:linear-gradient(150deg,#9b98d9,#6669b5);box-shadow:inset 0 0 0 6px #ececff; }
-.plaza-palace > i { position:absolute;bottom:0;width:27px;height:129px;background:linear-gradient(90deg,#f7f7ff,#cbd5ef);border:2px solid #c6cceb;border-radius:6px 6px 0 0; }
-.plaza-palace > i:first-child { left:-18px; }.plaza-palace > i:last-child { right:-18px; }
-.plaza-palace > i::before { content:'';position:absolute;left:-6px;top:-29px;width:36px;height:35px;background:linear-gradient(115deg,#aaa5ec,#666ad0);clip-path:polygon(50% 0,100% 100%,0 100%); }
-.plaza-palace > b { position:absolute;top:-23px;left:51px;width:24px;height:34px;background:linear-gradient(120deg,#b7fbf2,#8d88e5);clip-path:polygon(50% 0,100% 35%,65% 100%,25% 83%,0 30%);filter:drop-shadow(0 0 10px #60d9cf); }
-.plaza-ground { position:absolute;left:-30%;right:-30%;top:47%;height:76%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 45% 18%,#f8f8ff,#dfe4f1 52%,#c6d7df);border-top:3px solid #f7f7ff;box-shadow:0 -12px 35px #bdcfd942; }
-.plaza-ring { position:absolute;left:15%;right:15%;top:59%;height:22%;border:2px solid #bfc6e4;border-radius:50%;box-shadow:0 0 0 12px #eceefa88,0 0 0 14px #cdd3e566,inset 0 0 24px #b5aee129; }
-.plaza-garden { position:absolute;top:44%;width:105px;height:55px;border-radius:60% 50% 40% 40%;background:radial-gradient(ellipse at 30% 20%,#8ed5c4,#66aa9e);box-shadow:inset 0 -8px 0 #519b9438; }
-.plaza-garden-left { left:-32px;transform:rotate(-10deg); }.plaza-garden-right { right:-32px;transform:rotate(10deg); }
-.kingdom-plaza-title { position:absolute;top:22px;left:12px;right:12px;z-index:10;text-align:center;text-shadow:0 2px 0 #fff8; }
-.kingdom-plaza-title > span { font-size:9px;letter-spacing:.18em;font-weight:800;color:#68659b; }
-.kingdom-plaza-title h2 { margin:5px 0;font-size:25px;color:#34316e;overflow-wrap:anywhere; }
-.kingdom-plaza-title > small { font-size:10px;color:#73708e; }
+.kingdom-plaza { position:relative;isolation:isolate;height:clamp(300px,75vw,430px);overflow:hidden;border:1px solid #d5d7ef;border-radius:28px;background:#e4f1fa;box-shadow:0 12px 30px #5751d818; }
+.kingdom-plaza-background { position:absolute;inset:0;z-index:0;background:var(--kingdom-plaza-image) center bottom / cover no-repeat; }
+.kingdom-plaza-title { position:absolute;top:14px;left:14px;z-index:10;border:1px solid #ffffffcf;border-radius:12px;background:#f7f7ffe8;padding:5px 10px; }
+.kingdom-plaza-title h2 { margin:0;color:#34316e;font-size:13px; }
 .kingdom-plaza-decoration,.kingdom-plaza-foreground { position:absolute;inset:0;pointer-events:none; }
 .kingdom-plaza-decoration { z-index:1; }.kingdom-plaza-foreground { z-index:8; }
-.kingdom-plaza-walkable { position:absolute;inset:40% 26% 16%;z-index:3; }
+.kingdom-plaza-walkable { position:absolute;inset:76% 18% 9%;z-index:3; }
 .kingdom-plaza-actor { position:absolute;left:var(--x0);top:var(--y0);width:0;height:0;animation:plaza-roam var(--route-duration) linear var(--route-delay) infinite; }
 .plaza-character-shadow { position:absolute;left:-22px;top:-5px;width:44px;height:13px;border-radius:50%;background:#504a8d24;filter:blur(2px); }
 .plaza-character-facing { display:block;position:absolute;width:0;height:0;animation:plaza-facing var(--route-duration) step-end var(--route-delay) infinite; }
@@ -141,5 +163,5 @@ body[data-screen="kingdom"] .question-card h1 { overflow-wrap: anywhere; }
 @keyframes plaza-facing { 0%,100%{transform:scaleX(var(--face0))}25%{transform:scaleX(var(--face1))}50%{transform:scaleX(var(--face2))}75%{transform:scaleX(var(--face3))} }
 @keyframes plaza-breathe { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)} }
 @keyframes plaza-idle-frames { from{background-position:0 0}to{background-position:100% 0} }
-@media(max-width:360px) { .kingdom-plaza { height:380px; }.kingdom-plaza-title h2{font-size:22px}.kingdom-ore-bar{padding:12px;gap:8px}.kingdom-ore-bar strong{font-size:22px}.kingdom-ore-production progress{width:94px} }
+@media(max-width:360px) { .kingdom-ore-bar{padding:12px;gap:8px}.kingdom-ore-bar strong{font-size:22px}.kingdom-ore-production progress{width:94px} }
 @media(prefers-reduced-motion:reduce) { .kingdom-plaza-actor,.plaza-character-facing,.plaza-character-body,.plaza-character-art.has-idle-strip{animation:none}.plaza-character-facing{transform:scaleX(var(--face0))} }
