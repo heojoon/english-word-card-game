@@ -1,9 +1,47 @@
 /* Direction 01 / Crystal Quest. Keep the learning prompt clearer than the scenery. */
 body[data-screen="kingdom"] { --kingdom-ink: #24214c; --kingdom-violet: #5751d8; --kingdom-mint: #60d9cf; --kingdom-surface: #f7f7ff; }
 body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
+.kingdom-title-line { display: flex; align-items: center; gap: 12px; }
+.kingdom-title-line h1 { min-width: 0; overflow-wrap: anywhere; }
+.kingdom-flag {
+  --flag-light: #8a76ee;
+  --flag-dark: #4435a5;
+  --flag-trim: #e6ddff;
+  position: relative; display: grid; place-items: center; flex: 0 0 auto;
+  width: 35px; height: 43px; color: var(--flag-trim);
+  background: linear-gradient(105deg,#fff2,transparent 40%,#29164e29 63%,transparent 80%),
+    linear-gradient(160deg,var(--flag-light),var(--flag-dark));
+  clip-path: polygon(0 0,100% 0,100% 77%,50% 100%,0 77%);
+  box-shadow: inset 0 3px var(--flag-trim);
+}
+.kingdom-flag[data-color="mint"] { --flag-light:#51bfae; --flag-dark:#15596b; --flag-trim:#dcfff4; }
+.kingdom-flag[data-color="blue"] { --flag-light:#638de0; --flag-dark:#293d8e; --flag-trim:#e0f6ff; }
+.kingdom-flag[data-color="rose"] { --flag-light:#d66caa; --flag-dark:#802565; --flag-trim:#ffe5f5; }
+.kingdom-flag[data-color="gold"] { --flag-light:#dc944c; --flag-dark:#8c4a33; --flag-trim:#fff1be; }
+.kingdom-flag::before { content:""; position:absolute; inset:6px 3px 8px; border-inline:1px solid currentColor; opacity:.48; }
+.kingdom-flag > i { width: 60%; height: 52%; margin-bottom: 3px; background: linear-gradient(150deg,#fff,var(--flag-trim) 44%,color-mix(in srgb,var(--flag-trim),var(--flag-light) 65%)); }
+.kingdom-flag [data-emblem="crystal"] { clip-path: polygon(50% 0,88% 30%,85% 66%,50% 100%,15% 66%,12% 30%); }
+.kingdom-flag [data-emblem="star"] { clip-path: polygon(50% 0,62% 35%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 35%); }
+.kingdom-flag [data-emblem="moon"] { border-radius: 50%; mask-image: radial-gradient(circle at 79% 30%,transparent 42%,#000 46%); }
+.kingdom-flag [data-emblem="crown"] { clip-path: polygon(0 20%,28% 43%,50% 9%,72% 43%,100% 20%,87% 85%,13% 85%); }
+.kingdom-flag [data-emblem="wings"] { clip-path: polygon(0 12%,40% 30%,50% 52%,60% 30%,100% 12%,91% 51%,76% 69%,61% 74%,50% 95%,39% 74%,24% 69%,9% 51%); }
+.kingdom-flag [data-emblem="flower"] { clip-path: polygon(50% 2%,64% 29%,93% 17%,88% 49%,100% 68%,72% 75%,50% 98%,28% 75%,0 68%,12% 49%,7% 17%,36% 29%); }
+.kingdom-flag-picker { min-width: 0; margin: 14px 0; padding: 0; border: 0; }
+.kingdom-flag-picker legend { padding: 0; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+.kingdom-flag-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(44px,1fr)); gap: 5px; margin-top: 6px; }
+.kingdom-flag-option { position: relative; display: inline-grid; cursor: pointer; }
+.kingdom-flag-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.kingdom-flag-option > span { display: grid; place-items: center; min-height: 44px; padding: 3px 6px; font-size: 12px; font-weight: 800; border: 2px solid #dedbee; border-radius: 12px; background: #fff; }
+.kingdom-flag-option .kingdom-flag { width: 26px; height: 32px; }
+.kingdom-flag-option input:checked + span { border-color: var(--kingdom-violet); background: #eeecff; }
+.kingdom-flag-option input:focus-visible + span { outline: 3px solid var(--kingdom-mint); outline-offset: -3px; }
 .kingdom-summary { background: linear-gradient(145deg,#fff,var(--kingdom-surface)); border: 1px solid #e3e0f8; box-shadow: 0 8px 28px #5751d80e; }
-.kingdom-summary > .row > b { font-size: 22px; overflow-wrap: anywhere; }
-.kingdom-summary > .row > span { color: var(--kingdom-violet); white-space: nowrap; font-weight: 800; }
+.kingdom-team-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kingdom-team-heading > b { font-size: 22px; min-width: 0; overflow-wrap: anywhere; }
+.kingdom-team-power { flex-shrink: 0; padding: 6px 10px; border-radius: 12px; background: #eeecff; color: var(--kingdom-violet); font-size: 12px; }
+.kingdom-team-power strong { font-size: 14px; }
+.kingdom-summary-meta { gap: 8px; }
+.kingdom-summary-meta > span { color: var(--kingdom-violet); white-space: nowrap; font-weight: 800; }
 .kingdom-roster { display: grid; gap: 10px; margin: 16px 0; }
 .kingdom-member { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; text-align: left; color: inherit; background: #fff; border: 1px solid #dedbee; border-radius: 18px; min-height: 88px; }
 .kingdom-member.selected { border: 2px solid var(--kingdom-violet); background: #eeecff; }
@@ -14,6 +52,7 @@ body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
 .kingdom-member > span { display: grid; gap: 4px; min-width: 0; }
 .kingdom-member b { overflow-wrap: anywhere; }
 .kingdom-member small { font-size: 12px; color: #5e5975; }
+.kingdom-member .kingdom-power { color: var(--kingdom-violet); font-weight: 800; }
 .kingdom-member > strong { margin-left: auto; flex: 0 0 auto; font-size: 12px; color: var(--kingdom-violet); }
 .kingdom-targets .section-heading,.kingdom-battle-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .kingdom-target h3 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
@@ -88,6 +127,9 @@ body[data-screen="kingdom"] .question-card h1 { overflow-wrap: anywhere; }
 .plaza-character-body { position:absolute;left:0;bottom:0;width:0;height:104px;animation:plaza-breathe 2.4s ease-in-out infinite; }
 .plaza-character-art { display:block;height:104px;background-repeat:no-repeat;background-position:0 0;filter:drop-shadow(0 4px 3px #4c4b6824); }
 .plaza-character-art.has-idle-strip { animation:plaza-idle-frames 1.4s steps(1,end) infinite alternate; }
+.kingdom-plaza-actor.is-down { left:var(--down-x); top:72%; animation:none; }
+.kingdom-plaza-actor.is-down :is(.plaza-character-facing,.plaza-character-body) { animation:none; }
+.kingdom-plaza-actor.is-down .plaza-character-art { background-position:100% 0; }
 .plaza-character-name { position:absolute;top:5px;left:0;transform:translateX(-50%);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffffd9;border:1px solid #d9d6eb;border-radius:10px;padding:3px 8px;font-size:10px;font-weight:800;color:#4e486f; }
 .plaza-missing { color:#74718a;font-size:11px; }
 .kingdom-plaza-decoration-hint { position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:#6f718f;z-index:10; }

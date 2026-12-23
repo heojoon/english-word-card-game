@@ -5,11 +5,11 @@ import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../kingdom.js',import.meta.url),'utf8');
 function setup(account=true){
   const calls=[],timers=new Map(),sync=[],toasts=[];let id=0,renders=0;
-  const context=vm.createContext({console,Date,document:{getElementById:()=>null},
+  const context=vm.createContext({console,Date,document:{getElementById:()=>null,querySelector:()=>null},
     setInterval:fn=>{timers.set(++id,fn);return id;},clearInterval:id=>timers.delete(id),
     setTimeout:fn=>{fn();return ++id;},confirm:()=>true});
   vm.runInContext(source,context);
-  const member={id:'hero',name:'<img onerror=alert(1)>',class:'warrior',avatar_variant:'male',hp:4,hp_max:4,mp:1,mp_max:1};
+  const member={id:'hero',name:'<img onerror=alert(1)>',class:'warrior',avatar_variant:'male',hp:4,hp_max:4,mp:1,mp_max:1,power:1200};
   const status={balance:1000,remaining:3,kingdom:null,roster:[member],targets:[],history:[],battle:null};
   let response=status;
   const host={account:()=>account,rpc:async(name,args)=>{calls.push({name,args});return typeof response==='function'?response(name,args):response;},
@@ -60,11 +60,42 @@ test('terminal server results stop the clock and synchronize winning recovery',a
 test('plaza sprites match the exact gender, PNG slot dimensions and alpha format',()=>{
   const {api}=setup();
   assert.equal(api.PLAZA_SPRITES.sniper.male,undefined);
-  for(const variants of Object.values(api.PLAZA_SPRITES))for(const [file,slots,idle,width,height] of Object.values(variants)){
+  for(const variants of [...Object.values(api.PLAZA_SPRITES),...Object.values(api.PLAZA_KNOCKDOWNS)])for(const [file,slots,idle,width,height] of Object.values(variants)){
     const png=readFileSync(new URL('../assets/characters/'+file,import.meta.url));
     assert.equal(png.readUInt32BE(16),slots*width,file);assert.equal(png.readUInt32BE(20),height,file);
     assert.equal(png[25],6,file+' must preserve RGBA');assert.ok(idle<=slots);
   }
+});
+test('the flag picker offers 30 styles and submits the selected ID or the random option',async()=>{
+  const s=setup();
+  await s.ui.load();
+  assert.deepEqual([...s.ui.render().matchAll(/name="kingdom-flag" value="(\d+)"/g)].map(m=>Number(m[1])),Array.from({length:31},(_,i)=>i));
+  assert.match(s.ui.render(),/value="0" checked/);
+  s.document.getElementById=()=>({value:'Crystal Team'});
+  s.document.querySelector=()=>({value:'30'});
+  await s.ui.act('toggle',{id:'hero'});
+  assert.match(s.ui.render(),/value="30" checked/);
+  s.response(action=>action==='kingdom_status'?s.status:'kingdom');
+  await s.ui.act('save');
+  assert.equal(s.calls.findLast(c=>c.name==='kingdom_save').args.p_flag_id,30);
+  s.document.querySelector=()=>({value:'0'});
+  await s.ui.act('save');
+  assert.equal(s.calls.findLast(c=>c.name==='kingdom_save').args.p_flag_id,null);
+});
+test('the saved flag appears before the kingdom title and zero HP holds a knockdown pose',async()=>{
+  const s=setup();
+  s.status.roster=[{...s.member,hp:0}];
+  s.status.kingdom={id:'kingdom',name:'My <kingdom>',flag_id:2,character_ids:['hero'],team:[s.member]};
+  await s.ui.load();
+  let markup=s.ui.render();
+  assert.match(markup,/<div class="kingdom-title-line"><span class="kingdom-flag"[^>]*>.*?<\/span><h1>My &lt;kingdom&gt;<\/h1>/);
+  assert.match(markup,/class="kingdom-plaza-actor is-down"[^>]*data-character-id="hero".*?char_warrior_male_sd_knockdown_strip\.png.*?쓰러짐/s);
+  s.status.roster=[s.member];
+  await s.ui.load();
+  markup=s.ui.render();
+  assert.match(markup,/class="kingdom-plaza-actor"[^>]*data-character-id="hero".*?char_warrior_male_sd_attack_strip\.png/s);
+  assert.doesNotMatch(markup,/is-down/);
+  s.ui.dispose();
 });
 test('plaza routes stay in the walkable area and differ between team members',()=>{
   const {api}=setup();
@@ -106,4 +137,19 @@ test('ore sync updates counters without replacing the roaming plaza, and stops w
   assert.equal(s.calls.at(-1).name,'kingdom_collect_ore');assert.equal(nodes['kingdom-ore-value'].textContent,'1');
   assert.equal(s.renderCount(),renders,'production must not restart plaza animation');
   delete nodes['kingdom-plaza'];tick();assert.equal(s.timers.size,0);
+});
+test('deployed characters use current roster vitals and their displayed powers sum beside the team name',async()=>{
+  const s=setup();
+  const first={...s.member,id:'first',name:'First',hp:0,mp:0,power:1000};
+  const second={...s.member,id:'second',name:'Second',hp:2,power:2000};
+  const third={...s.member,id:'third',name:'Third',hp:3,power:3400};
+  s.status.roster=[s.member,third,second,first];
+  s.status.kingdom={name:'Crystal Team',character_ids:['first','second','third'],
+    power:3,team:[first,second,third].map(c=>({...c,hp:c.hp_max,mp:c.mp_max,power:1}))};
+  await s.ui.load();
+  const summary=s.ui.render().split('class="panel kingdom-summary"')[1].split('</section>')[0];
+  assert.match(summary,/<b>Crystal Team<\/b><span class="kingdom-team-power">팀 전투력 <strong>6,400<\/strong>/);
+  assert.match(summary,/<b>First<\/b>.*?HP 0\/4 · MP 0\/1.*?전투력 1,000.*?<b>Second<\/b>.*?HP 2\/4 · MP 1\/1.*?전투력 2,000.*?<b>Third<\/b>.*?HP 3\/4 · MP 1\/1.*?전투력 3,400/s);
+  assert.doesNotMatch(summary,/1,200/);
+  s.ui.dispose();
 });
