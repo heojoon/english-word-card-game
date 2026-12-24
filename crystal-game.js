@@ -341,6 +341,21 @@
     const pet=itemById(equippedMap(c).pet);
     return `<div class="portrait"><img src="${imagePath(c)}" alt="${esc(characterDef(c).label)} ${variantOf(c)==='female'?'여성':'남성'} 캐릭터">${pet?.art_path?`<img class="portrait-pet" src="${esc(deployedAssetUrl(pet.art_path))}" alt="동행 펫 ${esc(pet.name)}">`:''}</div>`;
   }
+  function kingdomFaceThumbnail(c){
+    // The base portraits frame each face differently. Keep the crop tied to the stored variant.
+    const crops = {
+      warrior:{male:[43,22,250],female:[47,25,260]},
+      mage:{male:[42,33,320],female:[46,30,310]},
+      pugilist:{male:[56,25,250],female:[51,24,245]},
+      ranger:{male:[46,25,270],female:[47,26,265]},
+      sniper:{female:[50,21,260]},
+      bard:{male:[46,24,315],female:[35,25,315]}
+    };
+    const variant = variantOf(c);
+    const [x,y,zoom] = (Object.hasOwn(crops,c.class) ? crops[c.class] : crops.warrior)[variant];
+    const src = `assets/avatars/${characterDef(c).paths[variant]}?v=20260917-skins`;
+    return `<span class="kingdom-history-face"><img src="${esc(src)}" alt="" loading="lazy" style="--face-x:${x}%;--face-y:${y}%;--face-zoom:${zoom}%"></span>`;
+  }
   function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2400);}
   function modal(html,{closable=true,labelledBy}={}){
     if(page==='battle'&&run&&!run.done)pause();
@@ -1328,6 +1343,7 @@
     preloadAudio:ids=>window.wordoriaSound?.preloadAudio(ids),
     variant:variantOf,
     portrait:c=>portrait(characters.find(character=>character.id===c.id)||c),
+    faceThumbnail:kingdomFaceThumbnail,
     sprite:kingdomHeroMarkup,
     sync:data=>{
       if(Number.isFinite(data.balance))accountCrystals=data.balance;

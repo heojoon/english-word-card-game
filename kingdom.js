@@ -6,7 +6,7 @@
   const plazaPages = {
     team: {label:'전투 배치 멤버', icon:'M16 3 27 7v8c0 6-4 10-11 14-7-4-11-8-11-14V7Z M16 9v12m-6-6h12'},
     targets: {label:'침략할 왕국', icon:'M4 27V11h6v5h3V8h6v8h3v-5h6v16Z M13 27v-5a3 3 0 0 1 6 0v5 M16 8V3h8l-2 2.5L24 8h-5'},
-    history: {label:'공격·수비 기록', icon:'M8 5h12l5 5v17H8Z M20 5v5h5 M12 14h9m-9 4h9m-9 4h6'}
+    history: {label:'왕국 일지', icon:'M8 5h12l5 5v17H8Z M20 5v5h5 M12 14h9m-9 4h9m-9 4h6'}
   };
   const knockdownDelay = reduced => reduced ? 80 : 160;
   const AUTO_SKILLS = {
@@ -358,8 +358,42 @@
         <div class="kingdom-roster">${team.map(c=>member(c,false,true)).join('')}</div><button class="secondary" data-action="kingdom-edit" ${busy?'disabled':''}>팀·왕국 이름·깃발 변경</button>
       </section>`;
     }
+    function historyTeamMarkup(team, name, flag, won) {
+      return `<div class="kingdom-history-team">
+        <div class="kingdom-history-banner">${flagMarkup(flag)}<span><strong>${esc(name)}</strong> <span class="kingdom-history-outcome" data-won="${won}">(${won?'승리':'패배'})</span></span></div>
+        ${team?.length ? `<ul class="kingdom-history-roster">${team.map(c=>`<li>
+          ${host.faceThumbnail(c)}<span><b>${esc(c.name)}</b><small>LV.${Number(c.level)||1}</small></span>
+        </li>`).join('')}</ul>` : ''}
+      </div>`;
+    }
+    function historyEntryMarkup(h) {
+      const ownKingdom = status.kingdom;
+      const attackerWon = h.state === 'won';
+      const attacker = h.attacker_name ?? (h.attacking ? ownKingdom.name : h.opponent);
+      const defender = h.defender_name ?? (h.attacking ? h.opponent : ownKingdom.name);
+      const attackerFlag = h.attacker_flag_id ?? (h.attacking ? ownKingdom.flag_id : null);
+      const defenderFlag = h.defender_flag_id ?? (h.attacking ? null : ownKingdom.flag_id);
+      const loot = Number(h.loot) || 0;
+      const crystals = `${!loot ? '' : h.attacking ? '+' : '−'}◆ ${loot.toLocaleString('ko-KR')}`;
+      const seconds = Math.ceil(h.duration_ms / 1000);
+      const duration = h.duration_ms == null ? '—' : seconds < 60 ? `${seconds}초` : `${Math.floor(seconds / 60)}분 ${seconds % 60}초`;
+      const startedAt = new Date(h.created_at);
+      return `<li class="kingdom-history-entry">
+        <div class="kingdom-history-match">
+          <b>공격</b><span class="kingdom-history-arrow" aria-hidden="true">→</span><b>수비</b>
+          ${historyTeamMarkup(h.attacker, attacker, attackerFlag, attackerWon)}
+          <span class="kingdom-history-arrow kingdom-history-team-arrow" aria-hidden="true">→</span>
+          ${historyTeamMarkup(h.defender, defender, defenderFlag, !attackerWon)}
+        </div>
+        <div class="kingdom-history-meta">
+          <span>${!h.attacking && loot ? '잃은 크리스탈' : '획득 크리스탈'} <b>${crystals}</b></span>
+          <span>전투 시간 <b>${duration}</b></span>
+          <time datetime="${esc(h.created_at)}">${esc(startedAt.toLocaleString('ko-KR'))}</time>
+        </div>
+      </li>`;
+    }
     function historyMarkup() {
-      return `<section class="panel" aria-labelledby="kingdom-section-title">${status.history.length?`<ul class="kingdom-history">${status.history.map(h=>`<li><span>${h.attacking?'공격':'수비'} · ${esc(h.opponent)}</span><b>${h.state==='won'?(h.attacking?'승리':'패배'):(h.attacking?'패배':'방어 성공')} · ${h.attacking?'+':'−'}◆ ${h.loot}</b><small>${esc(new Date(h.created_at).toLocaleString('ko-KR'))}</small></li>`).join('')}</ul>`:'<p class="small">아직 전투 기록이 없어요.</p>'}</section>`;
+      return `<section class="panel" aria-labelledby="kingdom-section-title">${status.history.length ? `<ul class="kingdom-history">${status.history.map(historyEntryMarkup).join('')}</ul>` : '<p class="small">아직 전투 기록이 없어요.</p>'}</section>`;
     }
     function render() {
       const savedKingdom = status?.kingdom;

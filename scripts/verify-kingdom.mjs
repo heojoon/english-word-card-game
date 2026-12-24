@@ -20,7 +20,7 @@ function setup(account=true){
   const status={balance:1000,remaining:3,kingdom:null,roster:[member],targets:[],history:[],battle:null};
   let response=status;
   const host={account:()=>account,rpc:async(name,args)=>{calls.push({name,args});return typeof response==='function'?response(name,args):response;},
-    render(){renders++;},sync:data=>sync.push(data),toast:t=>toasts.push(t),portrait:()=>'',sprite:context.kingdomHeroMarkup,reducedMotion:()=>true,audio:id=>audio.push(id)};
+    render(){renders++;},sync:data=>sync.push(data),toast:t=>toasts.push(t),portrait:()=>'',faceThumbnail:c=>`<span data-portrait="${c.avatar_variant}"></span>`,sprite:context.kingdomHeroMarkup,reducedMotion:()=>true,audio:id=>audio.push(id)};
   return {api:context.WORDORIA_KINGDOM,ui:context.WORDORIA_KINGDOM.create(host),calls,timers,sync,toasts,audio,member,status,characters:context.characters,
     response:value=>{response=value;},document:context.document,renderCount:()=>renders,time:()=>now,setTime:value=>{now=value;}};
 }
@@ -162,9 +162,16 @@ test('the plaza icons open separate siege pages and return to the plaza',async()
   const s=setup();
   s.status.kingdom={name:'Crystal Team',character_ids:['hero']};
   s.status.targets=[{id:'enemy',name:'Enemy Kingdom',team:[s.member],power:1200}];
-  s.status.history=[{attacking:false,opponent:'Previous Opponent',state:'lost',loot:0,created_at:new Date().toISOString()}];
+  const created_at = new Date().toISOString();
+  s.status.history=[
+    {attacking:false,attacker_name:'Previous Opponent',attacker_flag_id:2,defender_name:'Crystal Team',defender_flag_id:8,
+      attacker:[{...s.member,level:12}],defender:[{...s.member,name:'Guardian',avatar_variant:'female',level:23}],
+      state:'won',loot:189,duration_ms:11600,created_at},
+    {attacking:true,opponent:'Legacy Opponent',state:'lost',loot:0,created_at}
+  ];
   await s.ui.load();
   const plaza=s.ui.render();
+  assert.match(plaza,/왕국 일지/);
   assert.deepEqual([...plaza.matchAll(/data-action="kingdom-page" data-page="([^"]+)"/g)].map(m=>m[1]),['team','targets','history']);
   assert.equal((plaza.match(/class="kingdom-menu-icon"/g)||[]).length,3);
   assert.doesNotMatch(plaza,/kingdom-roster|kingdom-targets|kingdom-history/);
@@ -188,8 +195,14 @@ test('the plaza icons open separate siege pages and return to the plaza',async()
   assert.match(s.ui.render(),/id="kingdom-plaza"/);
 
   await s.ui.act('page',{page:'history'});
-  assert.match(s.ui.render(),/<h1 id="kingdom-section-title">공격·수비 기록<\/h1>.*Previous Opponent/s);
-  assert.doesNotMatch(s.ui.render(),/kingdom-plaza"|kingdom-roster|kingdom-targets/);
+  const journal=s.ui.render();
+  assert.match(journal,/<h1 id="kingdom-section-title">왕국 일지<\/h1>/);
+  assert.match(journal,/<b>공격<\/b>.*→.*<b>수비<\/b>/s);
+  assert.match(journal,/수정빛 별 깃발.*Previous Opponent.*\(승리\).*data-portrait="male".*&lt;img onerror=alert\(1\)&gt;.*LV\.12/s);
+  assert.match(journal,/Crystal Team.*\(패배\).*data-portrait="female".*Guardian.*LV\.23/s);
+  assert.match(journal,/잃은 크리스탈 <b>−◆ 189<\/b>.*전투 시간 <b>12초<\/b>/s);
+  assert.match(journal,/Legacy Opponent.*획득 크리스탈 <b>◆ 0<\/b>.*전투 시간 <b>—<\/b>/s);
+  assert.doesNotMatch(journal,/kingdom-plaza"|kingdom-roster|kingdom-targets/);
   await s.ui.load({enter:true});
   assert.match(s.ui.render(),/id="kingdom-plaza"/);
 });

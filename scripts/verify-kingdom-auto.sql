@@ -5,7 +5,7 @@ declare
   owners uuid[]:=array[gen_random_uuid(),gen_random_uuid(),gen_random_uuid(),gen_random_uuid()];
   heroes uuid[]:=array[gen_random_uuid(),gen_random_uuid(),gen_random_uuid(),gen_random_uuid()];
   kingdom_ids uuid[]:='{}'; result jsonb; battle_id uuid; denied boolean:=false;
-  simulation jsonb; team jsonb; unit jsonb;
+  simulation jsonb; team jsonb; unit jsonb; journal jsonb;
 begin
   unit:='{"class":"warrior","hp":5000,"hp_max":5000,"mp":0,"mp_max":0,"damage":1}'::jsonb;
   team:=jsonb_build_array(unit,unit,unit);
@@ -60,6 +60,22 @@ begin
   assert (select hp from public.story_character_vitals where character_id=heroes[2])=
     (public.kingdom_character(heroes[2],true)->>'hp')::integer,'defender health recovery';
   assert public.kingdom_action(battle_id,0,'resume')->>'state'='won','settlement retry';
+
+  update public.kingdoms set name='Updated attacker',flag_id=30 where id=kingdom_ids[1];
+  journal:=public.kingdom_status()->'history'->0;
+  assert journal @> '{"attacking":true,"attacker_name":"Siege fixture 1","attacker_flag_id":1,"defender_flag_id":2,"state":"won"}',
+    'journal preserves battle-time team identity';
+  assert journal->'attacker'->0='{"name":"Hero 1","class":"warrior","avatar_variant":"male","level":1}'::jsonb,
+    'journal exposes only public roster details';
+  assert journal->'defender'->0->>'name'='Hero 2' and (journal->>'duration_ms')::integer between 1 and 30000,
+    'journal includes defenders and actual duration';
+  perform set_config('request.jwt.claim.sub',owners[2]::text,true);
+  assert public.kingdom_status()->'history'->0=journal||'{"attacking":false,"opponent":"Siege fixture 1"}'::jsonb,
+    'defender sees the same battle in attack-to-defense order';
+  perform set_config('request.jwt.claim.sub',owners[3]::text,true);
+  assert public.kingdom_status()->'history'='[]'::jsonb,'unrelated kingdoms cannot read journal entries';
+  update public.kingdoms set name='Siege fixture 1',flag_id=1 where id=kingdom_ids[1];
+  perform set_config('request.jwt.claim.sub',owners[1]::text,true);
 
   update public.profiles set role='admin' where user_id=owners[1];
   result:=public.kingdom_start_mode(kingdom_ids[2],'test');
