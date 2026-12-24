@@ -5,7 +5,7 @@
   const INVASION_ORE = 1000n;
   const plazaPages = {
     team: {label:'전투 배치 멤버', icon:'M16 3 27 7v8c0 6-4 10-11 14-7-4-11-8-11-14V7Z M16 9v12m-6-6h12'},
-    targets: {label:'침략할 왕국', icon:'M4 27V11h6v5h3V8h6v8h3v-5h6v16Z M13 27v-5a3 3 0 0 1 6 0v5 M16 8V3h8l-2 2.5L24 8h-5'},
+    targets: {label:'전쟁', icon:'M4 27V11h6v5h3V8h6v8h3v-5h6v16Z M13 27v-5a3 3 0 0 1 6 0v5 M16 8V3h8l-2 2.5L24 8h-5'},
     history: {label:'왕국 일지', icon:'M8 5h12l5 5v17H8Z M20 5v5h5 M12 14h9m-9 4h9m-9 4h6'}
   };
   const knockdownDelay = reduced => reduced ? 80 : 160;
@@ -337,8 +337,8 @@
         ${targets.length?targets.map(t=>{
           const real = realTargets.get(t.id);
           const realDisabled = busy||!real||!oreEnough||status.remaining<=0;
-          return `<article class="panel kingdom-target"><div class="row"><h3>${esc(t.name)}</h3>${real?`<b>최대 ◆ ${real.available}</b>`:''}</div>
-            <p>수비 전투력 ${t.power}</p><div class="kingdom-target-team">${t.team.map(c=>`<span>${esc(c.name)} · ${esc(labels[c.class]||c.class)}</span>`).join('')}</div>
+          return `<article class="panel kingdom-target"><div class="kingdom-target-heading">${flagMarkup(t.flag_id)}<h3>${esc(t.name)}</h3>
+            <strong>전투력 ${Number(t.power).toLocaleString('ko-KR')}</strong></div>
             <div class="kingdom-invasion-actions">${(!status.is_admin||status.remaining>0)?`<button class="primary" data-action="kingdom-start" data-mode="real" data-id="${esc(t.id)}" ${real&&status.remaining>0?'data-real-eligible':''} ${realDisabled?'disabled':''}>${status.is_admin?'진심':'침략하기'} · 광석 1,000</button>`:''}
             ${status.is_admin?`<button class="secondary" data-action="kingdom-start" data-mode="test" data-id="${esc(t.id)}" ${busy?'disabled':''}>테스트</button>`:''}</div></article>`;
         }).join(''):'<div class="panel empty-state">지금 침략할 수 있는 왕국이 없어요.</div>'}</section>`;

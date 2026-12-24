@@ -74,10 +74,9 @@ body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
 .kingdom-member .kingdom-power { color: var(--kingdom-violet); font-weight: 800; }
 .kingdom-member > strong { margin-left: auto; flex: 0 0 auto; font-size: 12px; color: var(--kingdom-violet); }
 .kingdom-targets .section-heading,.kingdom-battle-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.kingdom-target h3 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
-.kingdom-target .row > b { font-size: 13px; color: var(--kingdom-violet); white-space: nowrap; }
-.kingdom-target-team { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-.kingdom-target-team span { background: #eeecff; border-radius: 12px; font-size: 12px; padding: 7px 10px; }
+.kingdom-target-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.kingdom-target-heading h3 { flex: 1; min-width: 0; margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+.kingdom-target-heading strong { font-size: 13px; color: var(--kingdom-violet); white-space: nowrap; }
 .kingdom-target .primary,.kingdom-result .primary { width: 100%; }
 .kingdom-history { list-style: none; margin: 0; padding: 0; }
 .kingdom-history-entry { padding: 14px 0; border-bottom: 1px solid #e9e6f5; }

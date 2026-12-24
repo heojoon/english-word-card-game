@@ -161,7 +161,7 @@ test('a founded kingdom opens the plaza with separate layers and disabled future
 test('the plaza icons open separate siege pages and return to the plaza',async()=>{
   const s=setup();
   s.status.kingdom={name:'Crystal Team',character_ids:['hero']};
-  s.status.targets=[{id:'enemy',name:'Enemy Kingdom',team:[s.member],power:1200}];
+  s.status.targets=[{id:'enemy',name:'Enemy Kingdom',flag_id:2,team:[{name:'Hidden Defender'}],available:250,power:1200}];
   const created_at = new Date().toISOString();
   s.status.history=[
     {attacking:false,attacker_name:'Previous Opponent',attacker_flag_id:2,defender_name:'Crystal Team',defender_flag_id:8,
@@ -172,6 +172,7 @@ test('the plaza icons open separate siege pages and return to the plaza',async()
   await s.ui.load();
   const plaza=s.ui.render();
   assert.match(plaza,/왕국 일지/);
+  assert.match(plaza,/data-page="targets"[^>]*>.*?<span>전쟁<\/span>/s);
   assert.deepEqual([...plaza.matchAll(/data-action="kingdom-page" data-page="([^"]+)"/g)].map(m=>m[1]),['team','targets','history']);
   assert.equal((plaza.match(/class="kingdom-menu-icon"/g)||[]).length,3);
   assert.doesNotMatch(plaza,/kingdom-roster|kingdom-targets|kingdom-history/);
@@ -187,8 +188,11 @@ test('the plaza icons open separate siege pages and return to the plaza',async()
   assert.match(s.ui.render(),/id="kingdom-plaza"/);
 
   await s.ui.act('page',{page:'targets'});
-  assert.match(s.ui.render(),/<h1 id="kingdom-section-title">침략할 왕국<\/h1>.*Enemy Kingdom/s);
-  assert.doesNotMatch(s.ui.render(),/kingdom-plaza"|kingdom-roster|kingdom-history/);
+  const war=s.ui.render();
+  assert.match(war,/<h1 id="kingdom-section-title">전쟁<\/h1>/);
+  assert.match(war,/수정빛 별 깃발.*<h3>Enemy Kingdom<\/h3>\s*<strong>전투력 1,200<\/strong>/s);
+  assert.match(war,/data-action="kingdom-start" data-mode="real" data-id="enemy"/);
+  assert.doesNotMatch(war,/Hidden Defender|최대 ◆|kingdom-plaza"|kingdom-roster|kingdom-history/);
   await s.ui.act('refresh');
   assert.match(s.ui.render(),/class="kingdom-targets"/);
   assert.equal(s.ui.back(),true);
