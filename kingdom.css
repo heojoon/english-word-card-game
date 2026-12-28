@@ -21,6 +21,11 @@ body[data-screen="kingdom"] #screen { color: var(--kingdom-ink); }
 [data-page="targets"] > .kingdom-menu-icon { background: linear-gradient(145deg,#e7faf6,#bfeee8); color: #216961; }
 [data-page="history"] > .kingdom-menu-icon { background: linear-gradient(145deg,#edf4ff,#dbe4fc); color: #3a5597; }
 .kingdom-menu-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kingdom-plaza-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.kingdom-plaza-actions > button { min-height: 92px; }
+.kingdom-plaza-actions small { color: #625d7c; font-size: 11px; font-weight: 700; }
+[data-action="kingdom-recover-team"] > .kingdom-menu-icon { background: linear-gradient(145deg,#e7faf6,#bfeee8); color: #216961; }
+[data-action="kingdom-exchange-ore"] > .kingdom-menu-icon { background: linear-gradient(145deg,#fff7df,#ffe4a1); color: #825617; }
 .kingdom-back { min-height: 44px; color: var(--kingdom-violet); }
 .kingdom-flag {
   --flag-light: #8a76ee;
@@ -248,10 +253,6 @@ body[data-screen="kingdom"] .question-card h1 { overflow-wrap: anywhere; }
 .plaza-character-name { position:absolute;top:5px;left:0;transform:translateX(-50%);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffffd9;border:1px solid #d9d6eb;border-radius:10px;padding:3px 8px;font-size:10px;font-weight:800;color:#4e486f; }
 .plaza-missing { color:#74718a;font-size:11px; }
 .kingdom-plaza-decoration-hint { position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:#6f718f;z-index:10; }
-.kingdom-exchange-preview { padding:14px 2px 20px;text-align:center; }
-.kingdom-exchange-preview > span { color:#74718a;font-size:11px; }
-.kingdom-exchange-preview > div { display:flex;gap:8px;margin-top:10px; }
-.kingdom-exchange-preview button { flex:1;border:1px solid #dedbea;border-radius:14px;padding:11px 5px;font-size:10px;color:#79748c;background:#f1f0f8;cursor:default; }
 @keyframes plaza-roam { 0%,100%{left:var(--x0);top:var(--y0)}20%,25%{left:var(--x1);top:var(--y1)}45%,50%{left:var(--x2);top:var(--y2)}70%,75%{left:var(--x3);top:var(--y3)}95%{left:var(--x0);top:var(--y0)} }
 @keyframes plaza-facing { 0%,100%{transform:scaleX(var(--face0))}25%{transform:scaleX(var(--face1))}50%{transform:scaleX(var(--face2))}75%{transform:scaleX(var(--face3))} }
 @keyframes plaza-breathe { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)} }

@@ -3,6 +3,10 @@
   'use strict';
   const DAILY_LIMIT = 3;
   const INVASION_ORE = 1000n;
+  const plazaActions = {
+    'recover-team': {rpc:'kingdom_recover_team',cost:3000n,label:'전투팀 전체 회복',detail:'광석 3,000',icon:'M16 27S5 20 5 12a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15Z M16 12v8m-4-4h8'},
+    'exchange-ore': {rpc:'kingdom_exchange_ore',cost:10000n,label:'크리스탈 교환',detail:'광석 10,000 → 크리스탈 200',icon:'M4 10h11m-4-4 4 4-4 4m17 7H17m4-4-4 4 4 4 M22 4l5 4-5 5-5-5Z M9 18l5 4-5 6-5-6Z'}
+  };
   const plazaPages = {
     team: {label:'전투 배치 멤버', icon:'M16 3 27 7v8c0 6-4 10-11 14-7-4-11-8-11-14V7Z M16 9v12m-6-6h12'},
     targets: {label:'전쟁', icon:'M4 27V11h6v5h3V8h6v8h3v-5h6v16Z M13 27v-5a3 3 0 0 1 6 0v5 M16 8V3h8l-2 2.5L24 8h-5'},
@@ -148,6 +152,7 @@
     function stopOreClock() { clearInterval(oreClock); oreClock = 0; }
     function acceptOre(ore) {
       if (!status || !ore?.established) return;
+      if (Date.parse(ore.server_now)<Date.parse(status.ore?.server_now)) return;
       status.ore = ore; oreReceivedAt = Date.now(); oreRetryAt = 0;
     }
     function paintOre() {
@@ -165,9 +170,12 @@
       for (const button of document.querySelectorAll('[data-action="kingdom-start"][data-real-eligible]')) {
         button.disabled = busy||!enough;
       }
+      for (const button of document.querySelectorAll('[data-kingdom-ore-cost]')) {
+        button.disabled = busy||button.hasAttribute('data-team-full')||BigInt(projection.balance)<BigInt(button.dataset.kingdomOreCost);
+      }
     }
     async function syncOre() {
-      if (oreBusy || !host.account() || Date.now()<oreRetryAt) return;
+      if (busy || oreBusy || !host.account() || Date.now()<oreRetryAt) return;
       oreBusy = true;
       try { acceptOre(await call('kingdom_collect_ore')); paintOre(); }
       catch { oreRetryAt = Date.now()+15000; }
@@ -275,7 +283,18 @@
           <button type="button" data-action="kingdom-page" data-page="${id}" ${busy?'disabled':''}>
             <span class="kingdom-menu-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="${icon}"/></svg></span>
             <span>${label}</span>
-          </button>`).join('')}</div><div class="kingdom-exchange-preview" aria-label="광석 교환 준비 중"><span>모은 광석으로 더 큰 모험을 준비하세요.</span><div><button type="button" disabled>광석 → 크리스탈 · 준비 중</button><button type="button" disabled>크리스탈로 광석 구매 · 준비 중</button></div></div>`;
+          </button>`).join('')}</div>${plazaActionsMarkup(team)}`;
+    }
+    function plazaActionsMarkup(team) {
+      const balance = BigInt(projectOre(status.ore,oreReceivedAt).balance);
+      const teamNeedsRecovery = team.some(c=>c.hp<c.hp_max || c.mp<c.mp_max);
+      return `<div class="kingdom-plaza-menu kingdom-plaza-actions" role="group" aria-label="광석 사용">${Object.entries(plazaActions).map(([id,{cost,label,detail,icon}])=>{
+        const teamFull = id==='recover-team' && !teamNeedsRecovery;
+        return `<button type="button" data-action="kingdom-${id}" data-kingdom-ore-cost="${cost}" ${teamFull?'data-team-full':''} ${busy||teamFull||balance<cost?'disabled':''}>
+          <span class="kingdom-menu-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="${icon}"/></svg></span>
+          <span>${label}</span><small>${detail}</small>${teamFull?'<small>HP·MP 가득 참</small>':''}
+        </button>`;
+      }).join('')}</div>`;
     }
     function fighter(c, side, index) {
       const target = feedback && (feedback.correct ? side === 'defender' : side === 'attacker') && feedback.target === index;
@@ -307,9 +326,11 @@
       const practice = battle.mode==='test';
       if (!active()) {
         const won = battle.state==='won';
+        const defendersRecovered = battle.defender_recovery_count;
         return `<section class="panel kingdom-result"><div class="eyebrow">${practice?'테스트':'침략 결과'}</div><h1>${won?'침략 성공!':'침략 실패'}</h1>
           <p>${esc(battle.defender_name)}${won?' 수비대를 모두 쓰러뜨렸어요.':' 수비대를 모두 쓰러뜨리지 못했어요.'}</p>
-          ${practice?'<p>테스트 결과는 저장되지 않아요.</p>':`<strong class="kingdom-loot">◆ ${battle.loot || 0}</strong><p>${won?'참가 캐릭터의 HP·MP가 모두 회복되었어요.':'참가 캐릭터의 HP·MP가 입장 당시의 절반이 되었어요.'}</p>${battle.defender_recovered?'<p>수비대가 광석 1,000개를 사용해 전원 회복했어요.</p>':''}`}
+          ${practice?'<p>테스트 결과는 저장되지 않아요.</p>':`<strong class="kingdom-loot">◆ ${battle.loot || 0}</strong>${battle.attacker_recovery_count>0?`<p>광석 ${(battle.attacker_recovery_count*1000).toLocaleString('ko-KR')}개로 공격대 ${battle.attacker_recovery_count}명이 자동 회복했어요.</p>`:''}`}
+          ${defendersRecovered>0?`<p>수비대 ${defendersRecovered}명이 자동 회복했어요.</p>`:battle.defender_recovered?'<p>수비대가 자동 회복했어요.</p>':''}
           <div class="kingdom-roster">${battle.attacker.map(c=>member(c)).join('')}</div><button class="primary" data-action="kingdom-result" ${busy?'disabled':''}>내 왕국으로</button></section>`;
       }
       const time = elapsed();
@@ -406,7 +427,7 @@
       if (!kingdom) return heading + notice + teamMarkup();
       const subpageHeading = section==='plaza'?'':`<div class="page-title kingdom-page-title"><button type="button" class="text-btn kingdom-back" data-action="kingdom-back" ${busy?'disabled':''}><span aria-hidden="true">←</span> 왕국 광장</button><h1 id="kingdom-section-title">${plazaPages[section].label}</h1></div>`;
       if (section==='history') return subpageHeading + notice + historyMarkup();
-      if (section==='targets') return subpageHeading + notice + oreMarkup() + targetsMarkup() + '<p class="notice">승리하면 참가자 HP·MP 모두 회복, 패배하면 입장 당시의 절반으로 감소해요.</p>';
+      if (section==='targets') return subpageHeading + notice + oreMarkup() + targetsMarkup() + '<p class="notice">전투 후 HP·MP가 줄어든 캐릭터는 1명당 광석 1,000개로 자동 회복해요.</p>';
       const rosterById = new Map(status.roster.map(c=>[c.id,c]));
       const team = kingdom.character_ids.map(id=>rosterById.get(id)).filter(Boolean);
       if (section==='team') return subpageHeading + notice + teamMarkup(kingdom,team);
@@ -433,6 +454,8 @@
       if (action === 'page' && !battle && status?.kingdom && Object.hasOwn(plazaPages,data.page)) { showSection(data.page); return; }
       if (action === 'back') { back(); return; }
       if (action === 'refresh') return load();
+      const oreAction = Object.hasOwn(plazaActions,action) ? plazaActions[action] : null;
+      if (oreAction && (battle || section!=='plaza' || !status?.kingdom)) return;
       if (action === 'result') { battle = null; feedback = null; section = 'plaza'; editing = false; const pending = load(); host.focus?.(); return pending; }
       if (action === 'edit') { editing = true; draft = status.kingdom.character_ids.slice(); name = status.kingdom.name; flagId = status.kingdom.flag_id ?? 0; host.render(); return; }
       if (action === 'cancel') { editing = false; host.render(); return; }
@@ -451,6 +474,20 @@
       }
       busy = true; error = ''; host.render();
       try {
+        if (oreAction) {
+          const next = await call(oreAction.rpc);
+          acceptOre(next.ore);
+          if (next.roster) {
+            const updated = new Map(next.roster.map(c=>[c.id,c]));
+            status.roster = status.roster.map(c=>updated.get(c.id)||c);
+            host.toast(next.recovered?'전투팀의 HP·MP가 모두 회복되었어요.':'전투팀의 HP·MP가 이미 가득 찼어요.');
+          }
+          if (Number.isFinite(next.balance)) {
+            status.balance = next.balance;
+            host.toast('크리스탈 200개를 받았어요.');
+          }
+          host.sync(next);
+        }
         if (action === 'save') { await call('kingdom_save',{p_name:name,p_character_ids:draft,p_flag_id:flagId || null}); editing = false; }
         if (action === 'start') {
           prepareAudio();

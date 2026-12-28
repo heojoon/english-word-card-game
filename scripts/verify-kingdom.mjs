@@ -138,6 +138,33 @@ test('plaza routes stay in the walkable area and differ between team members',()
   assert.notDeepEqual(api.plazaRoute('one',0),api.plazaRoute('two',1));
   assert.deepEqual(api.plazaRoute('one',0),api.plazaRoute('one',0));
 });
+test('plaza ore actions refresh the deployed team and account wallet',async()=>{
+  const s=setup();
+  const now=new Date(s.time()).toISOString();
+  const ore={established:true,balance:'13000',server_now:now,accrued_at:now};
+  const wounded={...s.member,hp:0,mp:0};
+  const reserve={...wounded,id:'reserve'};
+  Object.assign(s.status,{kingdom:{name:'Crystal',character_ids:['hero']},roster:[wounded,reserve],ore});
+  await s.ui.load();
+  assert.match(s.ui.render(),/data-action="kingdom-recover-team"[^>]+>[^]*?광석 3,000/);
+  assert.match(s.ui.render(),/data-action="kingdom-exchange-ore"[^>]+>[^]*?광석 10,000 → 크리스탈 200/);
+  assert.match(s.ui.render(),/data-character-id="hero"[^]*?쓰러짐/);
+  s.response({ore:{...ore,balance:'10000'},roster:[s.member],recovered:true});
+  await s.ui.act('recover-team');
+  assert.equal(s.calls.at(-1).name,'kingdom_recover_team');
+  assert.deepEqual(s.sync.at(-1).roster,[s.member]);
+  assert.deepEqual(s.status.roster,[s.member,reserve]);
+  assert.match(s.ui.render(),/data-action="kingdom-recover-team"[^>]*disabled/);
+  assert.doesNotMatch(s.ui.render(),/쓰러짐/);
+  s.response({ore:{...ore,balance:'0'},balance:1200});
+  await s.ui.act('exchange-ore');
+  assert.equal(s.calls.at(-1).name,'kingdom_exchange_ore');
+  assert.equal(s.sync.at(-1).balance,1200);
+  assert.match(s.ui.render(),/data-action="kingdom-exchange-ore"[^>]*disabled/);
+  assert.match(s.ui.render(),/kingdom-ore-value">0</);
+  s.ui.dispose();
+});
+
 test('ore projection respects ten-second boundaries, clock rollback and bigint balances',()=>{
   const {api}=setup();
   const ore={balance:'9007199254740993',server_now:'2026-12-22T00:00:05Z',accrued_at:'2026-12-22T00:00:00Z'};
@@ -155,7 +182,7 @@ test('a founded kingdom opens the plaza with separate layers and disabled future
   assert.match(markup,/id="kingdom-plaza"/);
   assert.match(markup,/광장 꾸미기 · 준비 중<\/span>\s*<\/section><div class="kingdom-plaza-menu" role="navigation"/);
   for(const layer of ['background','decorations','characters','foreground'])assert.ok(markup.includes(`data-plaza-layer="${layer}"`));
-  assert.match(markup,/Our &lt;kingdom&gt;/);assert.match(markup,/광석 → 크리스탈 · 준비 중/);
+  assert.match(markup,/Our &lt;kingdom&gt;/);assert.match(markup,/광석 10,000 → 크리스탈 200/);
   assert.equal(s.timers.size,1);s.ui.dispose();assert.equal(s.timers.size,0);
 });
 test('the plaza icons open separate siege pages and return to the plaza',async()=>{
@@ -174,7 +201,7 @@ test('the plaza icons open separate siege pages and return to the plaza',async()
   assert.match(plaza,/왕국 일지/);
   assert.match(plaza,/data-page="targets"[^>]*>.*?<span>전쟁<\/span>/s);
   assert.deepEqual([...plaza.matchAll(/data-action="kingdom-page" data-page="([^"]+)"/g)].map(m=>m[1]),['team','targets','history']);
-  assert.equal((plaza.match(/class="kingdom-menu-icon"/g)||[]).length,3);
+  assert.equal((plaza.match(/class="kingdom-menu-icon"/g)||[]).length,5);
   assert.doesNotMatch(plaza,/kingdom-roster|kingdom-targets|kingdom-history/);
 
   await s.ui.act('page',{page:'team'});
@@ -233,7 +260,7 @@ test('ore production enables invasion on the target page without the plaza',asyn
   assert.match(s.ui.render(),/data-real-eligible disabled/);
   const value={},warning={hidden:false},start={disabled:true};
   s.document.getElementById=id=>({'kingdom-ore-value':value,'kingdom-ore-warning':warning})[id];
-  s.document.querySelectorAll=()=>[start];
+  s.document.querySelectorAll=selector=>selector.includes('kingdom-start')?[start]:[];
   s.response({established:true,balance:'1000',server_now:new Date(now+10000).toISOString(),accrued_at:new Date(now+10000).toISOString()});
   s.setTime(now+10000);
   [...s.timers.values()][0]();

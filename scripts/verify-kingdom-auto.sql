@@ -5,7 +5,7 @@ declare
   owners uuid[]:=array[gen_random_uuid(),gen_random_uuid(),gen_random_uuid(),gen_random_uuid()];
   heroes uuid[]:=array[gen_random_uuid(),gen_random_uuid(),gen_random_uuid(),gen_random_uuid()];
   kingdom_ids uuid[]:='{}'; result jsonb; battle_id uuid; denied boolean:=false;
-  simulation jsonb; team jsonb; unit jsonb; journal jsonb;
+  simulation jsonb; team jsonb; unit jsonb; journal jsonb; damaged jsonb;
 begin
   unit:='{"class":"warrior","hp":5000,"hp_max":5000,"mp":0,"mp_max":0,"damage":1}'::jsonb;
   team:=jsonb_build_array(unit,unit,unit);
@@ -88,5 +88,36 @@ begin
   assert result->>'mode'='test' and result->>'id' is null,'mandatory test after daily limit';
   assert (select count(*) from public.kingdom_battles where attacker_id=owners[1])=3,'test did not store history';
   assert (select ore_balance from public.kingdoms where id=kingdom_ids[1])=0,'test did not charge ore';
+
+  assert not has_function_privilege('anon','public.kingdom_recover_team()','EXECUTE'),'guest recovery access';
+  assert not has_function_privilege('anon','public.kingdom_exchange_ore()','EXECUTE'),'guest exchange access';
+  assert not has_function_privilege('authenticated','public.kingdom_spend_ore(uuid,timestamptz,bigint)','EXECUTE'),'ore debit is private';
+  team:='[{"id":"a","hp":2,"hp_max":4,"mp":2,"mp_max":2},
+    {"id":"b","hp":4,"hp_max":4,"mp":2,"mp_max":2},
+    {"id":"c","hp":4,"hp_max":4,"mp":2,"mp_max":2}]';
+  damaged:=jsonb_set(jsonb_set(team,'{1,mp}','1'),'{2,hp}','0');
+  update public.kingdoms set ore_balance=1500,ore_accrued_at=clock_timestamp() where id=kingdom_ids[1];
+  result:=public.kingdom_auto_recover(kingdom_ids[1],clock_timestamp(),team,damaged);
+  assert result->>'count'='1' and result->'team'->0=team->0 and result->'team'->1=team->1
+    and result->'team'->2=damaged->2,'partial automatic recovery charges only reduced members in lineup order';
+  assert (select ore_balance from public.kingdoms where id=kingdom_ids[1])=500,'per-member debit';
+
+  update public.story_character_vitals set hp=0,mp=0 where character_id=heroes[1];
+  update public.kingdoms set ore_balance=13000,ore_accrued_at=clock_timestamp() where id=kingdom_ids[1];
+  result:=public.kingdom_recover_team();
+  assert result->>'recovered'='true' and result->'ore'->>'balance'='10000','team recovery costs exactly 3000 ore';
+  assert (result->'roster'->0->>'hp')=(result->'roster'->0->>'hp_max') and
+    (result->'roster'->0->>'mp')=(result->'roster'->0->>'mp_max'),'team HP and MP restored';
+  result:=public.kingdom_recover_team();
+  assert result->>'recovered'='false' and result->'ore'->>'balance'='10000','a fully healed team is free';
+  update public.profiles set crystal_balance=1000 where user_id=owners[1];
+  result:=public.kingdom_exchange_ore();
+  assert result->>'balance'='1200' and result->'ore'->>'balance'='0','exchange debits ore and credits the account';
+  denied:=false;
+  begin
+    perform public.kingdom_exchange_ore();
+  exception when raise_exception then denied:=sqlerrm='교환에는 광석 10,000개가 필요해요.';
+  end;
+  assert denied and (select crystal_balance from public.profiles where user_id=owners[1])=1200,'insufficient ore leaves wallet unchanged';
 end $test$;
 rollback;

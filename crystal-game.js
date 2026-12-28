@@ -1335,7 +1335,7 @@
     finally{hallOfFameLoading=false;update();}
   }
   const kingdom=window.WORDORIA_KINGDOM.create({
-    account:()=>accountMode,rpc:async(name,args)=>{if((name==='kingdom_start_mode'&&args?.p_mode==='real')||name==='kingdom_status')await flushStoryVitals();return rpc(name,args);},toast,reducedMotion,
+    account:()=>accountMode,rpc:async(name,args)=>{if((name==='kingdom_start_mode'&&args?.p_mode==='real')||name==='kingdom_status'||name==='kingdom_recover_team')await flushStoryVitals();return rpc(name,args);},toast,reducedMotion,
     focus:()=>{if(page==='kingdom')focusScreen();},
     render:()=>{if(page==='kingdom')render();},
     feedback:correct=>document.dispatchEvent(new CustomEvent('wordoria:haptic',{detail:{kind:correct?'success':'error'}})),
